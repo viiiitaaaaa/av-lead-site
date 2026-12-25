@@ -472,7 +472,7 @@
       const parent = el.parentElement || document.body;
       const idx = parentCounters.get(parent) || 0;
       parentCounters.set(parent, idx + 1);
-      el.style.setProperty('--rv-i', String(Math.min(idx, 5)));
+      el.style.setProperty('--rv-i', String(Math.min(idx, 2)));
       el.classList.add('rv');
     });
 
@@ -483,7 +483,7 @@
           io.unobserve(entry.target);
         }
       });
-    }, { rootMargin: '0px 0px -48px 0px', threshold: 0.06 });
+    }, { rootMargin: '180px 0px 180px 0px', threshold: 0.01 });
 
     document.querySelectorAll('.rv').forEach((el) => io.observe(el));
   }
@@ -508,7 +508,9 @@
     });
 
     const uniqueIds = [...new Set(targets.map((t) => t.id))];
+    let tocRaf = 0;
     const syncActiveToc = () => {
+      tocRaf = 0;
       let currentId = uniqueIds[0] || '';
       const scrollMarker = window.scrollY + 150;
       for (const id of uniqueIds) {
@@ -522,7 +524,9 @@
       });
     };
 
-    window.addEventListener('scroll', syncActiveToc, { passive: true });
+    window.addEventListener('scroll', () => {
+      if (!tocRaf) tocRaf = requestAnimationFrame(syncActiveToc);
+    }, { passive: true });
     syncActiveToc();
   }
 
@@ -545,35 +549,56 @@
   const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (canHover && !reduceMotion) {
     const tiltSelectors = [
-      '.ed-hero-card', '.hv3-ps-card', '.hv3-step-card', '.ed-hub-tile',
-      '.hv3-imp-grid li', '.ed-cases-plate', '.hero-price-card',
-      '.ed-srv-clean', '.ed-tariff-tile', '.ed-team-card', '.tariff-card',
+      '.hv3-ps-card', '.hv3-step-card', '.ed-hub-tile',
+      '.hv3-imp-grid li', '.hero-price-card',
+      '.ed-srv-clean', '.ed-tariff-tile', '.tariff-card',
       '.fg-route-card'
     ].join(',');
 
     document.querySelectorAll(tiltSelectors).forEach((card) => {
       card.classList.add('vol-tilt');
       if (
-        card.matches('.ed-hero-card, .hv3-step-accent, .ed-cases-plate, .hero-price-card, .ed-tariff-tile') ||
+        card.matches('.hv3-step-accent, .hero-price-card, .ed-tariff-tile') ||
         card.closest('.ed-dark-band, .hv3-dark-drawer, .hv3-imp-box')
       ) {
         card.classList.add('vol-dark');
       }
 
-      const maxTilt = card.matches('.ed-hero-card, .ed-cases-plate, .ed-team-card') ? 2.4 : 4.2;
+      const maxTilt = 3.2;
+      let cachedRect = null;
+      let tiltRaf = 0;
+      let lastX = 0;
+      let lastY = 0;
 
-      card.addEventListener('mousemove', (e) => {
-        const r = card.getBoundingClientRect();
-        const x = e.clientX - r.left;
-        const y = e.clientY - r.top;
-        const px = (x / r.width) - 0.5;
-        const py = (y / r.height) - 0.5;
+      const applyTilt = () => {
+        tiltRaf = 0;
+        if (!cachedRect || !cachedRect.width || !cachedRect.height) return;
+        const x = lastX - cachedRect.left;
+        const y = lastY - cachedRect.top;
+        const px = (x / cachedRect.width) - 0.5;
+        const py = (y / cachedRect.height) - 0.5;
         card.style.setProperty('--mx', `${x.toFixed(1)}px`);
         card.style.setProperty('--my', `${y.toFixed(1)}px`);
-        card.style.transform = `perspective(1000px) rotateX(${(-py * maxTilt * 2).toFixed(2)}deg) rotateY(${(px * maxTilt * 2).toFixed(2)}deg) translateY(-4px)`;
-      });
+        card.style.transform = `perspective(1000px) rotateX(${(-py * maxTilt * 2).toFixed(2)}deg) rotateY(${(px * maxTilt * 2).toFixed(2)}deg) translateY(-3px)`;
+      };
+
+      card.addEventListener('mouseenter', () => {
+        cachedRect = card.getBoundingClientRect();
+      }, { passive: true });
+
+      card.addEventListener('mousemove', (e) => {
+        if (!cachedRect) cachedRect = card.getBoundingClientRect();
+        lastX = e.clientX;
+        lastY = e.clientY;
+        if (!tiltRaf) tiltRaf = requestAnimationFrame(applyTilt);
+      }, { passive: true });
 
       card.addEventListener('mouseleave', () => {
+        if (tiltRaf) {
+          cancelAnimationFrame(tiltRaf);
+          tiltRaf = 0;
+        }
+        cachedRect = null;
         card.style.transform = '';
       });
     });

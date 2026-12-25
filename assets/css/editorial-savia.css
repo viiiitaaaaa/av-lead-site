@@ -63,8 +63,8 @@ header.top {
   top: 0;
   z-index: 60;
   background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(11, 11, 12, 0.08);
   padding: 14px 0;
   transition: box-shadow 0.2s ease, background 0.2s ease;
@@ -442,8 +442,8 @@ header.top.is-scrolled {
   padding: 14px 18px;
   border-radius: 18px;
   background: rgba(11, 11, 12, 0.72);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  /* perf: backdrop-filter removed */
+  /* perf: backdrop-filter removed */
   border: 1px solid rgba(255, 255, 255, 0.18);
   color: #FFFFFF;
 }
@@ -466,7 +466,7 @@ header.top.is-scrolled {
   padding: 10px 16px;
   border-radius: var(--ed-radius-pill);
   background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(12px);
+  /* perf: backdrop-filter removed */
   color: var(--ink);
   font-size: 12.5px;
   font-weight: 700;
@@ -793,7 +793,7 @@ header.top.is-scrolled {
   padding: 5px 12px;
   border-radius: var(--ed-radius-pill);
   background: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(10px);
+  /* perf: backdrop-filter removed */
   border: 1px solid rgba(255, 255, 255, 0.22);
   font-size: 11px;
   font-weight: 700;
@@ -1278,7 +1278,7 @@ details.faq-item p {
 .quiz-grid {
   background:
     linear-gradient(135deg, rgba(7, 7, 8, 0.90) 0%, rgba(11, 11, 13, 0.76) 55%, rgba(7, 7, 8, 0.88) 100%),
-    url('/assets/editorial/payment.jpg') center / cover no-repeat !important;
+    url('/assets/editorial/payment.webp') center / cover no-repeat !important;
   color: #FFFFFF !important;
   border-radius: var(--ed-radius-island) !important;
   padding: clamp(30px, 4.2vw, 54px) !important;
@@ -1332,8 +1332,8 @@ details.faq-item p {
 
 .quiz-card {
   background: rgba(11, 11, 13, 0.68) !important;
-  backdrop-filter: blur(18px) saturate(140%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+  /* perf: backdrop-filter removed */
+  /* perf: backdrop-filter removed */
   border: 1px solid rgba(255, 255, 255, 0.15) !important;
   border-radius: 22px !important;
   padding: 24px !important;
@@ -1850,8 +1850,8 @@ html {
   z-index: 58;
   padding: 18px 0 28px;
   background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--ed-line-light);
   box-shadow: 0 30px 70px rgba(7, 7, 8, 0.14);
   opacity: 0;
@@ -2234,7 +2234,7 @@ details.ed-toc-mob .ed-toc-list a {
   border-radius: 50%;
   border: 1px solid rgba(248, 226, 176, 0.28);
   background: rgba(11, 11, 13, 0.90);
-  backdrop-filter: blur(12px);
+  /* perf: backdrop-filter removed */
   color: #FFFFFF;
   display: inline-flex;
   align-items: center;
@@ -2268,8 +2268,8 @@ details.ed-toc-mob .ed-toc-list a {
   padding: 14px 16px;
   border-radius: 18px;
   background: rgba(11, 11, 13, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  /* perf: backdrop-filter removed */
+  /* perf: backdrop-filter removed */
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: #D4D4DC;
   box-shadow: 0 22px 52px rgba(7, 7, 8, 0.34);
@@ -3555,7 +3555,7 @@ header.top.is-scrolled {
 .quiz-grid {
   background:
     linear-gradient(135deg, rgba(28, 30, 36, 0.88) 0%, rgba(36, 38, 46, 0.76) 55%, rgba(26, 28, 34, 0.88) 100%),
-    url('/assets/editorial/payment.jpg') center / cover no-repeat !important;
+    url('/assets/editorial/payment.webp') center / cover no-repeat !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
     0 26px 58px -16px rgba(24, 26, 32, 0.26) !important;
@@ -3626,7 +3626,7 @@ header.top.is-scrolled {
   content: "";
   position: absolute;
   inset: 0;
-  background: url('/assets/editorial/bg-wave.jpg') center 65% / cover no-repeat;
+  background: url('/assets/editorial/bg-wave.webp') center 65% / cover no-repeat;
   mix-blend-mode: multiply;
   opacity: 0.16;
   pointer-events: none;
@@ -3668,8 +3668,8 @@ header.top.is-scrolled {
   padding: 8px;
   border-radius: 18px;
   background: rgba(30, 38, 43, 0.96);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 227, 146, 0.24);
   box-shadow: 0 20px 44px -10px rgba(15, 20, 24, 0.45);
   display: flex;
@@ -3912,8 +3912,8 @@ header.top.is-scrolled {
   border-radius: 999px;
   background: rgba(30, 38, 43, 0.80);
   border: 1px solid rgba(255, 227, 146, 0.28);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  /* perf: backdrop-filter removed */
+  /* perf: backdrop-filter removed */
   font-size: 12px;
   font-weight: 600;
   color: #FAF7F1;
@@ -4015,8 +4015,8 @@ header.top.is-scrolled {
 
   body.home-page header.top.is-scrolled {
     background: rgba(30, 38, 43, 0.94);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border-bottom-color: rgba(255, 227, 146, 0.16);
     box-shadow: 0 8px 24px rgba(15, 20, 24, 0.24);
   }
@@ -4036,8 +4036,8 @@ header.top.is-scrolled {
     background: rgba(30, 38, 43, 0.72) !important;
     border: 1px solid rgba(250, 247, 241, 0.24) !important;
     color: #FAF7F1 !important;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
 
   /* Full-bleed iPhone-style 1st screen inside #1E262B */
@@ -4940,7 +4940,7 @@ body.niche-landing .editorial-grain {
   padding: 7px 13px;
   border-radius: 999px;
   background: rgba(30, 38, 43, 0.86);
-  backdrop-filter: blur(10px);
+  /* perf: backdrop-filter removed */
   color: var(--fg-gold-light);
   font-size: 11.5px;
   font-weight: 700;
@@ -5230,7 +5230,7 @@ body.niche-landing .editorial-grain {
   content: "";
   position: absolute;
   inset: 0;
-  background: url('/assets/editorial/deco-spheres.jpg') center / cover no-repeat;
+  background: url('/assets/editorial/deco-spheres.webp') center / cover no-repeat;
   opacity: 0.08;
   mix-blend-mode: luminosity;
   pointer-events: none;
@@ -5315,7 +5315,7 @@ body.niche-landing .editorial-grain {
   padding: 9px 15px;
   border-radius: 13px;
   background: rgba(30, 38, 43, 0.86);
-  backdrop-filter: blur(12px);
+  /* perf: backdrop-filter removed */
   border: 1px solid rgba(255, 227, 146, 0.32);
   color: #FFFFFF;
   font-size: 12.5px;
@@ -5335,7 +5335,7 @@ body.niche-landing .editorial-grain {
   content: "";
   position: absolute;
   inset: 0;
-  background: url('/assets/editorial/bg-wave.jpg') center 65% / cover no-repeat;
+  background: url('/assets/editorial/bg-wave.webp') center 65% / cover no-repeat;
   mix-blend-mode: multiply;
   opacity: 0.16;
   pointer-events: none;
@@ -5610,15 +5610,15 @@ body.niche-landing .quiz-grid {
   padding: clamp(30px, 4.2vw, 52px) !important;
   background:
     linear-gradient(135deg, rgba(30, 38, 43, 0.92) 0%, rgba(37, 47, 53, 0.80) 55%, rgba(24, 31, 36, 0.92) 100%),
-    var(--fg-cta-bg, url('/assets/editorial/payment.jpg')) center / cover no-repeat !important;
+    var(--fg-cta-bg, url('/assets/editorial/payment.webp')) center / cover no-repeat !important;
   border: 1px solid rgba(255, 227, 146, 0.24) !important;
   box-shadow: var(--fg-bevel-dark), 0 32px 72px -18px rgba(18, 24, 28, 0.34) !important;
 }
 body.home-page .quiz-card,
 body.niche-landing .quiz-card {
   background: rgba(24, 31, 36, 0.74) !important;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  /* perf: backdrop-filter removed */
+  /* perf: backdrop-filter removed */
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   border-radius: 22px !important;
   color: #FFFFFF;
@@ -5677,8 +5677,8 @@ body.niche-landing .quiz-card .greeting-preview strong { color: var(--fg-gold-li
     background: rgba(250, 247, 241, 0.92) !important;
     border-bottom: 0 !important;
     box-shadow: none !important;
-    backdrop-filter: blur(14px) saturate(130%) !important;
-    -webkit-backdrop-filter: blur(14px) saturate(130%) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
   }
   body.home-page header.top.is-scrolled,
   body.niche-landing header.top.is-scrolled {
@@ -5887,8 +5887,8 @@ header.top {
   background: rgba(250, 247, 241, 0.92);
   border-bottom: 0;
   box-shadow: none;
-  backdrop-filter: blur(14px) saturate(130%);
-  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 header.top.is-scrolled {
@@ -7871,4 +7871,33 @@ a.rv-chip:hover {
   .faq-item {
     padding: 10px 12px;
   }
+}
+
+
+/* ==================== PERF OVERRIDE (2026-12-25) ==================== */
+.editorial-grain,
+body.niche-landing .editorial-grain,
+.ambient-canvas {
+  display: none !important;
+}
+.sun-beam, .sun-beam-left, .sun-rays-diagonal {
+  filter: none !important;
+}
+img[src$=".webp"],
+img[src$=".jpg"] {
+  background-color: #EFE9DF;
+}
+.ed-glass-pill {
+  background-color: rgba(255, 255, 255, 0.96);
+}
+.ed-glass-stat,
+.ed-glass-chip,
+.ed-srv-tag-dark,
+.fg-panel-visual-cap,
+.fg-matte-caption {
+  background-color: rgba(24, 30, 35, 0.86);
+}
+.rv {
+  transition-duration: 0.32s !important;
+  transition-delay: calc(var(--rv-i, 0) * 45ms) !important;
 }
