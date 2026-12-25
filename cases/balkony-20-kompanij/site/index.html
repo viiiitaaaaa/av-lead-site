@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>БАЛКОН-М — Остекление и тёплая отделка лоджий под ключ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #F9F9F7;
+    --concrete: #ECEAE3;
+    --ink: #1D2329;
+    --steel: #2D5876;
+    --muted: #606870;
+    --line: #DBD8CF;
+    --head: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+    --body: 'Golos Text', 'Segoe UI', system-ui, sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: var(--body); -webkit-font-smoothing: antialiased;
+    line-height: 1.54; overflow-x: hidden;
+  }
+  .wrap { width: min(1320px, 100% - 80px); margin: 0 auto; }
+  .screen { min-height: 900px; display: flex; flex-direction: column; position: relative; }
+
+  .hdr {
+    height: 76px; border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; background: var(--bg);
+  }
+  .hdr-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .brand { font-family: var(--head); font-size: 16px; font-weight: 700; letter-spacing: 0.12em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .nav { display: flex; gap: 30px; }
+  .nav a { font-size: 13.5px; color: var(--muted); text-decoration: none; }
+  .hdr-btn {
+    padding: 11px 22px; background: var(--ink); color: #FFFFFF;
+    font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap;
+  }
+
+  /* Screen 1: Nordic daylight interior hero */
+  .hero { flex: 1; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); min-height: 824px; }
+  .hero-copy {
+    padding: 60px 52px 52px max(40px, calc((100vw - 1320px)/2 + 40px));
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .kicker { font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--steel); font-weight: 600; display: block; margin-bottom: 20px; }
+  h1 {
+    font-family: var(--head); font-weight: 500;
+    font-size: clamp(38px, 4.4vw, 58px); line-height: 1.06;
+    letter-spacing: -0.028em; margin-bottom: 22px;
+  }
+  .hero-lead { font-size: 16px; color: var(--muted); max-width: 440px; line-height: 1.65; margin-bottom: 34px; }
+  .btn-steel {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 52px; padding: 0 28px; background: var(--steel); color: #FFFFFF;
+    font-size: 14px; font-weight: 500; border: none; cursor: pointer; text-decoration: none;
+  }
+  .hero-foot {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--line); padding-top: 22px; margin-top: 40px; gap: 18px;
+  }
+  .hero-foot strong { display: block; font-family: var(--head); font-size: 22px; font-weight: 600; }
+  .hero-foot span { font-size: 12.5px; color: var(--muted); }
+  .hero-photo { overflow: hidden; background: var(--concrete); }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* Screen 2: Architectural 3-column comparison */
+  .pack-screen { background: #FFFFFF; padding: 88px 0; justify-content: center; border-top: 1px solid var(--line); }
+  h2 { font-family: var(--head); font-size: clamp(30px, 3.3vw, 46px); font-weight: 500; letter-spacing: -0.025em; }
+  .pack-head { display: grid; grid-template-columns: 1.1fr 0.7fr; gap: 48px; align-items: end; margin-bottom: 48px; }
+  .pack-head p { font-size: 15px; color: var(--muted); }
+  .pack-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+  .pack-col { padding: 34px 32px 28px 0; border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+  .pack-col + .pack-col { padding-left: 32px; }
+  .pack-col:last-child { border-right: none; padding-right: 0; }
+  .p-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--steel); font-weight: 600; margin-bottom: 12px; }
+  .pack-col h3 { font-family: var(--head); font-size: 24px; font-weight: 600; margin-bottom: 6px; }
+  .p-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 22px; }
+  .p-price { font-family: var(--head); font-size: 32px; font-weight: 600; color: var(--ink); margin-bottom: 24px; }
+  .p-list { list-style: none; border-top: 1px solid var(--line); margin-bottom: 28px; }
+  .p-list li { padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px; color: #3D444B; }
+
+  /* Screen 3: Real flat layouts + photo */
+  .obj-screen { background: var(--concrete); padding: 84px 0; justify-content: center; border-top: 1px solid var(--line); }
+  .obj-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 52px; align-items: center; }
+  .obj-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .obj-rows { margin-top: 28px; border-top: 1px solid var(--ink); }
+  .o-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 20px 0; border-bottom: 1px solid #CFCBC0; }
+  .o-row strong { font-family: var(--head); font-size: 19px; font-weight: 600; }
+  .o-row span { display: block; font-size: 13px; color: var(--muted); }
+  .o-row em { font-style: normal; font-family: var(--head); font-size: 20px; font-weight: 600; color: var(--steel); white-space: nowrap; }
+
+  /* Screen 4: Free measure */
+  .end-screen { background: var(--ink); color: #FFFFFF; padding: 84px 0 52px; justify-content: space-between; }
+  .end-screen h2 { color: #FFFFFF; }
+  .end-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr); gap: 60px; align-items: start; }
+  .end-facts { margin-top: 28px; border-top: 1px solid rgba(255,255,255,0.16); }
+  .end-facts div { padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.16); }
+  .end-facts strong { display: block; font-size: 16px; margin-bottom: 4px; }
+  .end-facts p { font-size: 14px; color: rgba(255,255,255,0.72); }
+  .form-box { background: #262E36; padding: 34px; }
+  .form-box h3 { font-family: var(--head); font-size: 24px; margin-bottom: 8px; }
+  .form-box p { font-size: 14px; color: rgba(255,255,255,0.72); margin-bottom: 22px; }
+  .fld { margin-bottom: 16px; }
+  .fld label { display: block; font-size: 12px; color: rgba(255,255,255,0.76); margin-bottom: 6px; }
+  .fld input {
+    width: 100%; height: 46px; padding: 0 14px; background: var(--ink);
+    border: 1px solid rgba(255,255,255,0.2); color: #FFFFFF; font-family: var(--body); font-size: 14.5px; outline: none;
+  }
+  .f-msg { margin-top: 12px; font-size: 13.5px; color: #9AC4E0; min-height: 20px; }
+  .ftr {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    padding-top: 24px; margin-top: 52px; border-top: 1px solid rgba(255,255,255,0.16);
+    font-size: 12.5px; color: rgba(255,255,255,0.68);
+  }
+
+  @media (max-width: 900px) {
+    .wrap { width: calc(100% - 34px); }
+    .nav { display: none; }
+    .screen { min-height: auto; }
+    .hero, .pack-head, .pack-grid, .obj-grid, .end-grid { grid-template-columns: 1fr; gap: 24px; }
+    .hero-copy { padding: 36px 18px; }
+    .hero-photo { height: 290px; }
+    .pack-col, .pack-col + .pack-col { padding: 24px 0; border-right: none; border-bottom: 1px solid var(--line); }
+    .pack-screen, .obj-screen, .end-screen { padding: 52px 0; }
+  }
+</style>
+</head>
+<body>
+
+<section class="screen" data-screen="1">
+  <header class="hdr">
+    <div class="wrap hdr-row">
+      <a href="#packs" class="brand">БАЛКОН-М</a>
+      <nav class="nav">
+        <a href="#packs">Решения и цены</a>
+        <a href="#objects">Типовые сметы</a>
+        <a href="#measure">Бесплатный замер</a>
+      </nav>
+      <a href="#measure" class="hdr-btn">Записаться на замер</a>
+    </div>
+  </header>
+  <div class="hero">
+    <div class="hero-copy">
+      <div>
+        <span class="kicker">Остекление и отделка · Москва и МО</span>
+        <h1>Тихая и тёплая лоджия как часть квартиры</h1>
+        <p class="hero-lead">Подбираем профиль под реальную задачу — от защиты от ветра до полноценного кабинета. Монтаж за 1–3 дня с договором и гарантией 5 лет.</p>
+        <a href="#measure" class="btn-steel">Записаться на замер 0 ₽</a>
+      </div>
+      <div class="hero-foot">
+        <div><strong>1–3 дня</strong><span>чистый монтаж</span></div>
+        <div><strong>5 лет</strong><span>гарантия по акту</span></div>
+        <div><strong>0 ₽</strong><span>выезд с образцами</span></div>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="hero.jpg" alt="Светлая утеплённая лоджия с панорамным остеклением и креслом" />
+    </div>
+  </div>
+</section>
+
+<section class="screen pack-screen" data-screen="2" id="packs">
+  <div class="wrap">
+    <div class="pack-head">
+      <div>
+        <span class="kicker">Пакетные решения</span>
+        <h2>Три варианта остекления и отделки</h2>
+      </div>
+      <p>Цена фиксируется после замера в договоре. Включены подоконники, отливы, герметизация швов и вывоз строительного мусора.</p>
+    </div>
+    <div class="pack-grid">
+      <article class="pack-col">
+        <span class="p-tag">Защита от осадков</span>
+        <h3>Холодное Provedal</h3>
+        <p class="p-sub">Раздвижной алюминий для балконов 3–4 м</p>
+        <div class="p-price">от 68 000 ₽</div>
+        <ul class="p-list">
+          <li>Раздвижные створки экономят место</li>
+          <li>Подоконник, отлив и козырёк</li>
+          <li>Монтаж за 1 день с уборкой</li>
+        </ul>
+        <a href="#measure" class="hdr-btn" style="text-align:center;margin-top:auto;">Рассчитать под балкон</a>
+      </article>
+      <article class="pack-col">
+        <span class="p-tag">Тёплая комната</span>
+        <h3>Тёплое Rehau 70 мм</h3>
+        <p class="p-sub">Двухкамерный стеклопакет и утепление</p>
+        <div class="p-price">от 148 000 ₽</div>
+        <ul class="p-list">
+          <li>Профиль Rehau Grazio 70 мм</li>
+          <li>Утепление Пеноплэкс 50 мм</li>
+          <li>Отделка ламинатом и электрика</li>
+        </ul>
+        <a href="#measure" class="btn-steel" style="width:100%;margin-top:auto;">Вызвать замерщика</a>
+      </article>
+      <article class="pack-col">
+        <span class="p-tag">Максимум света</span>
+        <h3>Панорамное под ключ</h3>
+        <p class="p-sub">Остекление в пол, шкаф и освещение</p>
+        <div class="p-price">от 196 000 ₽</div>
+        <ul class="p-list">
+          <li>Усиленный профиль с ламинацией</li>
+          <li>Тёплый пол и декоративная рейка</li>
+          <li>Встроенный шкаф в размер</li>
+        </ul>
+        <a href="#measure" class="hdr-btn" style="text-align:center;margin-top:auto;">Запросить смету</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="screen obj-screen" data-screen="3" id="objects">
+  <div class="wrap obj-grid">
+    <img src="/assets/nishi/salony-remonta-i-dizain/01-hero.webp" alt="Пример современной внутренней отделки лоджии" class="obj-photo" />
+    <div>
+      <span class="kicker">Реализованные объекты</span>
+      <h2>Типовые проекты с готовой сметой</h2>
+      <div class="obj-rows">
+        <div class="o-row"><div><strong>Лоджия П-44Т (3,8 м)</strong><span>Тёплое Rehau 70 мм + отделка и свет</span></div><em>154 000 ₽</em></div>
+        <div class="o-row"><div><strong>Балкон в хрущёвке (3,0 м)</strong><span>Холодное Provedal + крыша и шкаф</span></div><em>82 000 ₽</em></div>
+        <div class="o-row"><div><strong>Новостройка (6,0 м)</strong><span>Панорама, тёплый пол и зона отдыха</span></div><em>218 000 ₽</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen end-screen" data-screen="4" id="measure">
+  <div class="wrap">
+    <div class="end-grid">
+      <div>
+        <span class="kicker" style="color:#9AC4E0;">Без навязывания</span>
+        <h2>Бесплатный выезд инженера с образцами</h2>
+        <div class="end-facts">
+          <div><strong>Точный лазерный замер</strong><p>Учтём ветровую нагрузку, уклон плиты и тип вашего дома до расчёта сметы.</p></div>
+          <div><strong>Образцы профиля и отделки</strong><p>Привезём фрагменты ламинации, панелей и подоконников, чтобы выбрать при дневном свете.</p></div>
+          <div><strong>Оплата по этапам</strong><p>Фиксированная сумма в договоре, акт приёмки и гарантийный талон на 5 лет.</p></div>
+        </div>
+      </div>
+      <div class="form-box">
+        <h3>Записаться на замер 0 ₽</h3>
+        <p>Инженер приедет в удобный день и подготовит точную смету в 2 вариантах бюджета.</p>
+        <form id="balForm">
+          <div class="fld">
+            <label for="balCity">Дом или ЖК</label>
+            <input id="balCity" type="text" placeholder="П-44Т / Новостройка" required />
+          </div>
+          <div class="fld">
+            <label for="balTel">Телефон</label>
+            <input id="balTel" type="text" placeholder="+7 (999) 000-00-00" required />
+          </div>
+          <button type="submit" class="btn-steel" style="width:100%;">Заказать замер</button>
+          <div class="f-msg" id="balMsg"></div>
+        </form>
+      </div>
+    </div>
+    <footer class="ftr">
+      <span>БАЛКОН-М · Остекление и отделка балконов</span>
+      <span>Ежедневно 09:00–21:00 · +7 (495) 000-00-00</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+  document.getElementById('balForm').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('balMsg').textContent = 'Запись на замер принята. Инженер свяжется для уточнения времени.';
+    e.target.reset();
+  });
+</script>
+</body>
+</html>

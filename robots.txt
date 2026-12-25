@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /seo-core/
+Disallow: /assets/case-placeholders/
+Disallow: /*-backup-*.html
+Disallow: /index-before-*.html
+Disallow: /index-glossy*.html
+Disallow: /index-v6.html
+Disallow: /editor-v7.html
+
+Sitemap: https://av-lead.ru/sitemap.xml

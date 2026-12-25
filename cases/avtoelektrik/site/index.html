@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>ВОЛЬТ·24 — Автоэлектрика и дилерская диагностика</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ice: #ECEFF3;
+    --white: #FFFFFF;
+    --carbon: #121417;
+    --carbon-2: #1C2026;
+    --fire: #FF451A;
+    --muted: #5C6570;
+    --line: rgba(18, 20, 23, 0.11);
+    --head: 'Unbounded', 'Segoe UI', system-ui, sans-serif;
+    --body: 'Golos Text', 'Segoe UI', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--ice); color: var(--carbon); font-family: var(--body); -webkit-font-smoothing: antialiased; line-height: 1.5; overflow-x: hidden; }
+  .wrap { width: min(1340px, 100% - 72px); margin: 0 auto; }
+  .screen { min-height: 900px; position: relative; display: flex; flex-direction: column; overflow: hidden; }
+
+  /* ── SCREEN 1: LIGHT FUTURISTIC SHOWROOM (ZEEKR) ── */
+  .hero { background: linear-gradient(180deg, #F5F7FA 0%, #E7EBF1 100%); justify-content: space-between; }
+  .bg-word {
+    position: absolute; left: 50%; top: 120px; transform: translateX(-50%);
+    font-family: var(--head); font-size: 240px; font-weight: 800; letter-spacing: -0.04em;
+    color: rgba(18,20,23,0.035); pointer-events: none; white-space: nowrap; user-select: none;
+  }
+  .hdr { height: 78px; display: flex; align-items: center; position: relative; z-index: 20; border-bottom: 1px solid var(--line); }
+  .hdr-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--head); font-size: 16px; font-weight: 800; color: var(--carbon); text-decoration: none; white-space: nowrap; }
+  .brand-sq { width: 12px; height: 12px; background: var(--fire); border-radius: 3px; }
+  .nav { display: flex; gap: 24px; padding: 9px 22px; border-radius: 999px; background: #FFFFFF; border: 1px solid var(--line); }
+  .nav a { font-size: 13px; color: var(--carbon); text-decoration: none; font-weight: 500; }
+  .hdr-right { display: flex; align-items: center; gap: 12px; }
+  .live-box {
+    display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
+    background: #E8F7EE; color: #166534; font-size: 12px; font-weight: 600; white-space: nowrap;
+  }
+  .live-box i { width: 8px; height: 8px; border-radius: 50%; background: #16A34A; box-shadow: 0 0 0 4px rgba(22,163,74,0.2); }
+  .btn-fire {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 44px; padding: 0 22px; border-radius: 999px; background: var(--fire); color: #FFFFFF;
+    font-family: var(--body); font-size: 13px; font-weight: 700; text-decoration: none;
+    border: none; cursor: pointer; white-space: nowrap; box-shadow: 0 10px 24px rgba(255,69,26,0.28);
+  }
+  .hero-main {
+    flex: 1; position: relative; z-index: 10;
+    display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+    gap: 36px; align-items: center; padding: 34px 0 26px;
+  }
+  .kicker { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fire); font-weight: 600; display: block; margin-bottom: 14px; }
+  h1 { font-family: var(--head); font-weight: 700; font-size: clamp(34px, 3.9vw, 56px); line-height: 1.04; letter-spacing: -0.03em; margin-bottom: 18px; }
+  h1 span { color: var(--fire); }
+  .hero-lead { font-size: 16px; color: var(--muted); max-width: 470px; line-height: 1.56; margin-bottom: 22px; }
+  .brand-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
+  .b-chip { padding: 7px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid var(--line); font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--carbon); }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-dark { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--carbon); color: #FFFFFF; font-size: 13.5px; font-weight: 600; text-decoration: none; }
+
+  .car-stage { position: relative; border-radius: 26px; overflow: hidden; box-shadow: 0 28px 66px rgba(18,20,23,0.16); border: 1px solid rgba(255,255,255,0.8); background: #DDE2E8; }
+  .car-stage img { width: 100%; height: 520px; object-fit: cover; display: block; }
+  .tel-top {
+    position: absolute; right: 20px; top: 20px;
+    padding: 12px 16px; border-radius: 16px;
+    background: rgba(18,20,23,0.84); backdrop-filter: blur(12px); color: #FFFFFF;
+    border: 1px solid rgba(255,255,255,0.18); box-shadow: 0 14px 32px rgba(0,0,0,0.28);
+  }
+  .tel-top b { font-family: var(--mono); font-size: 11px; color: #4ADE80; display: block; margin-bottom: 6px; }
+  .tel-bot {
+    position: absolute; left: 20px; bottom: 20px;
+    padding: 12px 18px; border-radius: 16px;
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); color: var(--carbon);
+    box-shadow: 0 14px 32px rgba(0,0,0,0.16);
+  }
+  .tel-bot strong { display: block; font-family: var(--mono); font-size: 13px; color: var(--fire); }
+  .tel-bot span { font-size: 11.5px; color: var(--muted); }
+
+  .hero-foot { border-top: 1px solid var(--line); background: #FFFFFF; padding: 22px 0; position: relative; z-index: 10; }
+  .hf-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .hf-item strong { display: block; font-family: var(--head); font-size: 16px; margin-bottom: 2px; }
+  .hf-item span { font-size: 12.5px; color: var(--muted); }
+
+  /* ── SCREEN 2: 3 BOLD DARK SERVICE CARDS + BRAND SWITCH ── */
+  .srv-screen { background: var(--white); padding: 72px 0; justify-content: center; }
+  h2 { font-family: var(--head); font-size: clamp(28px, 3.2vw, 44px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; }
+  .srv-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 30px; }
+  .srv-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 28px; }
+  .sc {
+    position: relative; height: 390px; border-radius: 22px; overflow: hidden;
+    background: var(--carbon); color: #FFFFFF; display: flex; flex-direction: column; justify-content: flex-end; padding: 24px;
+    box-shadow: 0 18px 40px rgba(18,20,23,0.14);
+  }
+  .sc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .sc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,20,23,0.12) 0%, rgba(18,20,23,0.52) 50%, rgba(18,20,23,0.96) 100%); }
+  .sc-in { position: relative; z-index: 3; }
+  .sc-price { display: inline-block; padding: 6px 13px; border-radius: 999px; background: var(--fire); color: #FFFFFF; font-family: var(--mono); font-size: 12px; font-weight: 600; margin-bottom: 12px; }
+  .sc h3 { font-family: var(--head); font-size: 20px; margin-bottom: 6px; }
+  .sc p { font-size: 13px; color: rgba(255,255,255,0.8); }
+
+  .brand-bar { background: var(--ice); border-radius: 20px; padding: 20px 24px; border: 1px solid var(--line); }
+  .btabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .btab { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: #FFFFFF; font-family: var(--body); font-size: 13px; font-weight: 600; cursor: pointer; }
+  .btab.active { background: var(--carbon); color: #FFFFFF; border-color: var(--carbon); }
+  .blist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .b-item { background: #FFFFFF; border-radius: 12px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; }
+  .b-item strong { font-family: var(--mono); color: var(--fire); white-space: nowrap; }
+
+  /* ── SCREEN 3: DARK CARBON EQUIPMENT ── */
+  .eq-screen { background: var(--carbon); color: #FFFFFF; padding: 78px 0; justify-content: center; }
+  .eq-screen h2 { color: #FFFFFF; margin-bottom: 12px; }
+  .eq-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 48px; align-items: center; }
+  .eq-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px; display: block; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 28px 64px rgba(0,0,0,0.45); }
+  .eq-mods { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 26px; }
+  .emod { padding: 20px; border-radius: 16px; background: var(--carbon-2); border: 1px solid rgba(255,255,255,0.1); }
+  .emod b { font-family: var(--mono); font-size: 11px; color: var(--fire); display: block; margin-bottom: 6px; }
+  .emod strong { display: block; font-size: 15px; margin-bottom: 4px; }
+  .emod p { font-size: 12.5px; color: rgba(255,255,255,0.72); }
+
+  /* ── SCREEN 4: SYMPTOM PICKER + BOOKING ── */
+  .end-screen { background: var(--ice); padding: 74px 0 46px; justify-content: space-between; }
+  .end-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(350px, 0.82fr); gap: 52px; align-items: start; }
+  .sym-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+  .sym-btn {
+    text-align: left; padding: 18px; border-radius: 16px; background: #FFFFFF;
+    border: 1.5px solid var(--line); cursor: pointer; font-family: var(--body); transition: all .18s;
+  }
+  .sym-btn.active { border-color: var(--fire); background: #FFF5F2; }
+  .sym-btn strong { display: block; font-size: 14.5px; color: var(--carbon); margin-bottom: 4px; }
+  .sym-btn span { font-family: var(--mono); font-size: 11.5px; color: var(--fire); }
+  .book-card { background: var(--carbon); color: #FFFFFF; border-radius: 24px; padding: 34px; box-shadow: 0 24px 56px rgba(18,20,23,0.18); }
+  .book-card h3 { font-family: var(--head); font-size: 22px; margin-bottom: 8px; }
+  .book-card p { font-size: 13.5px; color: rgba(255,255,255,0.74); margin-bottom: 20px; }
+  .fld { margin-bottom: 14px; }
+  .fld label { display: block; font-size: 11px; color: #FF9C82; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .fld input { width: 100%; height: 46px; padding: 0 14px; border-radius: 10px; background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.18); color: #FFFFFF; font-family: var(--body); font-size: 14px; outline: none; }
+  .f-msg { margin-top: 12px; font-size: 13px; color: #FF9C82; min-height: 20px; }
+  .ftr { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+
+  @media (max-width: 980px) {
+    .wrap { width: calc(100% - 32px); }
+    .nav, .live-box, .bg-word { display: none; }
+    .screen { min-height: auto; }
+    .hero-main, .hf-grid, .srv-3, .blist, .eq-grid, .eq-mods, .end-grid, .sym-grid { grid-template-columns: 1fr; gap: 18px; }
+    .car-stage img { height: 280px; }
+    .tel-top, .tel-bot { display: none; }
+    .srv-screen, .eq-screen, .end-screen { padding: 52px 0; }
+  }
+</style>
+</head>
+<body>
+
+<section class="screen hero" data-screen="1">
+  <div class="bg-word">ВОЛЬТ</div>
+  <header class="hdr">
+    <div class="wrap hdr-row">
+      <a href="#services" class="brand"><span class="brand-sq"></span>ВОЛЬТ·24</a>
+      <nav class="nav">
+        <a href="#services">Услуги и прайс</a>
+        <a href="#equip">Оборудование</a>
+        <a href="#book">Запись</a>
+      </nav>
+      <div class="hdr-right">
+        <span class="live-box"><i></i>2 свободных бокса сегодня</span>
+        <a href="#book" class="btn-fire">Записаться →</a>
+      </div>
+    </div>
+  </header>
+  <div class="wrap hero-main">
+    <div>
+      <span class="kicker">ДИЛЕРСКАЯ ДИАГНОСТИКА · ГАРАНТИЯ 12 МЕС.</span>
+      <h1>Автоэлектрика с <span>точным</span> диагнозом</h1>
+      <p class="hero-lead">Находим обрывы CAN-шины, утечки тока и сбои блоков без замены деталей наугад. Протокол ошибок в PDF и фиксированная смета до ремонта.</p>
+      <div class="brand-chips">
+        <span class="b-chip">VAG</span>
+        <span class="b-chip">BMW</span>
+        <span class="b-chip">Mercedes</span>
+        <span class="b-chip">Toyota</span>
+        <span class="b-chip">Китай</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#book" class="btn-fire" style="height:48px;padding:0 26px;">Записаться в бокс →</a>
+        <a href="#services" class="btn-dark">Прайс по маркам</a>
+      </div>
+    </div>
+    <div class="car-stage">
+      <img src="auto-hero-light.jpg" alt="Современный автомобиль в светлом студийном техцентре" />
+      <div class="tel-top">
+        <b>● CAN-BUS: OK · ODIS / ISTA+</b>
+        <svg width="168" height="28" viewBox="0 0 168 28" fill="none">
+          <path d="M2 18 L24 18 L34 6 L46 22 L58 10 L72 18 L96 18 L108 5 L120 23 L134 12 L148 18 L166 18" stroke="#FF451A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="tel-bot">
+        <strong>Утечка тока: 0.02 A</strong>
+        <span>Точная причина · без переплат</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <div class="wrap hf-grid">
+      <div class="hf-item"><strong>ODIS · ISTA+ · Xentry</strong><span>дилерские сканеры в боксе</span></div>
+      <div class="hf-item"><strong>12 месяцев</strong><span>гарантия по заказ-наряду</span></div>
+      <div class="hf-item"><strong>от 2 000 ₽</strong><span>полная диагностика с PDF</span></div>
+      <div class="hf-item"><strong>1–3 часа</strong><span>средний поиск обрыва</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen srv-screen" data-screen="2" id="services">
+  <div class="wrap">
+    <div class="srv-head">
+      <div>
+        <span class="kicker">КЛЮЧЕВЫЕ НАПРАВЛЕНИЯ</span>
+        <h2>Всё, что нужно вашему авто</h2>
+      </div>
+      <span style="font-size:14px;color:var(--muted);">Фиксируем цену в заказ-наряде до начала работ</span>
+    </div>
+    <div class="srv-3">
+      <article class="sc">
+        <img src="auto-oscilloscope.jpg" alt="Компьютерная диагностика осциллографом" />
+        <div class="sc-in">
+          <span class="sc-price">от 2 000 ₽</span>
+          <h3>Компьютерная диагностика</h3>
+          <p>Чтение всех блоков, проверка CAN-шины осциллографом и протокол ошибок в PDF.</p>
+        </div>
+      </article>
+      <article class="sc">
+        <img src="auto-ecu.jpg" alt="Ремонт электронного блока управления" />
+        <div class="sc-in">
+          <span class="sc-price">от 3 500 ₽</span>
+          <h3>Ремонт жгутов и ЭБУ</h3>
+          <p>Поиск обрывов, пайка разъёмов после влаги, восстановление блоков FRM/CAS/SAM.</p>
+        </div>
+      </article>
+      <article class="sc">
+        <img src="auto-generator.jpg" alt="Стендовая проверка генератора" />
+        <div class="sc-in">
+          <span class="sc-price">от 4 500 ₽</span>
+          <h3>Генераторы и стартеры</h3>
+          <p>Снятие, ремонт на стенде с заменой подшипников и реле, проверка под нагрузкой.</p>
+        </div>
+      </article>
+    </div>
+    <div class="brand-bar">
+      <div class="btabs" role="group" aria-label="Прайс по маркам">
+        <button type="button" class="btab active" data-b="vag">VAG (Audi / VW / Skoda)</button>
+        <button type="button" class="btab" data-b="bmw">BMW / Mercedes</button>
+        <button type="button" class="btab" data-b="asia">Toyota / Kia / Hyundai</button>
+        <button type="button" class="btab" data-b="cn">Китайские авто</button>
+      </div>
+      <div class="blist" id="blist"></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen eq-screen" data-screen="3" id="equip">
+  <div class="wrap eq-grid">
+    <img src="hero.jpg" alt="Диагност проверяет BMW в боксе" class="eq-photo" />
+    <div>
+      <span class="kicker">ТЕХНИЧЕСКАЯ БАЗА</span>
+      <h2>Заводские протоколы вместо догадок</h2>
+      <div class="eq-mods">
+        <div class="emod"><b>01 / VAG</b><strong>ODIS Service</strong><p>Ведомый поиск, адаптации и кодирование платформ PQ / MQB.</p></div>
+        <div class="emod"><b>02 / BMW · MB</b><strong>ISTA+ и Xentry</strong><p>Точная диагностика шин питания, блоков и оптики.</p></div>
+        <div class="emod"><b>03 / СИГНАЛ</b><strong>Осциллограф</strong><p>Ловим плавающие сбои и просадки напряжения в движении.</p></div>
+        <div class="emod"><b>04 / АГРЕГАТЫ</b><strong>Стенд генераторов</strong><p>Проверка заряда под полной нагрузкой до установки на авто.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen end-screen" data-screen="4" id="book">
+  <div class="wrap">
+    <div class="end-grid">
+      <div>
+        <span class="kicker">ЭКСПРЕСС-ОЦЕНКА</span>
+        <h2>Выберите симптом поломки</h2>
+        <div class="sym-grid" id="symGrid">
+          <button type="button" class="sym-btn active" data-s="Садится АКБ за ночь"><strong>Садится аккумулятор за ночь</strong><span>утечка тока → от 2 200 ₽</span></button>
+          <button type="button" class="sym-btn" data-s="Гирлянда ABS / ESP / АКПП"><strong>Гирлянда ошибок ABS / ESP</strong><span>CAN-шина → от 3 500 ₽</span></button>
+          <button type="button" class="sym-btn" data-s="Не запускается с кнопки"><strong>Не запускается, нет реакции</strong><span>иммобилайзер / стартер</span></button>
+          <button type="button" class="sym-btn" data-s="Скачет напряжение генератора"><strong>Ошибка заряда генератора</strong><span>ремонт на стенде → от 4 500 ₽</span></button>
+        </div>
+      </div>
+      <div class="book-card">
+        <h3>Запись в бокс</h3>
+        <p>Мастер перезвонит с ориентиром цены и ближайшим окном.</p>
+        <form id="autoForm">
+          <div class="fld"><label for="aCar">Марка, модель и год</label><input id="aCar" type="text" placeholder="Skoda Octavia A7, 2018" required /></div>
+          <div class="fld"><label for="aSym">Симптом</label><input id="aSym" type="text" value="Садится АКБ за ночь" /></div>
+          <div class="fld"><label for="aTel">Телефон</label><input id="aTel" type="text" placeholder="+7 (999) 000-00-00" required /></div>
+          <button type="submit" class="btn-fire" style="width:100%;height:48px;">Узнать цену и окно →</button>
+          <div class="f-msg" id="autoMsg"></div>
+        </form>
+      </div>
+    </div>
+    <footer class="ftr">
+      <span>ВОЛЬТ·24 · Специализированная автоэлектрика</span>
+      <span>Ежедневно 09:00–21:00 · +7 (495) 000-00-00</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+  const BP = {
+    vag: [['Диагностика ODIS', 'от 2 000 ₽'], ['Обрыв CAN-шины', 'от 3 500 ₽'], ['Утечка тока', 'от 2 200 ₽']],
+    bmw: [['ISTA+ / Xentry', 'от 2 500 ₽'], ['Блоки FRM / CAS', 'от 6 500 ₽'], ['Жгут багажника', 'от 4 800 ₽']],
+    asia: [['Techstream / GDS', 'от 1 800 ₽'], ['Жгут датчиков ABS', 'от 2 600 ₽'], ['Цепь заряда', 'от 1 900 ₽']],
+    cn: [['Geely / Haval / Lixiang', 'от 2 200 ₽'], ['Ошибки камер 360°', 'от 3 200 ₽'], ['Герметизация разъёмов', 'от 3 800 ₽']],
+  };
+  function drawB(k) {
+    document.getElementById('blist').innerHTML = BP[k].map(([t, p]) => `<div class="b-item"><span>${t}</span><strong>${p}</strong></div>`).join('');
+  }
+  document.querySelectorAll('.btab').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.btab').forEach(x => x.classList.toggle('active', x === b));
+    drawB(b.dataset.b);
+  }));
+  drawB('vag');
+  document.querySelectorAll('.sym-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.sym-btn').forEach(x => x.classList.toggle('active', x === b));
+    document.getElementById('aSym').value = b.dataset.s;
+  }));
+  document.getElementById('autoForm').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('autoMsg').textContent = 'Принято. Мастер свяжется с ориентиром цены.';
+    e.target.reset();
+  });
+</script>
+</body>
+</html>

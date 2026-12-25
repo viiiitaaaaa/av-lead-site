@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>УЧЕБНЫЙ ЦЕНТР СПЕЦ — Права на спецтехнику и трактор</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Onest:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg: #17191C; --panel: #212429; --amber: #D48318; --text: #F4F5F7; --muted: #A4ABB5; --line: rgba(255,255,255,0.12); }
+  body { background: var(--bg); color: var(--text); font-family: 'Golos Text', system-ui, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.52; }
+  .wrap { width: min(1320px, 100% - 76px); margin: 0 auto; }
+  .hdr { height: 74px; border-bottom: 1px solid var(--line); display: flex; align-items: center; }
+  .hdr-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .brand { font-family: 'Onest', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 0.06em; }
+  .brand span { color: var(--amber); }
+  .nav { display: flex; gap: 28px; font-size: 13.5px; color: var(--muted); }
+  .hdr-btn { padding: 10px 20px; background: var(--amber); color: #17191C; font-size: 13px; font-weight: 700; text-decoration: none; }
+  .hero { min-height: 826px; display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: center; padding: 48px 0; }
+  .kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); margin-bottom: 18px; display: block; }
+  h1 { font-family: 'Onest', sans-serif; font-size: clamp(36px, 4.2vw, 56px); font-weight: 700; line-height: 1.07; letter-spacing: -0.025em; margin-bottom: 20px; }
+  .lead { font-size: 16.5px; color: var(--muted); max-width: 490px; line-height: 1.62; margin-bottom: 28px; }
+  .cats { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
+  .cat { padding: 9px 16px; background: var(--panel); border: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--text); }
+  .btn-main { height: 52px; padding: 0 30px; background: var(--amber); color: #17191C; font-size: 14px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; }
+  .photo { overflow: hidden; border: 1px solid var(--line); }
+  .photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  @media (max-width: 900px) {
+    .wrap { width: calc(100% - 32px); }
+    .nav { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; padding: 36px 0; gap: 28px; }
+  }
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="wrap hdr-row">
+    <div class="brand">СПЕЦ<span>УЧ</span>ЦЕНТР</div>
+    <nav class="nav"><span>Категории B, C, D, E</span><span>ДПО и аттестация</span><span>Полигон</span></nav>
+    <a href="#" class="hdr-btn">Запись в группу</a>
+  </div>
+</header>
+<main class="wrap hero">
+  <div>
+    <span class="kicker">Лицензия Минобрнауки · Гостехнадзор</span>
+    <h1>Права на спецтехнику и трактор с практикой</h1>
+    <p class="lead">Официальное обучение машинистов экскаватора, погрузчика и трактористов с выездом на собственный полигон и сопровождением экзамена.</p>
+    <div class="cats">
+      <span class="cat">Кат. B</span>
+      <span class="cat">Кат. C</span>
+      <span class="cat">Кат. D</span>
+      <span class="cat">Кат. E</span>
+      <span class="cat">Погрузчик</span>
+    </div>
+    <a href="#" class="btn-main">Узнать сроки и стоимость</a>
+  </div>
+  <div class="photo">
+    <img src="/assets/nishi/uchebnye-centry/01-hero.webp" alt="Учебный класс и техника центра подготовки" />
+  </div>
+</main>
+</body>
+</html>

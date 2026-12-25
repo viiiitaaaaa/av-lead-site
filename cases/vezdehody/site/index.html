@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>СЕВЕР-М — Завод вездеходов-болотоходов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg: #1B231E; --ivory: #F2EFE7; --muted: #B2B8AE; --line: rgba(242,239,231,0.18); --sand: #C8A97E; }
+  body { background: var(--bg); color: var(--ivory); font-family: 'Golos Text', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .hero { position: relative; min-height: 900px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(27,35,30,0.6) 0%, rgba(27,35,30,0.15) 40%, rgba(27,35,30,0.9) 100%); }
+  .wrap { width: min(1320px, 100% - 76px); margin: 0 auto; position: relative; z-index: 5; }
+  .hdr { height: 78px; border-bottom: 1px solid var(--line); display: flex; align-items: center; }
+  .hdr-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%; }
+  .brand { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+  .nav { display: flex; gap: 32px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(242,239,231,0.84); }
+  .hdr-cta { padding-bottom: 4px; border-bottom: 1px solid var(--sand); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ivory); text-decoration: none; }
+  .bottom { padding: 0 0 60px; display: grid; grid-template-columns: 1.25fr 0.65fr; gap: 48px; align-items: end; }
+  .kicker { font-size: 11.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sand); display: block; margin-bottom: 16px; }
+  h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(38px, 4.8vw, 68px); font-weight: 600; line-height: 1.03; letter-spacing: -0.025em; }
+  .side p { font-size: 15px; color: rgba(242,239,231,0.82); margin-bottom: 24px; line-height: 1.62; }
+  .btn-ivory { height: 50px; padding: 0 28px; background: var(--ivory); color: var(--bg); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; }
+  @media (max-width: 900px) {
+    .wrap { width: calc(100% - 32px); }
+    .nav { display: none; }
+    .hero { min-height: 760px; }
+    .bottom { grid-template-columns: 1fr; gap: 24px; padding-bottom: 40px; }
+  }
+</style>
+</head>
+<body>
+<section class="hero">
+  <img src="/assets/nishi/vezdehody/01-hero.webp" alt="Вездеход-болотоход на бездорожье" class="hero-bg" />
+  <div class="veil"></div>
+  <header class="hdr">
+    <div class="wrap hdr-row">
+      <div class="brand">СЕВЕР-М</div>
+      <nav class="nav"><span>Модели</span><span>Комплектации</span><span>Доставка по РФ</span></nav>
+      <a href="#" class="hdr-cta">Заводской прайс</a>
+    </div>
+  </header>
+  <div class="wrap bottom">
+    <div>
+      <span class="kicker">Собственное производство · Доставка по РФ</span>
+      <h1>Вездеходы и болотоходы для тяжёлых маршрутов</h1>
+    </div>
+    <div class="side">
+      <p>Плавающие шасси на шинах низкого давления, подбор двигателя и комплектации под охоту, рыбалку и работу на удалённых объектах.</p>
+      <a href="#" class="btn-ivory">Подобрать модель</a>
+    </div>
+  </div>
+</section>
+</body>
+</html>
