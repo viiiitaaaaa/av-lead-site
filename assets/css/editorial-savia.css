@@ -7883,10 +7883,6 @@ body.niche-landing .editorial-grain,
 .sun-beam, .sun-beam-left, .sun-rays-diagonal {
   filter: none !important;
 }
-img[src$=".webp"],
-img[src$=".jpg"] {
-  background-color: #EFE9DF;
-}
 .ed-glass-pill {
   background-color: rgba(255, 255, 255, 0.96);
 }
