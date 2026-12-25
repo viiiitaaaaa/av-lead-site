@@ -121,6 +121,14 @@
         }
         selectedTariff = cfg.tariff;
         updateDirectLinks();
+
+  // ==================== YANDEX METRIKA GOALS (115767053) ====================
+  document.querySelectorAll('[data-contact]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const kind = el.getAttribute('data-contact') || 'other';
+      if (typeof window.ym === 'function') window.ym(115767053, 'reachGoal', 'click_' + kind);
+    });
+  });
       });
     });
   }
@@ -327,6 +335,7 @@
       updateDirectLinks();
       const st = form.querySelector('[data-niche-quiz-status]');
       if (st) st.textContent = 'Готово — ваши ответы подставлены в текст заявки ниже.';
+      if (typeof window.ym === 'function') window.ym(115767053, 'reachGoal', 'quiz_submit');
       const quizEl = document.getElementById('quiz');
       if (quizEl) quizEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
