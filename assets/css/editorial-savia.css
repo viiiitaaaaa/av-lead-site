@@ -6135,57 +6135,6 @@ header.top.is-scrolled::after {
   font-weight: 600;
 }
 
-.fg-niche-launch-card {
-  margin-top: 24px;
-  padding: 20px 22px;
-  border-radius: 22px;
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 241, 232, 0.94) 100%);
-  border: 1px solid rgba(30, 38, 43, 0.10);
-  box-shadow: var(--fg-bevel-light), var(--fg-card-shadow);
-  display: grid;
-  gap: 14px;
-}
-.fg-niche-launch-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.fg-niche-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(170, 118, 58, 0.12);
-  border: 1px solid rgba(170, 118, 58, 0.28);
-  color: var(--fg-gold-deep);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-}
-.fg-niche-price-line {
-  font-size: 14.5px;
-  color: var(--fg-ink);
-  line-height: 1.4;
-}
-.fg-niche-price-line strong {
-  font-family: var(--display);
-  font-weight: 700;
-  color: var(--fg-ink);
-}
-.fg-niche-launch-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-}
-.fg-niche-launch-actions .fg-btn-gold {
-  min-height: 48px;
-  padding: 10px 22px;
-  font-size: 14.5px;
-}
-
 .fg-niche-h1 {
   font-size: clamp(26px, 2.5vw, 35px) !important;
   line-height: 1.12 !important;
@@ -6197,25 +6146,121 @@ body.niche-landing .fg-hero-left .fg-hero-kicker {
   margin-bottom: 12px;
   font-size: 12px;
 }
-body.niche-landing .fg-niche-launch-card {
-  margin-top: 18px;
-  padding: 16px 20px;
+body.niche-landing .fg-niche-hero-cta {
+  margin-top: 22px;
+  margin-bottom: 0;
   gap: 12px;
 }
+body.niche-landing .fg-niche-hero-cta .fg-btn-gold,
+body.niche-landing .fg-niche-hero-cta .fg-btn-soft {
+  box-sizing: border-box;
+  min-height: 50px;
+  padding: 12px 24px;
+  font-size: 14.5px;
+  line-height: 1.2;
+  border-radius: 999px;
+}
 
-/* 1-column editorial snake card (no homepage clipart) */
+/* Compact horizontal niche pain -> solution steps with semantic icons */
+.fg-snake-flow.is-niche-flow {
+  gap: 12px;
+}
+.fg-snake-flow.is-niche-flow .fg-snake-step {
+  grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr);
+}
+.fg-snake-flow.is-niche-flow .fg-snake-card {
+  padding: 5px;
+  border-radius: 22px;
+}
+.fg-snake-flow.is-niche-flow .fg-snake-orb {
+  width: 34px;
+  height: 34px;
+}
 .fg-snake-inner.is-niche {
-  grid-template-columns: 1fr;
-  min-height: 192px;
-  padding: 26px 28px;
+  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-areas:
+    "ico head"
+    "ico body";
+  align-items: start;
+  column-gap: 14px;
+  row-gap: 5px;
+  min-height: 0;
+  padding: 15px 18px;
+  border-radius: 17px;
 }
-.fg-snake-inner.is-niche .fg-snake-content {
-  max-width: 92%;
+.fg-niche-ico {
+  grid-area: ico;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.fg-snake-inner.is-niche .fg-snake-bg-num {
-  top: 10px;
-  right: 18px;
-  font-size: 76px;
+.fg-niche-ico svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+.fg-niche-ico--pain {
+  background: linear-gradient(145deg, rgba(170, 85, 58, 0.14), rgba(170, 118, 58, 0.06));
+  border: 1px solid rgba(170, 85, 58, 0.22);
+  color: #9A4A30;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+.fg-niche-ico--sol {
+  background: linear-gradient(145deg, rgba(255, 227, 146, 0.19), rgba(170, 118, 58, 0.09));
+  border: 1px solid rgba(255, 227, 146, 0.32);
+  color: var(--fg-gold-light);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.fg-snake-card:hover .fg-niche-ico {
+  transform: translateY(-1px) scale(1.05);
+}
+.fg-niche-head {
+  grid-area: head;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.fg-snake-inner.is-niche .fg-snake-tag {
+  margin-bottom: 0;
+  padding: 3px 10px;
+  font-size: 10.5px;
+}
+.fg-niche-step-num {
+  font-family: var(--display);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  user-select: none;
+}
+.fg-snake-pain .fg-niche-step-num {
+  color: rgba(30, 38, 43, 0.28);
+}
+.fg-snake-solution .fg-niche-step-num {
+  color: rgba(255, 227, 146, 0.38);
+}
+.fg-niche-body {
+  grid-area: body;
+  min-width: 0;
+}
+.fg-snake-inner.is-niche h3 {
+  font-size: clamp(15px, 1.15vw, 16.5px);
+  line-height: 1.3;
+  margin: 0;
+  font-weight: 600;
+}
+.fg-snake-inner.is-niche p {
+  font-size: 14.5px;
+  line-height: 1.44;
+  margin: 0;
+  color: #EEF1F3;
 }
 
 /* Dark chamber list styling */
@@ -6338,17 +6383,43 @@ body.niche-landing .seo-fold {
   }
 }
 @media (max-width: 960px) {
+  .fg-snake-flow.is-niche-flow .fg-snake-step {
+    grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+  }
+  .fg-snake-flow.is-niche-flow .fg-snake-bridge {
+    flex-direction: row;
+    height: auto;
+    padding: 0 2px;
+  }
+  .fg-snake-flow.is-niche-flow .fg-snake-line {
+    height: 1.5px;
+    width: auto;
+    background: repeating-linear-gradient(
+      90deg,
+      rgba(170, 118, 58, 0.55) 0 4px,
+      transparent 4px 8px
+    );
+  }
+  .fg-snake-flow.is-niche-flow .fg-snake-orb {
+    width: 30px;
+    height: 30px;
+  }
+  .fg-snake-flow.is-niche-flow .fg-snake-orb svg {
+    transform: none;
+  }
   .fg-snake-inner.is-niche {
-    grid-template-columns: 1fr;
-    padding: 20px 18px;
+    grid-template-columns: 38px minmax(0, 1fr);
+    padding: 13px 14px;
+    column-gap: 11px;
   }
-  .fg-snake-inner.is-niche .fg-snake-content {
-    max-width: 100%;
+  .fg-niche-ico {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
   }
-  .fg-snake-inner.is-niche .fg-snake-bg-num {
-    font-size: 52px;
-    top: 8px;
-    right: 12px;
+  .fg-niche-ico svg {
+    width: 18px;
+    height: 18px;
   }
   .fg-fit-photo {
     transform: none;
@@ -6858,17 +6929,71 @@ a.rv-chip:hover {
     line-height: 1.36 !important;
     margin: 0 !important;
   }
+  .fg-snake-flow.is-niche-flow {
+    gap: 8px;
+  }
+  .fg-snake-flow.is-niche-flow .fg-snake-step {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .fg-snake-flow.is-niche-flow .fg-snake-card {
+    padding: 4px;
+    border-radius: 16px;
+  }
+  .fg-snake-flow.is-niche-flow .fg-snake-bridge {
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    padding: 0;
+  }
+  .fg-snake-flow.is-niche-flow .fg-snake-line {
+    display: none;
+  }
+  .fg-snake-flow.is-niche-flow .fg-snake-orb {
+    width: 24px;
+    height: 24px;
+  }
   .fg-snake-inner.is-niche {
-    padding: 12px 10px !important;
+    display: grid !important;
+    grid-template-columns: 26px minmax(0, 1fr) !important;
+    grid-template-areas:
+      "ico head"
+      "body body" !important;
+    align-items: center;
+    column-gap: 7px !important;
+    row-gap: 7px !important;
+    padding: 10px 10px 11px !important;
+    border-radius: 12px;
+    text-align: left !important;
+  }
+  .fg-snake-inner.is-niche .fg-niche-ico {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    margin-top: 0;
+  }
+  .fg-snake-inner.is-niche .fg-niche-ico svg {
+    width: 14px;
+    height: 14px;
   }
   .fg-snake-inner.is-niche .fg-snake-tag {
+    font-size: 9px;
+    padding: 2.5px 7px;
     max-width: 100%;
+    margin-bottom: 0;
   }
-  .fg-snake-inner.is-niche .fg-snake-bg-num {
-    display: block !important;
-    font-size: 28px !important;
-    top: 6px !important;
-    right: 8px !important;
+  .fg-snake-inner.is-niche .fg-niche-step-num {
+    display: none !important;
+  }
+  .fg-snake-inner.is-niche h3 {
+    font-size: 12.5px !important;
+    line-height: 1.24 !important;
+    margin: 0 !important;
+  }
+  .fg-snake-inner.is-niche p {
+    font-size: 11.5px !important;
+    line-height: 1.34 !important;
+    margin: 0 !important;
   }
 
   /* Dark chamber: 2 cards side by side */
