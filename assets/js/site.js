@@ -1,8 +1,8 @@
 (() => {
   // Единая точка контактов (обновите поля один раз — подхватятся на всех страницах сайта)
   window.SITE_CONTACTS = Object.assign({
-    telegramUsername: '',
-    whatsappPhone: '',
+    telegramUsername: 'RED404FOX',
+    whatsappPhone: '79271566951',
     maxUrl: '',
     email: ''
   }, window.SITE_CONTACTS || {});
@@ -121,6 +121,9 @@
         }
         selectedTariff = cfg.tariff;
         updateDirectLinks();
+      });
+    });
+  }
 
   // ==================== YANDEX METRIKA GOALS (115767053) ====================
   document.querySelectorAll('[data-contact]').forEach((el) => {
@@ -129,9 +132,6 @@
       if (typeof window.ym === 'function') window.ym(115767053, 'reachGoal', 'click_' + kind);
     });
   });
-      });
-    });
-  }
 
   // ==================== MOBILE DRAWER ====================
   const toggleBtn = document.getElementById('nav-toggle');
