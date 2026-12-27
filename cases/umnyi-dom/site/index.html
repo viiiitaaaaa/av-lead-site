@@ -4,453 +4,796 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
-<title>ATELIER KNX — Архитектурный умный дом и автоматизация</title>
+<title>Умный дом KNX и Wiren Board — проектирование и монтаж под ключ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet" />
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --bg: #141311;
-    --bg-2: #1B1916;
-    --travertine: #EAE4DA;
-    --stone: #9D9589;
-    --brass: #C5A572;
-    --line: rgba(234, 228, 218, 0.14);
-    --line-strong: rgba(234, 228, 218, 0.28);
-    --head: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
-    --body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    --bg: #0C0F13;
+    --bg-2: #11161E;
+    --bg-3: #12171F;
+    --card: #161D26;
+    --card-hi: #1D2632;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-hi: rgba(242, 173, 110, 0.42);
+    --brass: #D98236;
+    --brass-hi: #F2AD6E;
+    --brass-soft: rgba(217, 130, 54, 0.14);
+    --ink: #F3EFEA;
+    --muted: rgba(243, 239, 234, 0.70);
+    --muted-2: rgba(243, 239, 234, 0.50);
+    --ok: #34D399;
+    --ok-soft: rgba(52, 211, 153, 0.14);
+    --head: 'Manrope', system-ui, -apple-system, sans-serif;
+    --body: 'Golos Text', system-ui, -apple-system, sans-serif;
   }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; background: var(--bg); }
   body {
     background: var(--bg);
-    color: var(--travertine);
+    color: var(--ink);
     font-family: var(--body);
-    -webkit-font-smoothing: antialiased;
     line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
-  .wrap { width: min(1320px, 100% - 80px); margin: 0 auto; }
-  .screen { min-height: 900px; position: relative; display: flex; flex-direction: column; }
+  .nda { display: inline-block; filter: blur(4px); opacity: 0.84; user-select: none; }
+  .nda-soft { display: inline-block; filter: blur(3.2px); opacity: 0.8; user-select: none; }
+  .wrap { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: 44px; }
+  .sec { position: relative; min-height: 900px; display: flex; flex-direction: column; overflow: hidden; }
+  .sec-auto { position: relative; padding: 72px 0 40px; overflow: hidden; }
+  .ico { width: 16px; height: 16px; flex-shrink: 0; stroke: currentColor; stroke-width: 1.75; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .ico-sm { width: 14px; height: 14px; }
 
-  /* Header */
+  /* ── HEADER (68px) ── */
   .hdr {
-    position: absolute; top: 0; left: 0; right: 0; z-index: 20;
-    height: 82px; display: flex; align-items: center;
-    border-bottom: 1px solid rgba(234, 228, 218, 0.12);
-    background: linear-gradient(180deg, rgba(20, 19, 17, 0.72) 0%, rgba(20, 19, 17, 0) 100%);
+    position: relative; z-index: 20; height: 68px;
+    display: flex; align-items: center;
+    background: rgba(12, 15, 19, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
   }
-  .hdr-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-  .brand {
-    font-family: var(--head); font-size: 14px; font-weight: 600;
-    letter-spacing: 0.22em; text-transform: uppercase; color: var(--travertine);
+  .hdr-in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; }
+  .brand { justify-self: start; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--head); font-weight: 600; font-size: 15px; white-space: nowrap; }
+  .brand-mark {
+    width: 32px; height: 32px; border-radius: 9px;
+    background: linear-gradient(135deg, rgba(242,173,110,0.20), rgba(217,130,54,0.08));
+    border: 1px solid var(--border-hi); color: var(--brass-hi);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .nav { justify-self: center; display: flex; align-items: center; gap: 26px; }
+  .nav a { font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; transition: color .16s; white-space: nowrap; }
+  .nav a:hover { color: var(--ink); }
+  .hdr-right { justify-self: end; display: flex; align-items: center; gap: 16px; }
+  .hdr-tel { font-family: var(--head); font-size: 13.5px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+  .btn-brass {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 42px; padding: 0 20px; border-radius: 10px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, #F2AD6E 0%, #D98236 100%);
+    color: #0C0F13; font-family: var(--head); font-size: 13.5px; font-weight: 600;
     text-decoration: none; white-space: nowrap;
+    box-shadow: 0 10px 26px rgba(217, 130, 54, 0.26);
+    transition: transform .15s, box-shadow .15s;
   }
-  .brand span { color: var(--brass); }
-  .nav { display: flex; gap: 36px; }
-  .nav a {
-    font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase;
-    color: rgba(234, 228, 218, 0.78); text-decoration: none; transition: color .2s;
+  .btn-brass:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(217, 130, 54, 0.34); }
+  .btn-brass-lg { height: 48px; padding: 0 24px; font-size: 14.5px; }
+  .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 48px; padding: 0 22px; border-radius: 10px; cursor: pointer;
+    background: rgba(12, 15, 19, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(10px);
+    color: var(--ink); font-family: var(--head); font-size: 14px; font-weight: 500;
+    text-decoration: none; white-space: nowrap;
+    transition: border-color .16s, background .16s;
   }
-  .nav a:hover { color: var(--travertine); }
-  .hdr-cta {
-    font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--travertine); text-decoration: none; white-space: nowrap;
-    padding-bottom: 4px; border-bottom: 1px solid var(--brass);
-  }
+  .btn-ghost:hover { border-color: var(--brass-hi); background: rgba(217, 130, 54, 0.12); }
 
-  /* Screen 1: Full-bleed architectural hero */
-  .hero {
-    min-height: 900px; position: relative; overflow: hidden;
-    display: flex; align-items: flex-end; background: var(--bg);
+  /* ── SEC 1: HERO ── */
+  .hero { background: var(--bg); }
+  .hero-bg { position: absolute; inset: 0; z-index: 1; }
+  .hero-bg img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center 54%;
+    display: block; filter: brightness(0.92) saturate(1.04);
+    transition: filter .45s ease;
   }
-  .hero-bg {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; object-position: center 46%;
-    transition: filter .55s ease, transform 1.2s ease;
-  }
-  .hero[data-scene="cinema"] .hero-bg { filter: brightness(0.68) contrast(1.08) saturate(0.9); }
-  .hero[data-scene="night"] .hero-bg { filter: brightness(0.46) contrast(1.12) saturate(0.75); }
-  .hero-veil {
-    position: absolute; inset: 0;
+  .hero-tint {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
     background:
-      linear-gradient(180deg, rgba(20, 19, 17, 0.42) 0%, rgba(20, 19, 17, 0.08) 38%, rgba(20, 19, 17, 0.88) 100%),
-      linear-gradient(90deg, rgba(20, 19, 17, 0.72) 0%, rgba(20, 19, 17, 0.25) 55%, rgba(20, 19, 17, 0.12) 100%);
+      linear-gradient(94deg, rgba(12,15,19,0.92) 0%, rgba(12,15,19,0.72) 38%, rgba(12,15,19,0.28) 68%, rgba(12,15,19,0.56) 100%),
+      linear-gradient(180deg, rgba(12,15,19,0.42) 0%, rgba(12,15,19,0.06) 36%, rgba(12,15,19,0.88) 100%);
   }
-  .hero-content {
-    position: relative; z-index: 5; width: 100%;
-    padding: 120px 0 68px;
+  .hero-glow {
+    position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    background: radial-gradient(circle at 60% 42%, rgba(242, 173, 110, 0.16), transparent 46%);
+    transition: background .45s ease;
   }
+  .hero[data-scene="morning"] .hero-bg img { filter: brightness(1.06) saturate(1.05); }
+  .hero[data-scene="morning"] .hero-glow { background: radial-gradient(circle at 62% 35%, rgba(255, 240, 210, 0.28), transparent 52%); }
+  .hero[data-scene="cinema"] .hero-bg img { filter: brightness(0.54) contrast(1.08) saturate(0.9); }
+  .hero[data-scene="cinema"] .hero-glow { background: radial-gradient(circle at 58% 60%, rgba(217, 130, 54, 0.22), transparent 42%); }
+  .hero[data-scene="guests"] .hero-bg img { filter: brightness(1.0) saturate(1.12); }
+  .hero[data-scene="guests"] .hero-glow { background: radial-gradient(circle at 56% 42%, rgba(248, 196, 120, 0.26), transparent 52%); }
+  .hero[data-scene="away"] .hero-bg img { filter: brightness(0.46) saturate(0.55); }
+  .hero[data-scene="away"] .hero-glow { background: radial-gradient(circle at 55% 45%, rgba(56, 189, 248, 0.10), transparent 46%); }
+  .hero[data-scene="night"] .hero-bg img { filter: brightness(0.38) saturate(0.75); }
+  .hero[data-scene="night"] .hero-glow { background: radial-gradient(circle at 58% 72%, rgba(217, 130, 54, 0.14), transparent 36%); }
+
+  .hero-body { position: relative; z-index: 10; flex: 1; display: flex; align-items: center; padding: 36px 0 42px; }
   .hero-grid {
-    display: grid; grid-template-columns: minmax(0, 1.35fr) auto;
-    align-items: flex-end; gap: 48px;
+    display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    gap: 40px; align-items: center; width: 100%;
   }
+  .hero-grid > * { min-width: 0; }
   .eyebrow {
-    font-size: 11.5px; letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--brass); margin-bottom: 20px; display: block;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 13px; border-radius: 999px;
+    background: rgba(12, 15, 19, 0.62); border: 1px solid var(--border-hi);
+    backdrop-filter: blur(10px);
+    color: var(--brass-hi); font-size: 12.5px; font-weight: 500; margin-bottom: 18px;
+    white-space: nowrap;
   }
   h1 {
-    font-family: var(--head); font-weight: 500;
-    font-size: clamp(42px, 5.2vw, 76px); line-height: 1.01;
-    letter-spacing: -0.03em; color: var(--travertine);
-    max-width: 780px; margin-bottom: 24px;
+    font-family: var(--head); font-size: clamp(36px, 4vw, 54px);
+    font-weight: 600; line-height: 1.06; letter-spacing: -0.025em;
+    color: #FFFFFF; margin-bottom: 18px; max-width: 620px;
   }
-  .hero-sub {
-    font-size: 17px; line-height: 1.62; color: rgba(234, 228, 218, 0.78);
-    max-width: 520px; font-weight: 300; margin-bottom: 36px;
+  h1 span { color: var(--brass-hi); }
+  .hero-lead {
+    font-size: 16.5px; line-height: 1.56; color: rgba(243, 239, 234, 0.86);
+    max-width: 520px; margin-bottom: 26px;
   }
-  .hero-actions { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
-  .btn-main {
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+    padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.14);
+    max-width: 600px;
+  }
+  .h-stat-val { display: flex; align-items: center; gap: 7px; font-family: var(--head); font-size: 19px; font-weight: 600; color: #FFFFFF; white-space: nowrap; }
+  .h-stat-val .ico { color: var(--brass-hi); width: 15px; height: 15px; }
+  .h-stat-lbl { font-size: 12.5px; color: rgba(243, 239, 234, 0.68); margin-top: 3px; line-height: 1.32; }
+
+  .room-pins { position: relative; z-index: 8; display: flex; flex-wrap: wrap; gap: 9px; justify-content: flex-end; margin-bottom: 14px; }
+  .pin {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 12px; border-radius: 999px;
+    background: rgba(12, 15, 19, 0.68);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(12px);
+    font-size: 12px; font-weight: 500; color: var(--ink);
+  }
+  .pin i { width: 7px; height: 7px; border-radius: 50%; background: var(--brass-hi); box-shadow: 0 0 10px var(--brass); }
+
+  /* Wall-mounted touch panel */
+  .panel-wrap { display: flex; flex-direction: column; align-items: flex-end; }
+  .wall-panel {
+    width: 100%; max-width: 472px;
+    border-radius: 26px; padding: 10px;
+    background: linear-gradient(155deg, #3A342E 0%, #171A1F 42%, #0B0E12 100%);
+    box-shadow:
+      0 34px 76px rgba(0, 0, 0, 0.62),
+      0 0 0 1px rgba(242, 173, 110, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+  .wall-screen {
+    border-radius: 18px; padding: 20px;
+    background:
+      radial-gradient(ellipse 90% 70% at 88% 12%, rgba(217, 130, 54, 0.16), transparent 60%),
+      linear-gradient(180deg, rgba(20, 25, 33, 0.96) 0%, rgba(12, 15, 20, 0.98) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .wp-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .wp-room { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .wp-status { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--ok); font-weight: 500; }
+  .wp-status i { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+  .wp-main { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; padding-bottom: 15px; margin-bottom: 15px; border-bottom: 1px solid var(--border); }
+  .wp-clock { font-family: var(--head); font-size: 46px; font-weight: 500; line-height: 0.98; letter-spacing: -0.03em; color: #FFFFFF; }
+  .wp-desc { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .wp-temp-box { text-align: right; }
+  .wp-temp { font-family: var(--head); font-size: 28px; font-weight: 600; color: var(--brass-hi); line-height: 1; }
+  .wp-sub { font-size: 11.5px; color: var(--muted-2); margin-top: 4px; }
+  .wp-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+  .sc-tile {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 11px;
+    padding: 13px 12px; border-radius: 13px; cursor: pointer; text-align: left;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--ink); font-family: var(--head);
+    transition: background .18s, border-color .18s, color .18s;
+  }
+  .sc-tile:hover { background: rgba(255, 255, 255, 0.085); border-color: rgba(242, 173, 110, 0.35); }
+  .sc-tile.active {
+    background: linear-gradient(145deg, #F4EFE8 0%, #E7DCCE 100%);
+    border-color: #FFFFFF; color: #11151B;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+  }
+  .sc-tile .ico { color: var(--brass-hi); width: 17px; height: 17px; }
+  .sc-tile.active .ico { color: #B45D18; }
+  .sc-name { font-size: 13px; font-weight: 600; line-height: 1.1; }
+  .wp-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 13px; font-size: 11.5px; color: var(--muted-2); }
+
+  /* ── SECTION HEADINGS ── */
+  .sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 24px; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 12.5px; font-weight: 500; color: var(--brass-hi); margin-bottom: 6px;
+  }
+  h2 { font-family: var(--head); font-size: clamp(26px, 2.9vw, 38px); font-weight: 600; line-height: 1.12; letter-spacing: -0.025em; color: #FFFFFF; }
+  .sec-note { max-width: 420px; font-size: 14.5px; color: var(--muted); line-height: 1.5; }
+
+  /* ── SEC 2: 6 SYSTEMS ── */
+  .sec-systems { background: var(--bg-2); border-top: 1px solid var(--border); padding: 36px 0; justify-content: center; }
+  .sec-systems .sec-head { margin-bottom: 18px; }
+  .sys-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+  .sys-card {
+    display: flex; flex-direction: column;
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; transition: border-color .2s, transform .2s;
+  }
+  .sys-card:hover { border-color: var(--border-hi); transform: translateY(-2px); }
+  .sys-media { position: relative; aspect-ratio: 16 / 7.6; overflow: hidden; background: #0C0F13; }
+  .sys-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+  .sys-card:hover .sys-media img { transform: scale(1.03); }
+  .sys-media::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, transparent 52%, rgba(22, 29, 38, 0.84) 100%);
+  }
+  .sys-badge {
+    position: absolute; top: 10px; left: 10px; z-index: 2;
+    width: 32px; height: 32px; border-radius: 9px;
+    background: rgba(12, 15, 19, 0.72); border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px); color: var(--brass-hi);
     display: inline-flex; align-items: center; justify-content: center;
-    height: 52px; padding: 0 30px; background: var(--travertine); color: var(--bg);
-    font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
-    text-decoration: none; border: none; cursor: pointer; transition: background .2s;
   }
-  .btn-main:hover { background: var(--brass); }
-  .btn-link {
-    font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--travertine); text-decoration: none; padding-bottom: 5px;
-    border-bottom: 1px solid var(--line-strong); transition: border-color .2s;
+  .sys-body { padding: 13px 16px 14px; display: flex; flex-direction: column; flex: 1; }
+  .sys-body h3 { font-family: var(--head); font-size: 16.5px; font-weight: 600; color: #FFFFFF; margin-bottom: 4px; }
+  .sys-body p { font-size: 13px; color: var(--muted); line-height: 1.42; margin-bottom: 10px; flex: 1; }
+  .sys-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .sys-price { font-family: var(--head); font-size: 14px; font-weight: 600; color: var(--brass-hi); white-space: nowrap; }
+  .sys-add {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 6px 12px; border-radius: 8px; cursor: pointer;
+    background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border);
+    color: var(--ink); font-size: 12.5px; font-weight: 500; font-family: var(--head);
+    white-space: nowrap; transition: background .15s, border-color .15s, color .15s;
   }
-  .btn-link:hover { border-color: var(--brass); }
+  .sys-add:hover { background: var(--brass-soft); border-color: var(--border-hi); color: var(--brass-hi); }
 
-  /* Subtle scene switcher (no SaaS box) */
-  .scene-bar {
-    display: flex; flex-direction: column; align-items: flex-end; gap: 14px;
-    padding-bottom: 4px;
+  /* ── SEC 3: SHIELD + KNX VS WIREN BOARD ── */
+  .sec-eng { background: var(--bg); border-top: 1px solid var(--border); padding: 62px 0; justify-content: center; }
+  .eng-grid { display: grid; grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr); gap: 38px; align-items: center; }
+  .eng-grid > * { min-width: 0; }
+  .shield-frame {
+    position: relative; border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--border); background: #090C10;
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.5);
   }
-  .scene-label {
-    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
-    color: rgba(234, 228, 218, 0.56);
+  .shield-frame img { width: 100%; height: 420px; object-fit: cover; display: block; }
+  .shield-cap {
+    position: absolute; top: 14px; left: 14px;
+    padding: 6px 12px; border-radius: 999px;
+    background: rgba(12, 15, 19, 0.76); border: 1px solid rgba(255,255,255,0.16);
+    backdrop-filter: blur(8px); font-size: 12px; color: var(--ink); font-weight: 500;
   }
-  .scene-tabs {
-    display: flex; gap: 24px; border-top: 1px solid var(--line-strong); padding-top: 12px;
+  .bench-card {
+    margin-top: 16px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px 20px;
   }
-  .scene-tab {
-    background: none; border: none; cursor: pointer; padding: 0 0 6px;
-    font-family: var(--body); font-size: 12.5px; letter-spacing: 0.1em;
-    text-transform: uppercase; color: rgba(234, 228, 218, 0.52);
-    border-bottom: 1px solid transparent; transition: all .2s;
-  }
-  .scene-tab[aria-pressed="true"] {
-    color: var(--travertine); border-bottom-color: var(--brass);
-  }
+  .bench-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .bench-head strong { font-family: var(--head); font-size: 15.5px; font-weight: 600; color: #FFFFFF; }
+  .bench-pill { font-size: 11.5px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: var(--ok-soft); color: var(--ok); }
+  .bench-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--muted); }
+  .bench-row span { display: inline-flex; align-items: center; gap: 8px; }
+  .bench-row .ico { color: var(--ok); }
+  .bench-row b { font-family: var(--head); font-size: 13px; color: var(--ink); font-weight: 500; white-space: nowrap; }
 
-  /* Screen 2: Architectural hairline configurator */
-  .cfg-screen {
-    background: var(--bg); padding: 92px 0; border-top: 1px solid var(--line);
-    justify-content: center;
+  .cmp-box { background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-top: 20px; }
+  .cmp-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .cmp-tbl th {
+    text-align: left; padding: 13px 16px; font-family: var(--head); font-size: 12px;
+    font-weight: 600; color: var(--muted-2);
+    background: rgba(255, 255, 255, 0.025); border-bottom: 1px solid var(--border);
   }
-  .sec-head {
-    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.7fr);
-    gap: 48px; align-items: end; margin-bottom: 56px;
-  }
-  h2 {
-    font-family: var(--head); font-weight: 500;
-    font-size: clamp(32px, 3.6vw, 50px); line-height: 1.06;
-    letter-spacing: -0.025em; color: var(--travertine);
-  }
-  .sec-note { font-size: 15px; line-height: 1.65; color: var(--stone); font-weight: 300; }
-  .type-switch {
-    display: inline-flex; gap: 28px; border-bottom: 1px solid var(--line);
-    margin-bottom: 40px;
-  }
-  .type-btn {
-    background: none; border: none; cursor: pointer;
-    padding: 0 0 14px; font-family: var(--body); font-size: 13px;
-    letter-spacing: 0.08em; text-transform: uppercase; color: var(--stone);
-    border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all .2s;
-  }
-  .type-btn.active { color: var(--travertine); border-bottom-color: var(--brass); }
-  .cfg-grid {
-    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
-    gap: 64px; align-items: start;
-  }
-  .cfg-list { border-top: 1px solid var(--line); }
-  .cfg-row {
-    display: grid; grid-template-columns: 28px minmax(0, 1fr) auto;
-    gap: 20px; align-items: start; padding: 24px 0;
-    border-bottom: 1px solid var(--line); cursor: pointer;
-    transition: border-color .2s;
-  }
-  .cfg-row:hover { border-bottom-color: var(--line-strong); }
-  .cfg-row input { display: none; }
-  .cfg-mark {
-    width: 18px; height: 18px; margin-top: 3px;
-    border: 1px solid var(--line-strong); position: relative; transition: all .2s;
-  }
-  .cfg-row.on .cfg-mark {
-    border-color: var(--brass); background: var(--brass);
-  }
-  .cfg-row.on .cfg-mark::after {
-    content: ""; position: absolute; left: 5px; top: 1px; width: 5px; height: 10px;
-    border: solid var(--bg); border-width: 0 1.8px 1.8px 0; transform: rotate(45deg);
-  }
-  .cfg-title { font-family: var(--head); font-size: 18px; font-weight: 500; margin-bottom: 4px; }
-  .cfg-desc { font-size: 13.5px; color: var(--stone); line-height: 1.5; }
-  .cfg-price {
-    font-family: var(--head); font-size: 15px; color: var(--brass);
-    white-space: nowrap; font-variant-numeric: tabular-nums; padding-top: 2px;
-  }
-  .cfg-summary {
-    border-top: 2px solid var(--brass); padding-top: 28px;
-  }
-  .sum-label {
-    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--stone); margin-bottom: 12px;
-  }
-  .sum-val {
-    font-family: var(--head); font-size: 46px; font-weight: 500;
-    letter-spacing: -0.03em; line-height: 1.05; color: var(--travertine);
-    font-variant-numeric: tabular-nums; margin-bottom: 28px;
-  }
-  .sum-meta { border-top: 1px solid var(--line); margin-bottom: 32px; }
-  .sum-meta div {
-    display: flex; justify-content: space-between; gap: 12px;
-    padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 13.5px;
-  }
-  .sum-meta span { color: var(--stone); }
-  .sum-meta strong { color: var(--travertine); font-weight: 500; }
+  .cmp-tbl td { padding: 13px 16px; border-bottom: 1px solid var(--border); color: var(--ink); }
+  .cmp-tbl tr:last-child td { border-bottom: none; }
+  .cmp-tbl td:first-child { color: var(--muted); width: 32%; }
+  .cmp-hi { color: var(--brass-hi); font-weight: 500; }
 
-  /* Screen 3: Systems comparison + real panel photo */
-  .sys-screen {
-    background: var(--travertine); color: var(--bg); padding: 92px 0;
-    justify-content: center;
+  .finish-box {
+    margin-top: 18px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 18px;
+    display: grid; grid-template-columns: 112px 1fr; gap: 16px; align-items: center;
   }
-  .sys-screen h2 { color: var(--bg); }
-  .sys-screen .eyebrow { color: #8A6B3E; }
-  .sys-screen .sec-note { color: #5C554C; }
-  .sys-grid {
-    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: 56px; align-items: stretch;
+  .finish-thumb { width: 112px; height: 78px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+  .finish-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: filter .25s ease; }
+  .finish-title { font-size: 12px; color: var(--muted-2); }
+  .finish-name { font-family: var(--head); font-size: 16px; font-weight: 600; color: #FFFFFF; margin: 2px 0 8px; }
+  .swatch-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sw-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+    color: var(--muted); font-size: 12.5px; font-weight: 500; font-family: var(--head);
   }
-  .sys-photo {
-    position: relative; overflow: hidden; min-height: 500px; background: #D7D0C4;
-  }
-  .sys-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .sys-table { display: flex; flex-direction: column; justify-content: space-between; }
-  .sys-block {
-    padding: 32px 0; border-top: 1px solid rgba(20, 19, 17, 0.16);
-  }
-  .sys-block:last-child { border-bottom: 1px solid rgba(20, 19, 17, 0.16); }
-  .sys-block-head {
-    display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px;
-  }
-  .sys-block h3 { font-family: var(--head); font-size: 28px; font-weight: 500; letter-spacing: -0.02em; }
-  .sys-origin { font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #7C6F5B; }
-  .sys-block p { font-size: 15px; line-height: 1.62; color: #4A453E; margin-bottom: 18px; }
-  .sys-specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .sys-specs span { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #7C6F5B; }
-  .sys-specs strong { font-family: var(--head); font-size: 15px; font-weight: 600; color: var(--bg); }
+  .sw-btn i { width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28); }
+  .sw-btn.active { border-color: var(--brass-hi); color: #FFFFFF; background: var(--brass-soft); }
 
-  /* Screen 4: Objects + quiet consultation form */
-  .end-screen {
-    background: var(--bg-2); padding: 92px 0 64px;
-    border-top: 1px solid var(--line); justify-content: space-between;
+  /* ── SEC 4: CONFIGURATOR + 4 STAGES ── */
+  .sec-calc { background: var(--bg-3); border-top: 1px solid var(--border); padding: 56px 0; justify-content: center; }
+  .calc-grid { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); gap: 22px; align-items: stretch; }
+  .calc-grid > * { min-width: 0; }
+  .calc-controls { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+  .seg-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: max-content; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(12, 15, 19, 0.6); border: 1px solid var(--border); }
+  .seg-btn {
+    padding: 8px 14px; border-radius: 9px; border: none; cursor: pointer;
+    background: transparent; color: var(--muted); font-family: var(--head); font-size: 13px; font-weight: 500;
+    white-space: nowrap; transition: background .15s, color .15s;
   }
-  .end-grid {
-    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    gap: 72px; align-items: start;
+  .seg-btn.active { background: var(--card-hi); color: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(242, 173, 110, 0.45); }
+  .opt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .opt-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 13px 14px; border-radius: 13px; cursor: pointer; text-align: left;
+    background: rgba(12, 15, 19, 0.42); border: 1px solid var(--border);
+    color: var(--ink); font-family: var(--body); transition: border-color .15s, background .15s;
   }
-  .proj-item {
-    display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 24px;
-    padding: 24px 0; border-top: 1px solid var(--line); align-items: center;
+  .opt-card.active { background: rgba(217, 130, 54, 0.11); border-color: var(--border-hi); }
+  .opt-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .opt-ic { width: 32px; height: 32px; border-radius: 9px; background: rgba(255,255,255,0.05); color: var(--brass-hi); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .opt-name { display: block; font-family: var(--head); font-size: 13.5px; font-weight: 600; color: #FFFFFF; line-height: 1.2; }
+  .opt-price { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .opt-check {
+    width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22);
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: transparent;
   }
-  .proj-item:last-child { border-bottom: 1px solid var(--line); }
-  .proj-item img { width: 160px; height: 110px; object-fit: cover; display: block; }
-  .proj-item h3 { font-family: var(--head); font-size: 20px; font-weight: 500; margin-bottom: 6px; }
-  .proj-item p { font-size: 13.5px; color: var(--stone); margin-bottom: 6px; }
-  .proj-meta { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass); }
-  .form-box { border-top: 2px solid var(--brass); padding-top: 28px; }
-  .form-box h3 { font-family: var(--head); font-size: 28px; font-weight: 500; margin-bottom: 10px; }
-  .form-box p { font-size: 14.5px; color: var(--stone); margin-bottom: 28px; }
-  .field { margin-bottom: 20px; }
-  .field label {
-    display: block; font-size: 11px; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--stone); margin-bottom: 8px;
+  .opt-card.active .opt-check { background: var(--brass); border-color: var(--brass); color: #0C0F13; }
+
+  .summary-panel {
+    background: linear-gradient(160deg, #1B232F 0%, #12171F 100%);
+    border: 1px solid var(--border-hi); border-radius: 20px; padding: 24px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.38);
   }
-  .field input {
-    width: 100%; background: transparent; border: none;
-    border-bottom: 1px solid var(--line-strong); padding: 12px 0;
-    color: var(--travertine); font-family: var(--body); font-size: 15px; outline: none;
-  }
-  .field input:focus { border-bottom-color: var(--brass); }
-  .form-msg { margin-top: 14px; font-size: 13.5px; color: var(--brass); min-height: 20px; }
-  .ftr {
-    display: flex; justify-content: space-between; align-items: center; gap: 24px;
-    padding-top: 32px; margin-top: 64px; border-top: 1px solid var(--line);
-    font-size: 12.5px; color: var(--stone); flex-wrap: wrap;
+  .sum-top-tag { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .sum-lbl { font-size: 13px; color: var(--muted); font-weight: 500; }
+  .demo-badge { font-size: 11.5px; font-weight: 500; padding: 3px 9px; border-radius: 999px; background: var(--brass-soft); color: var(--brass-hi); }
+  .sum-total { font-family: var(--head); font-size: clamp(32px, 3vw, 42px); font-weight: 600; color: var(--brass-hi); letter-spacing: -0.025em; line-height: 1.08; }
+  .sum-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 18px; }
+  .sum-chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.06); color: var(--muted); }
+  .sum-rows { border-top: 1px solid var(--border); padding-top: 14px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 9px; }
+  .sum-row { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; color: var(--muted); }
+  .sum-row b { font-family: var(--head); color: #FFFFFF; font-weight: 500; }
+  .sum-row b.ok { color: var(--ok); }
+  .bar { height: 7px; border-radius: 999px; overflow: hidden; display: flex; background: rgba(255,255,255,0.07); margin-bottom: 8px; }
+  .bar span:nth-child(1) { background: #38BDF8; width: 15%; }
+  .bar span:nth-child(2) { background: var(--brass); width: 65%; }
+  .bar span:nth-child(3) { background: var(--ok); width: 20%; }
+  .bar-lbl { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted-2); margin-bottom: 16px; }
+
+  .stages-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+  .stage-card { background: var(--card); border: 1px solid var(--border); border-radius: 15px; padding: 16px 18px; }
+  .stage-num { font-size: 12px; color: var(--brass-hi); font-weight: 500; margin-bottom: 5px; }
+  .stage-card h3 { font-family: var(--head); font-size: 16px; font-weight: 600; color: #FFFFFF; margin-bottom: 5px; }
+  .stage-card p { font-size: 13px; color: var(--muted); line-height: 1.44; }
+
+  /* ── SEC 5: EXAMPLES, FAQ, FORM, FOOTER ── */
+  .sec-bottom { background: var(--bg); border-top: 1px solid var(--border); }
+  .proj-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 52px; }
+  .proj-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; }
+  .proj-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--brass-hi); font-weight: 500; margin-bottom: 8px; }
+  .proj-card h3 { font-family: var(--head); font-size: 17px; font-weight: 600; color: #FFFFFF; margin-bottom: 8px; }
+  .proj-meta { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  .proj-price { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-family: var(--head); font-size: 14px; font-weight: 600; color: #FFFFFF; }
+
+  .final-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 28px; align-items: start; margin-bottom: 48px; }
+  .faq-list { display: flex; flex-direction: column; gap: 10px; }
+  details.faq { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 15px 18px; }
+  details.faq summary { cursor: pointer; font-family: var(--head); font-weight: 600; font-size: 15px; color: #FFFFFF; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after { content: "+"; color: var(--brass-hi); font-size: 18px; font-weight: 500; }
+  details.faq[open] summary::after { content: "−"; }
+  details.faq p { margin-top: 10px; font-size: 14px; color: var(--muted); line-height: 1.52; }
+
+  .pdf-form { background: var(--card); border: 1px solid var(--border-hi); border-radius: 18px; padding: 24px; }
+  .pdf-form h3 { font-family: var(--head); font-size: 21px; font-weight: 600; color: #FFFFFF; margin-bottom: 6px; }
+  .pdf-form .lead { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+  .field { width: 100%; height: 46px; padding: 0 14px; border-radius: 10px; background: rgba(12,15,19,0.65); border: 1px solid var(--border); color: #FFFFFF; font-family: var(--body); font-size: 14px; margin-bottom: 10px; }
+  .field:focus { outline: none; border-color: var(--brass-hi); }
+  .form-note { font-size: 12px; color: var(--muted-2); margin-top: 10px; line-height: 1.4; }
+  .form-ok { display: none; margin-top: 12px; padding: 11px 13px; border-radius: 10px; background: var(--ok-soft); color: var(--ok); font-size: 13px; font-weight: 500; }
+
+  .ftr { border-top: 1px solid var(--border); padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--muted-2); }
+
+  /* ── TABLET ── */
+  @media (max-width: 1080px) {
+    .hdr-in { display: flex; justify-content: space-between; }
+    .nav, .hdr-tel { display: none; }
+    .hero-grid, .eng-grid, .calc-grid, .final-grid { grid-template-columns: 1fr; }
+    .panel-wrap { align-items: stretch; }
+    .wall-panel { max-width: 100%; }
+    .room-pins { justify-content: flex-start; }
+    .sys-grid, .proj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stages-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
-  @media (max-width: 900px) {
-    .wrap { width: calc(100% - 36px); }
-    .nav { display: none; }
-    .screen { min-height: auto; }
-    .hero { min-height: 760px; }
-    .hero-grid, .sec-head, .cfg-grid, .sys-grid, .end-grid { grid-template-columns: 1fr; gap: 32px; }
-    .scene-bar { align-items: flex-start; }
-    .hero-content { padding: 120px 0 44px; }
-    .cfg-screen, .sys-screen, .end-screen { padding: 56px 0; }
-    .sys-photo { min-height: 280px; }
-    .sys-specs { grid-template-columns: 1fr 1fr; }
-    .proj-item { grid-template-columns: 110px minmax(0, 1fr); gap: 16px; }
-    .proj-item img { width: 110px; height: 84px; }
-    .hdr-cta { font-size: 11px; }
-    .sum-val { font-size: 36px; }
+  /* ── COMPACT 2-UP MOBILE (390×844 & 375×812) ── */
+  @media (max-width: 640px) {
+    .wrap { padding-inline: 16px; }
+    .sec { min-height: auto; }
+    .hdr { height: 56px; }
+    .brand { font-size: 14px; }
+    .brand-mark { width: 28px; height: 28px; border-radius: 8px; }
+    .hdr .btn-brass { height: 36px; padding: 0 13px; font-size: 12.5px; }
+
+    /* Mobile-1: hero + full wall panel fit inside 844px */
+    .hero-body { padding: 16px 0 18px; }
+    .hero-grid { gap: 16px; }
+    .eyebrow { font-size: 11.5px; padding: 5px 11px; margin-bottom: 10px; }
+    h1 { font-size: 27px; line-height: 1.1; margin-bottom: 9px; }
+    .hero-lead { font-size: 13px; line-height: 1.42; margin-bottom: 14px; }
+    .hero-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .hero-cta .btn-brass-lg, .hero-cta .btn-ghost { width: 100%; height: 42px; padding: 0 10px; font-size: 13px; }
+    .hero-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 12px; }
+    .hero-stats > div:nth-child(4) { display: none; }
+    .h-stat-val { font-size: 15px; gap: 5px; }
+    .h-stat-val .ico { width: 13px; height: 13px; }
+    .h-stat-lbl { font-size: 10.5px; line-height: 1.2; margin-top: 2px; }
+    .h-stat-lbl br { display: none; }
+    .room-pins { display: none; }
+    .wall-panel { border-radius: 20px; padding: 7px; }
+    .wall-screen { border-radius: 14px; padding: 13px; }
+    .wp-top { margin-bottom: 8px; }
+    .wp-room, .wp-status { font-size: 11px; }
+    .wp-main { padding-bottom: 10px; margin-bottom: 10px; }
+    .wp-clock { font-size: 32px; }
+    .wp-desc { font-size: 11px; margin-top: 3px; }
+    .wp-temp { font-size: 21px; }
+    .wp-sub { font-size: 10.5px; }
+    .wp-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .sc-tile { padding: 8px 8px; gap: 6px; border-radius: 10px; }
+    .sc-tile .ico { width: 14px; height: 14px; }
+    .sc-name { font-size: 11.5px; }
+    .wp-foot { margin-top: 9px; font-size: 10.5px; }
+
+    /* Mobile-2: crisp 2-up photo card grid */
+    .sec-systems { padding: 26px 0 32px; }
+    .sec-systems .sec-head { margin-bottom: 14px; gap: 6px; }
+    .kicker { font-size: 11.5px; margin-bottom: 4px; }
+    h2 { font-size: 23px; line-height: 1.15; }
+    .sec-note { font-size: 12.5px; line-height: 1.4; }
+    .sys-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .sys-card { border-radius: 13px; }
+    .sys-media { aspect-ratio: 16 / 10; }
+    .sys-badge { top: 7px; left: 7px; width: 26px; height: 26px; border-radius: 7px; }
+    .sys-badge .ico { width: 13px; height: 13px; }
+    .sys-body { padding: 9px 10px 10px; }
+    .sys-body h3 { font-size: 13.5px; line-height: 1.2; margin-bottom: 4px; }
+    .sys-body p { font-size: 11px; line-height: 1.32; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .sys-foot { padding-top: 8px; gap: 6px; }
+    .sys-price { font-size: 11.5px; }
+    .sys-add { padding: 4px 8px; font-size: 11px; border-radius: 7px; }
+    .sys-add-txt { display: none; }
+
+    /* Mobile-3: neat 1-row switches + 2x3 options + visible total */
+    .sec-eng { padding: 38px 0; }
+    .shield-frame img { height: 220px; }
+    .finish-box { grid-template-columns: 1fr; }
+    .finish-thumb { width: 100%; height: 130px; }
+    .cmp-tbl th, .cmp-tbl td { padding: 10px 10px; font-size: 12px; }
+
+    .sec-calc { padding: 24px 0 32px; }
+    .sec-calc .sec-head { margin-bottom: 12px; gap: 6px; }
+    .calc-grid { gap: 12px; }
+    .calc-controls { padding: 12px; gap: 10px; border-radius: 15px; }
+    .seg-row { flex-direction: column; gap: 8px; }
+    .seg { display: grid; width: 100%; grid-auto-flow: column; grid-auto-columns: 1fr; }
+    .seg-btn { padding: 8px 6px; font-size: 11.5px; text-align: center; }
+    .opt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .opt-card { padding: 9px 8px; gap: 5px; border-radius: 10px; }
+    .opt-left { gap: 6px; }
+    .opt-ic { width: 24px; height: 24px; border-radius: 6px; }
+    .opt-ic .ico { width: 12px; height: 12px; }
+    .opt-name { font-size: 11px; }
+    .opt-price { font-size: 10.5px; }
+    .opt-check { width: 17px; height: 17px; border-radius: 5px; }
+    .summary-panel { padding: 14px 16px; border-radius: 15px; }
+    .sum-top-tag { margin-bottom: 4px; }
+    .sum-lbl { font-size: 12px; }
+    .sum-total { font-size: 28px; }
+    .sum-chips { margin: 8px 0 10px; gap: 5px; }
+    .sum-chip { font-size: 10.5px; padding: 3px 8px; }
+    .sum-rows { padding-top: 10px; margin-bottom: 10px; gap: 5px; }
+    .sum-row { font-size: 12px; }
+    .bar-lbl { margin-bottom: 10px; font-size: 10.5px; }
+    .summary-panel .btn-brass-lg { height: 44px; font-size: 13.5px; }
+    .stages-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 14px; }
+    .stage-card { padding: 12px 12px; }
+    .stage-card h3 { font-size: 13.5px; }
+    .stage-card p { font-size: 11.5px; }
+    .proj-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 
-<section class="screen hero" data-screen="1" data-scene="evening">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-sunset" viewBox="0 0 24 24"><path d="M12 10V2M4.93 10.93l1.41 1.41M2 18h2M20 18h2M19.07 10.93l1.41 1.41M22 22H2M16 18a4 4 0 0 0-8 0"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 7h5M17 17h5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-log-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+  <symbol id="i-light" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></symbol>
+  <symbol id="i-temp" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol>
+  <symbol id="i-blinds" viewBox="0 0 24 24"><path d="M3 3h18M20 7H8M20 11H8M10 19h10M8 15h12M4 3v14"/><circle cx="4" cy="19" r="2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></symbol>
+</svg>
+
+<!-- ═══════════════ SEC 1: HERO ═══════════════ -->
+<section class="sec hero" id="sec-1" data-scene="evening">
+  <div class="hero-bg"><img src="hero.jpg" alt="Современная гостиная загородного дома вечером" /></div>
+  <div class="hero-tint"></div>
+  <div class="hero-glow"></div>
+
   <header class="hdr">
-    <div class="wrap hdr-row">
-      <a href="#top" class="brand">ATELIER <span>KNX</span></a>
+    <div class="wrap hdr-in">
+      <a class="brand" href="#sec-1">
+        <span class="brand-mark"><svg class="ico"><use href="#i-cpu"/></svg></span>
+        <span class="nda">Интеграция Дом</span>
+      </a>
       <nav class="nav">
-        <a href="#config">Смета</a>
-        <a href="#systems">Системы</a>
-        <a href="#objects">Объекты</a>
+        <a href="#sec-2">Что делаем</a>
+        <a href="#sec-3">KNX и щит</a>
+        <a href="#sec-4">Стоимость</a>
+        <a href="#sec-5">Примеры</a>
       </nav>
-      <a href="#contact" class="hdr-cta">Запросить PDF-смету</a>
+      <div class="hdr-right">
+        <span class="hdr-tel">+7 (495) <span class="nda-soft">000-00-28</span></span>
+        <a class="btn-brass" href="#pdf-form">Расчёт по плану</a>
+      </div>
     </div>
   </header>
-  <img src="hero.jpg" alt="Архитектурная гостиная со скрытым светом и панорамным остеклением" class="hero-bg" />
-  <div class="hero-veil"></div>
-  <div class="hero-content">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow">Москва · Проектирование и сборка щитов</span>
-        <h1>Инженерия света, климата и тишины</h1>
-        <p class="hero-sub">Проектируем и запускаем проводной умный дом KNX и Wiren Board для квартир от 80 м² и загородных резиденций. Сборка щита на стенде до монтажа, гарантия 5 лет.</p>
-        <div class="hero-actions">
-          <a href="#config" class="btn-main">Рассчитать состав систем</a>
-          <a href="#systems" class="btn-link">KNX vs Wiren Board</a>
+
+  <div class="hero-body">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow"><svg class="ico ico-sm"><use href="#i-cpu"/></svg>KNX и Wiren Board · Москва и МО</div>
+          <h1>Проводной умный дом <span>для квартир и коттеджей</span></h1>
+          <p class="hero-lead">Проектируем систему, собираем щит у себя в цехе и настраиваем сценарии под ваш образ жизни. Свет, климат и шторы работают по кабелю и не зависят от Wi-Fi и интернета.</p>
+          <div class="hero-cta">
+            <a class="btn-brass btn-brass-lg" href="#sec-4">Посчитать бюджет</a>
+            <a class="btn-ghost" href="#pdf-form"><svg class="ico"><use href="#i-file"/></svg>Прислать план</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="h-stat-val"><svg class="ico"><use href="#i-home"/></svg>142 объекта</div>
+              <div class="h-stat-lbl">с 2018 года</div>
+            </div>
+            <div>
+              <div class="h-stat-val"><svg class="ico"><use href="#i-clock"/></svg>48 часов</div>
+              <div class="h-stat-lbl">проверка щита <br>в цехе</div>
+            </div>
+            <div>
+              <div class="h-stat-val"><svg class="ico"><use href="#i-shield"/></svg>5 лет</div>
+              <div class="h-stat-lbl">гарантия <br>по договору</div>
+            </div>
+            <div>
+              <div class="h-stat-val"><svg class="ico"><use href="#i-file"/></svg>Архив у вас</div>
+              <div class="h-stat-lbl">без привязки <br>к подрядчику</div>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="scene-bar">
-        <span class="scene-label">Сценарий света в зале</span>
-        <div class="scene-tabs" role="group" aria-label="Сценарии освещения">
-          <button type="button" class="scene-tab" data-scene-btn="evening" aria-pressed="true">Вечер</button>
-          <button type="button" class="scene-tab" data-scene-btn="cinema" aria-pressed="false">Кино</button>
-          <button type="button" class="scene-tab" data-scene-btn="night" aria-pressed="false">Ночь</button>
+
+        <div class="panel-wrap">
+          <div class="room-pins">
+            <span class="pin"><i></i><span id="pinLight">Свет DALI · 38% · 2700K</span></span>
+            <span class="pin"><i></i><span id="pinClimate">Климат · 22,5 °C</span></span>
+            <span class="pin"><i></i><span id="pinShades">Шторы · 80%</span></span>
+          </div>
+          <div class="wall-panel" role="region" aria-label="Пульт сценариев дома">
+            <div class="wall-screen">
+              <div class="wp-top">
+                <span class="wp-room">Гостиная · 420 м²</span>
+                <span class="wp-status"><i></i>Локальная шина KNX</span>
+              </div>
+              <div class="wp-main">
+                <div>
+                  <div class="wp-clock" id="wpClock">21:30</div>
+                  <div class="wp-desc" id="wpDesc">Вечер: тёплый свет, шторы прикрыты</div>
+                </div>
+                <div class="wp-temp-box">
+                  <div class="wp-temp" id="wpTemp">22,5°</div>
+                  <div class="wp-sub" id="wpSub">Влажность 46%</div>
+                </div>
+              </div>
+              <div class="wp-tiles">
+                <button class="sc-tile" type="button" data-sc="morning"><svg class="ico"><use href="#i-sun"/></svg><span class="sc-name">Утро</span></button>
+                <button class="sc-tile active" type="button" data-sc="evening"><svg class="ico"><use href="#i-sunset"/></svg><span class="sc-name">Вечер</span></button>
+                <button class="sc-tile" type="button" data-sc="cinema"><svg class="ico"><use href="#i-film"/></svg><span class="sc-name">Кино</span></button>
+                <button class="sc-tile" type="button" data-sc="guests"><svg class="ico"><use href="#i-users"/></svg><span class="sc-name">Гости</span></button>
+                <button class="sc-tile" type="button" data-sc="away"><svg class="ico"><use href="#i-log-out"/></svg><span class="sc-name">Ухожу</span></button>
+                <button class="sc-tile" type="button" data-sc="night"><svg class="ico"><use href="#i-moon"/></svg><span class="sc-name">Ночь</span></button>
+              </div>
+              <div class="wp-foot">
+                <span>Нажмите сценарий — свет в комнате изменится</span>
+                <span>Демо</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="screen cfg-screen" data-screen="2" id="config">
+<!-- ═══════════════ SEC 2: WHAT WE AUTOMATE ═══════════════ -->
+<section class="sec sec-systems" id="sec-2">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="eyebrow">Ориентир бюджета</span>
-        <h2>Соберите состав вашей системы</h2>
+        <div class="kicker"><svg class="ico ico-sm"><use href="#i-sliders"/></svg>Что входит в систему</div>
+        <h2>Что автоматизируем в доме</h2>
       </div>
-      <p class="sec-note">Отметьте нужные подсистемы — сразу покажем предварительный диапазон сметы под проект, электрощит, пусконаладку и передачу исполнительной документации.</p>
+      <p class="sec-note">Каждая группа идёт отдельным кабелем в щит. Управлять можно с настенной клавиши, с телефона или голосом.</p>
     </div>
-    <div class="type-switch">
-      <button type="button" class="type-btn active" data-type="apt">Квартира 80–150 м²</button>
-      <button type="button" class="type-btn" data-type="house">Коттедж 200–500 м²</button>
-    </div>
-    <div class="cfg-grid">
-      <div class="cfg-list" id="cfgList">
-        <label class="cfg-row on" data-apt="380000" data-house="690000">
-          <input type="checkbox" checked />
-          <span class="cfg-mark"></span>
-          <span>
-            <span class="cfg-title">Архитектурный свет DALI и диммирование</span>
-            <span class="cfg-desc">Плавные сценарии, биодинамическая температура 2700–5000K, проходные клавиши в одном стиле.</span>
-          </span>
-          <span class="cfg-price">от 380 000 ₽</span>
-        </label>
-        <label class="cfg-row on" data-apt="290000" data-house="560000">
-          <input type="checkbox" checked />
-          <span class="cfg-mark"></span>
-          <span>
-            <span class="cfg-title">Климат, вентиляция и тёплый пол</span>
-            <span class="cfg-desc">Покомнатное поддержание температуры и влажности без конфликтов радиаторов и кондиционеров.</span>
-          </span>
-          <span class="cfg-price">от 290 000 ₽</span>
-        </label>
-        <label class="cfg-row on" data-apt="190000" data-house="340000">
-          <input type="checkbox" checked />
-          <span class="cfg-mark"></span>
-          <span>
-            <span class="cfg-title">Электрошторы и солнцезащита</span>
-            <span class="cfg-desc">Тихие приводы, сценарии рассвета и автоматическое затемнение панорамных окон летом.</span>
-          </span>
-          <span class="cfg-price">от 190 000 ₽</span>
-        </label>
-        <label class="cfg-row" data-apt="210000" data-house="420000">
-          <input type="checkbox" />
-          <span class="cfg-mark"></span>
-          <span>
-            <span class="cfg-title">Защита от протечек и СКУД</span>
-            <span class="cfg-desc">Проводные датчики в мокрых зонах, краны с электроприводом, видеодомофония и доступ по ключу.</span>
-          </span>
-          <span class="cfg-price">от 210 000 ₽</span>
-        </label>
-        <label class="cfg-row" data-apt="160000" data-house="280000">
-          <input type="checkbox" />
-          <span class="cfg-mark"></span>
-          <span>
-            <span class="cfg-title">Резервное питание и мониторинг</span>
-            <span class="cfg-desc">Защита котельной и автоматики от просадок сети, уведомления о сбоях в Telegram.</span>
-          </span>
-          <span class="cfg-price">от 160 000 ₽</span>
-        </label>
-      </div>
-      <div class="cfg-summary">
-        <div class="sum-label">Предварительная смета под ключ</div>
-        <div class="sum-val" id="sumVal">от 860 000 ₽</div>
-        <div class="sum-meta">
-          <div><span>Объект</span><strong id="sumType">Квартира 80–150 м²</strong></div>
-          <div><span>Выбрано систем</span><strong id="sumCnt">3 подсистемы</strong></div>
-          <div><span>Сборка щита на стенде</span><strong>включена</strong></div>
-          <div><span>Работа с дизайнером</span><strong>включена</strong></div>
-        </div>
-        <a href="#contact" class="btn-main" style="width:100%;">Получить точную смету по PDF</a>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="screen sys-screen" data-screen="3" id="systems">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="eyebrow">Две надёжные платформы</span>
-        <h2>Открытые стандарты без привязки к облаку</h2>
-      </div>
-      <p class="sec-note">Вся логика работает локально внутри вашего щита. Даже при полном отключении интернета свет, климат и защита от протечек работают штатно.</p>
-    </div>
     <div class="sys-grid">
-      <div class="sys-photo">
-        <img src="/assets/nishi/umnyj-dom/02-work.webp" alt="Собранный электрощит автоматизации умного дома" />
-      </div>
-      <div class="sys-table">
-        <div class="sys-block">
-          <div class="sys-block-head">
-            <h3>KNX</h3>
-            <span class="sys-origin">Европа · ISO/IEC 14543</span>
-          </div>
-          <p>Децентрализованная шина без единой точки отказа. Выключатели Gira, Jung, Basalte работают десятки лет, совместимость сохраняется между 500+ производителями.</p>
-          <div class="sys-specs">
-            <div><span>Срок службы</span><strong>25+ лет</strong></div>
-            <div><span>Бюджет</span><strong>от 1,4 млн ₽</strong></div>
-            <div><span>Объекты</span><strong>дома и пентхаусы</strong></div>
+      <article class="sys-card">
+        <div class="sys-media">
+          <span class="sys-badge"><svg class="ico"><use href="#i-light"/></svg></span>
+          <img src="hero.jpg" alt="Свет DALI и вечерние сценарии в гостиной" />
+        </div>
+        <div class="sys-body">
+          <h3>Свет и сценарии</h3>
+          <p>Плавная яркость и температура света 2700–5000K, мягкий ночной контур, выключение всего дома у входа.</p>
+          <div class="sys-foot">
+            <span class="sys-price">от 380 000 ₽</span>
+            <button class="sys-add" type="button" data-add="light">+<span class="sys-add-txt"> В расчёт</span></button>
           </div>
         </div>
-        <div class="sys-block">
-          <div class="sys-block-head">
-            <h3>Wiren Board</h3>
-            <span class="sys-origin">Россия · Локальное наличие</span>
+      </article>
+
+      <article class="sys-card">
+        <div class="sys-media">
+          <span class="sys-badge"><svg class="ico"><use href="#i-sliders"/></svg></span>
+          <img src="panel-knx.jpg" alt="Настенная клавиша умного дома на травертине" />
+        </div>
+        <div class="sys-body">
+          <h3>Настенные клавиши</h3>
+          <p>Одна аккуратная клавиша Jung, Gira или Basalte под цвет отделки вместо длинного ряда обычных выключателей.</p>
+          <div class="sys-foot">
+            <span class="sys-price">от 140 000 ₽</span>
+            <button class="sys-add" type="button" data-add="keys">+<span class="sys-add-txt"> В расчёт</span></button>
           </div>
-          <p>Промышленный контроллер на DIN-рейку с прозрачной архитектурой Modbus и поддержкой Apple Home / Алисы. Все модули в наличии на складе в Москве.</p>
-          <div class="sys-specs">
-            <div><span>Гарантия</span><strong>5 лет</strong></div>
-            <div><span>Бюджет</span><strong>от 650 тыс. ₽</strong></div>
-            <div><span>Объекты</span><strong>квартиры 80–200 м²</strong></div>
+        </div>
+      </article>
+
+      <article class="sys-card">
+        <div class="sys-media">
+          <span class="sys-badge"><svg class="ico"><use href="#i-temp"/></svg></span>
+          <img src="climate-panel.jpg" alt="Скрытый климат и настенный термостат" />
+        </div>
+        <div class="sys-body">
+          <h3>Климат и тёплый пол</h3>
+          <p>Кондиционеры, приточная вентиляция, радиаторы и полы держат заданную температуру и уровень CO₂ сами.</p>
+          <div class="sys-foot">
+            <span class="sys-price">от 290 000 ₽</span>
+            <button class="sys-add" type="button" data-add="climate">+<span class="sys-add-txt"> В расчёт</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="sys-card">
+        <div class="sys-media">
+          <span class="sys-badge"><svg class="ico"><use href="#i-blinds"/></svg></span>
+          <img src="curtains-dali.jpg" alt="Электрошторы блэкаут с подсветкой карниза" />
+        </div>
+        <div class="sys-body">
+          <h3>Электрошторы</h3>
+          <p>Тихие карнизы открываются утром по расписанию, закрываются для кино и не дают солнцу перегреть комнаты.</p>
+          <div class="sys-foot">
+            <span class="sys-price">от 190 000 ₽</span>
+            <button class="sys-add" type="button" data-add="shades">+<span class="sys-add-txt"> В расчёт</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="sys-card">
+        <div class="sys-media">
+          <span class="sys-badge"><svg class="ico"><use href="#i-music"/></svg></span>
+          <img src="audio-security.jpg" alt="Скрытая акустика и домашний кинозал" />
+        </div>
+        <div class="sys-body">
+          <h3>Музыка и кинозал</h3>
+          <p>Акустика, утопленная в потолок, фоновая музыка в нескольких комнатах и режим кинотеатра одной кнопкой.</p>
+          <div class="sys-foot">
+            <span class="sys-price">от 320 000 ₽</span>
+            <button class="sys-add" type="button" data-add="audio">+<span class="sys-add-txt"> В расчёт</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="sys-card">
+        <div class="sys-media">
+          <span class="sys-badge"><svg class="ico"><use href="#i-shield"/></svg></span>
+          <img src="shield-rack.jpg" alt="Щит автоматизации и защиты от протечек" />
+        </div>
+        <div class="sys-body">
+          <h3>Защита от протечек</h3>
+          <p>Если под раковиной или стиралкой появится вода, краны закроются сами, а на телефон сразу придёт сообщение.</p>
+          <div class="sys-foot">
+            <span class="sys-price">от 210 000 ₽</span>
+            <button class="sys-add" type="button" data-add="security">+<span class="sys-add-txt"> В расчёт</span></button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SEC 3: SHIELD + KNX VS WIREN BOARD ═══════════════ -->
+<section class="sec sec-eng" id="sec-3">
+  <div class="wrap">
+    <div class="eng-grid">
+      <div>
+        <div class="shield-frame">
+          <img src="shield-rack.jpg" alt="Щит автоматизации, собранный в цехе" />
+          <span class="shield-cap">Собираем щит в цехе, подписываем каждый провод</span>
+        </div>
+        <div class="bench-card">
+          <div class="bench-head">
+            <strong>Проверка на стенде до выезда на объект</strong>
+            <span class="bench-pill">48 часов</span>
+          </div>
+          <div class="bench-row"><span><svg class="ico ico-sm"><use href="#i-check"/></svg>Прозвонка и маркировка всех линий</span><b>64 / 64</b></div>
+          <div class="bench-row"><span><svg class="ico ico-sm"><use href="#i-check"/></svg>Проверка диммеров под нагрузкой</span><b>Норма</b></div>
+          <div class="bench-row"><span><svg class="ico ico-sm"><use href="#i-check"/></svg>Исходный файл проекта (ETS6 / WB)</span><b>Отдаём вам</b></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="kicker"><svg class="ico ico-sm"><use href="#i-shield"/></svg>Платформа и сборка</div>
+        <h2>На чём собираем: KNX или Wiren Board</h2>
+        <p style="color:var(--muted); font-size:15px; margin-top:10px; max-width:560px;">Обе системы проводные и не зависят от облачных сервисов. Помогаем выбрать ту, что лучше подходит под бюджет, сроки ремонта и дизайн-проект.</p>
+
+        <div class="cmp-box">
+          <table class="cmp-tbl">
+            <thead>
+              <tr><th>Критерий</th><th>KNX (Европа)</th><th>Wiren Board (РФ)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Отказоустойчивость</td><td class="cmp-hi">Без общего контроллера</td><td>Контроллер с резервом</td></tr>
+              <tr><td>Выключатели</td><td>Jung, Gira, Basalte</td><td>Любые + сенсорные</td></tr>
+              <tr><td>Сроки поставки</td><td>Склад и под заказ</td><td class="cmp-hi">В наличии в России</td></tr>
+              <tr><td>Бюджет проекта</td><td>Выше среднего</td><td class="cmp-hi">Рациональнее</td></tr>
+              <tr><td>Голосовое управление</td><td>HomeKit и Алиса</td><td>HomeKit и Алиса</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="finish-box">
+          <div class="finish-thumb"><img id="finishImg" src="panel-knx.jpg" alt="Отделка клавиш" /></div>
+          <div>
+            <div class="finish-title">Отделка клавиш · Jung, Gira, Basalte</div>
+            <div class="finish-name" id="finishName">Анодированный графит</div>
+            <div class="swatch-row">
+              <button class="sw-btn active" type="button" data-finish="Анодированный графит" data-filter="contrast(1.04) brightness(0.95)"><i style="background:#26292E"></i>Графит</button>
+              <button class="sw-btn" type="button" data-finish="Шлифованная латунь" data-filter="sepia(0.45) saturate(1.3) brightness(1.02)"><i style="background:#C9934E"></i>Латунь</button>
+              <button class="sw-btn" type="button" data-finish="Матовое стекло" data-filter="brightness(1.22) saturate(0.55)"><i style="background:#E6E1D9"></i>Стекло</button>
+              <button class="sw-btn" type="button" data-finish="Нержавеющая сталь" data-filter="grayscale(0.7) contrast(1.06) brightness(1.06)"><i style="background:#9EA6B0"></i>Сталь</button>
+            </div>
           </div>
         </div>
       </div>
@@ -458,105 +801,259 @@
   </div>
 </section>
 
-<section class="screen end-screen" data-screen="4" id="objects">
+<!-- ═══════════════ SEC 4: BUDGET CALCULATOR + 4 STEPS ═══════════════ -->
+<section class="sec sec-calc" id="sec-4">
   <div class="wrap">
-    <div class="end-grid">
+    <div class="sec-head">
       <div>
-        <span class="eyebrow">Реализованные объекты</span>
-        <h2 style="margin-bottom:36px;">Последние сдачи 2025–2026</h2>
-        <div class="proj-item">
-          <img src="/assets/nishi/umnyj-dom/01-hero.webp" alt="Интерьер квартиры с управлением светом" />
-          <div>
-            <h3>Апартаменты на Пречистенке</h3>
-            <p>DALI-свет, шторы блэкаут, приточная вентиляция и климат в 4 зонах.</p>
-            <span class="proj-meta">148 м² · KNX · 2026</span>
+        <div class="kicker"><svg class="ico ico-sm"><use href="#i-sliders"/></svg>Предварительный расчёт</div>
+        <h2>Примерная стоимость под ваш объект</h2>
+      </div>
+      <p class="sec-note">Отметьте тип жилья, платформу и нужные функции. Точную смету составим после того, как посмотрим вашу планировку.</p>
+    </div>
+
+    <div class="calc-grid">
+      <div class="calc-controls">
+        <div class="seg-row">
+          <div class="seg" role="group" aria-label="Тип объекта">
+            <button class="seg-btn active" type="button" data-obj="flat">Квартира</button>
+            <button class="seg-btn" type="button" data-obj="town">Таунхаус</button>
+            <button class="seg-btn" type="button" data-obj="house">Коттедж</button>
+          </div>
+          <div class="seg" role="group" aria-label="Платформа">
+            <button class="seg-btn active" type="button" data-plat="wb">Wiren Board</button>
+            <button class="seg-btn" type="button" data-plat="knx">KNX</button>
           </div>
         </div>
-        <div class="proj-item">
-          <img src="/assets/nishi/arhitektory/01-hero.webp" alt="Загородный дом с автоматизацией" />
-          <div>
-            <h3>Резиденция в сосновом бору</h3>
-            <p>Свет фасада и сада, котельная, снеготаяние, защита от протечек и СКУД.</p>
-            <span class="proj-meta">390 м² · KNX + Modbus · 2025</span>
-          </div>
-        </div>
-        <div class="proj-item">
-          <img src="/assets/nishi/osveshchenie/01-hero.webp" alt="Дизайнерское освещение интерьера" />
-          <div>
-            <h3>Пентхаус с террасой</h3>
-            <p>Биодинамический свет, мультирум и резервное питание сервера и камер.</p>
-            <span class="proj-meta">210 м² · Wiren Board · 2025</span>
-          </div>
+
+        <div class="opt-grid">
+          <button class="opt-card active" type="button" data-opt="light" data-price="380000">
+            <span class="opt-left"><span class="opt-ic"><svg class="ico"><use href="#i-light"/></svg></span><span><span class="opt-name">Свет DALI</span><span class="opt-price">380 000 ₽</span></span></span>
+            <span class="opt-check"><svg class="ico ico-sm"><use href="#i-check"/></svg></span>
+          </button>
+          <button class="opt-card active" type="button" data-opt="climate" data-price="290000">
+            <span class="opt-left"><span class="opt-ic"><svg class="ico"><use href="#i-temp"/></svg></span><span><span class="opt-name">Климат и пол</span><span class="opt-price">290 000 ₽</span></span></span>
+            <span class="opt-check"><svg class="ico ico-sm"><use href="#i-check"/></svg></span>
+          </button>
+          <button class="opt-card active" type="button" data-opt="shades" data-price="190000">
+            <span class="opt-left"><span class="opt-ic"><svg class="ico"><use href="#i-blinds"/></svg></span><span><span class="opt-name">Электрошторы</span><span class="opt-price">190 000 ₽</span></span></span>
+            <span class="opt-check"><svg class="ico ico-sm"><use href="#i-check"/></svg></span>
+          </button>
+          <button class="opt-card" type="button" data-opt="security" data-price="210000">
+            <span class="opt-left"><span class="opt-ic"><svg class="ico"><use href="#i-shield"/></svg></span><span><span class="opt-name">Протечки</span><span class="opt-price">210 000 ₽</span></span></span>
+            <span class="opt-check"><svg class="ico ico-sm"><use href="#i-check"/></svg></span>
+          </button>
+          <button class="opt-card" type="button" data-opt="audio" data-price="320000">
+            <span class="opt-left"><span class="opt-ic"><svg class="ico"><use href="#i-music"/></svg></span><span><span class="opt-name">Музыка и кино</span><span class="opt-price">320 000 ₽</span></span></span>
+            <span class="opt-check"><svg class="ico ico-sm"><use href="#i-check"/></svg></span>
+          </button>
+          <button class="opt-card" type="button" data-opt="keys" data-price="140000">
+            <span class="opt-left"><span class="opt-ic"><svg class="ico"><use href="#i-sliders"/></svg></span><span><span class="opt-name">Клавиши</span><span class="opt-price">140 000 ₽</span></span></span>
+            <span class="opt-check"><svg class="ico ico-sm"><use href="#i-check"/></svg></span>
+          </button>
         </div>
       </div>
-      <div class="form-box" id="contact">
-        <h3>Расчёт по вашей планировке</h3>
-        <p>Пришлите дизайн-проект или планировку PDF — инженер подготовит предварительную смету и спецификацию щита в течение 2 рабочих дней.</p>
-        <form id="reqForm">
-          <div class="field">
-            <label for="fName">Ваше имя</label>
-            <input id="fName" type="text" placeholder="Алексей" required />
+
+      <aside class="summary-panel">
+        <div>
+          <div class="sum-top-tag">
+            <span class="sum-lbl">Примерный бюджет</span>
+            <span class="demo-badge">Демо-расчёт</span>
           </div>
-          <div class="field">
-            <label for="fPhone">Телефон или Telegram</label>
-            <input id="fPhone" type="text" placeholder="+7 (999) 000-00-00" required />
+          <div class="sum-total" id="sumTotal">от 860 000 ₽</div>
+          <div class="sum-chips">
+            <span class="sum-chip" id="chipObj">Квартира 80–150 м²</span>
+            <span class="sum-chip" id="chipPlat">Wiren Board</span>
+            <span class="sum-chip" id="chipModules">Щит 96 модулей</span>
           </div>
-          <div class="field">
-            <label for="fArea">Площадь и стадия ремонта</label>
-            <input id="fArea" type="text" placeholder="120 м², есть планировка" />
+          <div class="sum-rows">
+            <div class="sum-row"><span>Проект и схема кабелей</span><b id="sumDesign">129 000 ₽</b></div>
+            <div class="sum-row"><span>Оборудование и щит</span><b id="sumGear">559 000 ₽</b></div>
+            <div class="sum-row"><span>Монтаж и настройка</span><b id="sumWork">172 000 ₽</b></div>
+            <div class="sum-row"><span>Проверка в цехе + архив</span><b class="ok">Включено</b></div>
           </div>
-          <button type="submit" class="btn-main" style="width:100%;">Запросить смету инженера</button>
-          <div class="form-msg" id="formMsg"></div>
-        </form>
+        </div>
+        <div>
+          <div class="bar"><span></span><span></span><span></span></div>
+          <div class="bar-lbl"><span>15% проект</span><span>65% щит</span><span>20% работы</span></div>
+          <a class="btn-brass btn-brass-lg" style="width:100%;" href="#pdf-form">Получить расчёт по плану →</a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="stages-row">
+      <div class="stage-card"><div class="stage-num">1. Неделя 1–2</div><h3>Проект</h3><p>Расставляем клавиши, группы света и датчики по вашему дизайн-проекту.</p></div>
+      <div class="stage-card"><div class="stage-num">2. Черновой этап</div><h3>Трассы на объекте</h3><p>Проверяем кабели, гильзы и подрозетники вместе с вашим прорабом.</p></div>
+      <div class="stage-card"><div class="stage-num">3. В цехе</div><h3>Сборка щита</h3><p>Собираем и маркируем щит, прогоняем все линии 48 часов под нагрузкой.</p></div>
+      <div class="stage-card"><div class="stage-num">4. Финал</div><h3>Запуск</h3><p>Настраиваем сценарии, приложение и передаём вам полный архив проекта.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SEC 5: EXAMPLES, FAQ, FORM, FOOTER ═══════════════ -->
+<section class="sec-auto sec-bottom" id="sec-5">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">Реальные объёмы и бюджеты</div>
+        <h2>Примеры расчётов</h2>
+      </div>
+      <p class="sec-note">Демонстрационные данные для портфолио: имена заказчиков и адреса скрыты.</p>
+    </div>
+
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-top"><span>KNX · Новая Рига</span><span>420 м²</span></div>
+        <h3>Коттедж из кирпича и травертина</h3>
+        <div class="proj-meta">64 группы света DALI, 12 зон климата, шторы в спальнях и гостиной, защита от протечек, архив ETS6.</div>
+        <div class="proj-price">3,4 млн ₽ · 7 недель</div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-top"><span>Wiren Board · Москва</span><span>138 м²</span></div>
+        <h3>Семейная квартира с дизайн-проектом</h3>
+        <div class="proj-meta">Свет 2700–5000K, тёплые полы, электрошторы и управление с телефона через HomeKit и Алису.</div>
+        <div class="proj-price">1,18 млн ₽ · 4 недели</div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-top"><span>KNX + WB · Истра</span><span>260 м²</span></div>
+        <h3>Таунхаус с домашним кинозалом</h3>
+        <div class="proj-meta">Сценарий кино в одно нажатие, встроенная акустика в 4 комнатах, охрана и резервное питание.</div>
+        <div class="proj-price">2,15 млн ₽ · 6 недель</div>
       </div>
     </div>
+
+    <div class="final-grid">
+      <div class="faq-list">
+        <h2 style="font-size:28px; margin-bottom:10px;">Частые вопросы</h2>
+        <details class="faq" open>
+          <summary>Что будет, если отключится интернет?</summary>
+          <p>Все настенные клавиши, свет, климат, шторы и защита от протечек продолжат работать по проводу. Интернет нужен только для управления вне дома.</p>
+        </details>
+        <details class="faq">
+          <summary>Когда лучше начинать проект?</summary>
+          <p>Лучше до черновой электрики. Тогда мы заранее проложим кабели до щита и заложим глубокие подрозетники под клавиши.</p>
+        </details>
+        <details class="faq">
+          <summary>Можно ли обслуживать систему без вас?</summary>
+          <p>Да. После сдачи отдаём схему щита, кабельный журнал и открытый файл проекта ETS6 или Wiren Board — с ним сможет работать любой профильный инженер.</p>
+        </details>
+        <details class="faq">
+          <summary>Подойдут ли клавиши под наш интерьер?</summary>
+          <p>Да, подбираем рамки и отделку под чистовые материалы и согласовываем их с вашим дизайнером.</p>
+        </details>
+      </div>
+
+      <form class="pdf-form" id="pdf-form">
+        <h3>Пришлите планировку</h3>
+        <p class="lead">Сделаем расчёт по вашему объекту и покажем разницу между Wiren Board и KNX.</p>
+        <input class="field" type="text" placeholder="Ваше имя" required />
+        <input class="field" type="tel" placeholder="+7 (___) ___-__-__" required />
+        <input class="field" type="text" placeholder="Площадь и этап ремонта" />
+        <button class="btn-brass btn-brass-lg" style="width:100%;" type="submit">Получить расчёт →</button>
+        <div class="form-note">Это демо-форма макета: данные не отправляются. На рабочем сайте здесь прикрепление плана PDF/DWG и переход в Telegram.</div>
+        <div class="form-ok" id="formOk">Готово (демо): инженер рассчитает варианты на Wiren Board и KNX по вашей планировке.</div>
+      </form>
+    </div>
+
     <footer class="ftr">
-      <span>ATELIER KNX · Инженерная студия автоматизации · Москва</span>
-      <span>+7 (495) 000-00-00 · Пн–Сб 10:00–19:00</span>
+      <span><span class="nda">Интеграция Дом</span> · Умный дом KNX и Wiren Board</span>
+      <span>Демонстрационный макет сайта для портфолио · Москва и МО</span>
     </footer>
   </div>
 </section>
 
 <script>
-  const hero = document.querySelector('.hero');
-  document.querySelectorAll('[data-scene-btn]').forEach(btn => {
+(() => {
+  const hero = document.getElementById('sec-1');
+  const SCENES = {
+    morning: { clock: '07:45', desc: 'Утро: мягкий рассвет, шторы открыты', temp: '22,0°', sub: 'CO₂ 480 ppm', light: 'Свет DALI · 68% · 4200K', climate: 'Климат · 22,0 °C', shades: 'Шторы · Открыты' },
+    evening: { clock: '21:30', desc: 'Вечер: тёплый свет, шторы прикрыты', temp: '22,5°', sub: 'Влажность 46%', light: 'Свет DALI · 38% · 2700K', climate: 'Климат · 22,5 °C', shades: 'Шторы · 80%' },
+    cinema:  { clock: '22:15', desc: 'Кино: свет приглушён, шторы закрыты', temp: '21,5°', sub: 'Акустика · 5.1', light: 'Свет DALI · 8% · 2400K', climate: 'Климат · 21,5 °C', shades: 'Шторы · Закрыты' },
+    guests:  { clock: '19:40', desc: 'Гости: ровный свет и лёгкий фон', temp: '22,0°', sub: 'Вентиляция · 65%', light: 'Свет DALI · 74% · 3000K', climate: 'Климат · 22,0 °C', shades: 'Шторы · 50%' },
+    away:    { clock: '09:10', desc: 'Ухожу: всё выключено, охрана включена', temp: '19,0°', sub: 'Эко-режим', light: 'Свет · Выключен', climate: 'Эко · 19,0 °C', shades: 'Шторы · Закрыты' },
+    night:   { clock: '00:20', desc: 'Ночь: тихая подсветка пола в коридоре', temp: '20,5°', sub: 'Тишина · 22 дБ', light: 'Ночной контур · 5%', climate: 'Климат · 20,5 °C', shades: 'Шторы · Закрыты' }
+  };
+  document.querySelectorAll('.sc-tile').forEach(btn => {
     btn.addEventListener('click', () => {
-      hero.dataset.scene = btn.dataset.sceneBtn;
-      document.querySelectorAll('[data-scene-btn]').forEach(b => b.setAttribute('aria-pressed', b === btn));
+      const s = SCENES[btn.dataset.sc];
+      if (!s) return;
+      hero.setAttribute('data-scene', btn.dataset.sc);
+      document.querySelectorAll('.sc-tile').forEach(b => b.classList.toggle('active', b === btn));
+      document.getElementById('wpClock').textContent = s.clock;
+      document.getElementById('wpDesc').textContent = s.desc;
+      document.getElementById('wpTemp').textContent = s.temp;
+      document.getElementById('wpSub').textContent = s.sub;
+      document.getElementById('pinLight').textContent = s.light;
+      document.getElementById('pinClimate').textContent = s.climate;
+      document.getElementById('pinShades').textContent = s.shades;
     });
   });
 
-  let mode = 'apt';
-  const rows = [...document.querySelectorAll('.cfg-row')];
-  const fmt = n => 'от ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
-  function calc() {
-    let total = 0, cnt = 0;
-    rows.forEach(r => {
-      const val = Number(r.dataset[mode]);
-      r.querySelector('.cfg-price').textContent = fmt(val);
-      const on = r.querySelector('input').checked;
-      r.classList.toggle('on', on);
-      if (on) { total += val; cnt++; }
+  document.querySelectorAll('.sw-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.sw-btn').forEach(b => b.classList.toggle('active', b === btn));
+      document.getElementById('finishName').textContent = btn.dataset.finish;
+      document.getElementById('finishImg').style.filter = btn.dataset.filter;
     });
-    document.getElementById('sumVal').textContent = total ? fmt(total) : '0 ₽';
-    document.getElementById('sumCnt').textContent = cnt + (cnt === 1 ? ' подсистема' : (cnt >= 2 && cnt <= 4 ? ' подсистемы' : ' подсистем'));
-    document.getElementById('sumType').textContent = mode === 'apt' ? 'Квартира 80–150 м²' : 'Коттедж 200–500 м²';
+  });
+
+  let objMult = 1, objLabel = 'Квартира 80–150 м²', objMod = 96;
+  let platMult = 1, platLabel = 'Wiren Board';
+  const OBJ_MAP = {
+    flat:  { m: 1.0,  lbl: 'Квартира 80–150 м²', mod: 96 },
+    town:  { m: 1.45, lbl: 'Таунхаус 150–280 м²', mod: 144 },
+    house: { m: 1.9,  lbl: 'Коттедж 280+ м²', mod: 192 }
+  };
+  const fmt = n => Math.round(n / 1000) * 1000;
+  const rub = n => fmt(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+
+  function recalc() {
+    let base = 0;
+    document.querySelectorAll('.opt-card.active').forEach(el => { base += Number(el.dataset.price || 0); });
+    const total = fmt(base * objMult * platMult);
+    document.getElementById('sumTotal').textContent = 'от ' + rub(total);
+    document.getElementById('sumDesign').textContent = rub(total * 0.15);
+    document.getElementById('sumGear').textContent = rub(total * 0.65);
+    document.getElementById('sumWork').textContent = rub(total * 0.20);
+    document.getElementById('chipObj').textContent = objLabel;
+    document.getElementById('chipPlat').textContent = platLabel;
+    document.getElementById('chipModules').textContent = 'Щит ' + objMod + ' модулей';
   }
-  rows.forEach(r => r.querySelector('input').addEventListener('change', calc));
-  document.querySelectorAll('.type-btn').forEach(b => {
-    b.addEventListener('click', () => {
-      mode = b.dataset.type;
-      document.querySelectorAll('.type-btn').forEach(x => x.classList.toggle('active', x === b));
-      calc();
+
+  document.querySelectorAll('[data-obj]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-obj]').forEach(b => b.classList.toggle('active', b === btn));
+      const cfg = OBJ_MAP[btn.dataset.obj];
+      objMult = cfg.m; objLabel = cfg.lbl; objMod = cfg.mod;
+      recalc();
     });
   });
-  calc();
-
-  document.getElementById('reqForm').addEventListener('submit', e => {
-    e.preventDefault();
-    document.getElementById('formMsg').textContent = 'Заявка зафиксирована. Инженер свяжется для уточнения планировки.';
-    e.target.reset();
+  document.querySelectorAll('[data-plat]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-plat]').forEach(b => b.classList.toggle('active', b === btn));
+      platMult = btn.dataset.plat === 'knx' ? 1.32 : 1.0;
+      platLabel = btn.dataset.plat === 'knx' ? 'KNX (Европа)' : 'Wiren Board';
+      recalc();
+    });
   });
+  document.querySelectorAll('.opt-card').forEach(card => {
+    card.addEventListener('click', () => { card.classList.toggle('active'); recalc(); });
+  });
+  document.querySelectorAll('[data-add]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.querySelector(`.opt-card[data-opt="${btn.dataset.add}"]`);
+      if (target) target.classList.add('active');
+      recalc();
+      document.getElementById('sec-4').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+  recalc();
+
+  document.getElementById('pdf-form').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('formOk').style.display = 'block';
+  });
+})();
 </script>
 </body>
 </html>

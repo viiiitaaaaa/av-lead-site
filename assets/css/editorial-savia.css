@@ -2227,7 +2227,7 @@ details.ed-toc-mob .ed-toc-list a {
 .ed-totop {
   position: fixed;
   right: 22px;
-  bottom: 24px;
+  bottom: 112px;
   z-index: 54;
   width: 44px;
   height: 44px;
@@ -7904,6 +7904,13 @@ body.niche-landing .editorial-grain,
 .messenger-icon.ic-phone {
   background: linear-gradient(145deg, #D9A751 0%, #AA763A 100%);
   color: #FFFFFF;
+}
+
+.ic-yclients,
+.messenger-icon.ic-yclients {
+  background: linear-gradient(145deg, #1E262B 0%, #2D3840 100%);
+  color: #FFE392;
+  border: 1px solid rgba(255, 227, 146, 0.45);
 }
 
 .ed-call-drop {
