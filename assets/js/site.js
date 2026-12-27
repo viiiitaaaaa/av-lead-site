@@ -4,7 +4,7 @@
     telegramUsername: 'RED404FOX',
     whatsappPhone: '79271566951',
     maxUrl: '',
-    email: ''
+    email: 'tehrez21@gmail.com'
   }, window.SITE_CONTACTS || {});
 
   const CONTACTS = window.SITE_CONTACTS;
