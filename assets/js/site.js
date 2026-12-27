@@ -53,6 +53,26 @@
     });
   }
 
+  // ==================== DESKTOP HEADER CALL DROPDOWN ====================
+  const callDrops = [...document.querySelectorAll('.ed-call-drop')];
+  if (callDrops.length) {
+    document.addEventListener('click', (e) => {
+      callDrops.forEach((d) => {
+        if (d.open && !d.contains(e.target)) d.open = false;
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        callDrops.forEach((d) => { d.open = false; });
+      }
+    });
+    callDrops.forEach((d) => {
+      d.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => { d.open = false; });
+      });
+    });
+  }
+
   // ==================== HERO INTERACTIVE CHANNEL PICKER ====================
   const heroChannelMap = {
     avito: {
