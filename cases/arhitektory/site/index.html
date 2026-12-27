@@ -4,618 +4,377 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
-<title>Архитектурное бюро — проектирование и строительство частных домов под ключ</title>
+<title>БЮРО ФОРМА — Архитектура загородных домов и интерьеров</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --bg: #141414;
-    --bg-2: #1A1A1A;
-    --card: #1F1F1F;
-    --glass: rgba(20, 20, 20, 0.70);
-    --border: rgba(255, 255, 255, 0.11);
-    --border-hi: rgba(214, 168, 124, 0.48);
-    --bronze: #D6A87C;
-    --bronze-hi: #E8C39E;
-    --bronze-soft: rgba(214, 168, 124, 0.14);
-    --ink: #FCF5EE;
-    --muted: rgba(252, 245, 238, 0.72);
-    --muted-2: rgba(252, 245, 238, 0.50);
-    --head: 'Montserrat', system-ui, -apple-system, sans-serif;
-    --body: 'Manrope', system-ui, -apple-system, sans-serif;
+    --bg: #FAF9F7;
+    --bg-alt: #F1EEE8;
+    --ink: #111111;
+    --stone: #6F695F;
+    --line: #E3DFD6;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Manrope', 'Segoe UI', system-ui, sans-serif;
   }
-  html { scroll-behavior: smooth; background: var(--bg); }
+  html { scroll-behavior: smooth; }
   body {
-    background: var(--bg); color: var(--ink); font-family: var(--body);
-    line-height: 1.5; font-variant-numeric: tabular-nums;
-    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: var(--sans); -webkit-font-smoothing: antialiased;
+    line-height: 1.5; overflow-x: hidden;
   }
-  .nda { display: inline-block; filter: blur(4px); opacity: 0.84; user-select: none; }
-  .nda-soft { display: inline-block; filter: blur(3px); opacity: 0.8; user-select: none; }
-  .wrap { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: 44px; }
-  .sec { position: relative; min-height: 900px; display: flex; flex-direction: column; overflow: hidden; }
-  .sec-auto { position: relative; padding: 68px 0 42px; overflow: hidden; }
-  .ico { width: 16px; height: 16px; flex-shrink: 0; stroke: currentColor; stroke-width: 1.75; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-  .ico-sm { width: 14px; height: 14px; }
+  .wrap { width: min(1340px, 100% - 80px); margin: 0 auto; }
+  .screen { min-height: 900px; position: relative; display: flex; flex-direction: column; }
 
-  /* ── FLOATING FROSTED GLASS HEADER (Studia 54 + exact center nav) ── */
-  .hdr-shell { position: relative; z-index: 25; padding-top: 14px; }
+  /* Hero */
   .hdr {
-    height: 64px; border-radius: 14px; padding-inline: 20px;
-    display: flex; align-items: center;
-    background: rgba(20, 20, 20, 0.68);
-    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    position: absolute; top: 0; left: 0; right: 0; z-index: 20;
+    height: 82px; display: flex; align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
   }
-  .hdr-in { width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; }
-  .brand { justify-self: start; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--head); font-weight: 600; font-size: 13.5px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
-  .brand-mark { width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border-hi); color: var(--bronze-hi); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
-  .nav { justify-self: center; display: flex; align-items: center; gap: 26px; }
-  .nav a { font-family: var(--head); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); text-decoration: none; white-space: nowrap; transition: color .15s; }
-  .nav a:hover { color: #FFFFFF; }
-  .hdr-right { justify-self: end; display: flex; align-items: center; gap: 16px; }
-  .hdr-tel { font-family: var(--head); font-size: 12.5px; font-weight: 500; color: var(--ink); white-space: nowrap; }
-  .btn-bronze {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    height: 40px; padding: 0 18px; border-radius: 10px; border: none; cursor: pointer;
-    background: linear-gradient(135deg, #E8C39E 0%, #CFA072 100%);
-    color: #141414; font-family: var(--head); font-size: 12.5px; font-weight: 600;
-    letter-spacing: 0.02em; text-decoration: none; white-space: nowrap;
-    box-shadow: 0 10px 24px rgba(214, 168, 124, 0.24);
-    transition: transform .15s, box-shadow .15s;
+  .hdr-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .logo {
+    font-size: 13px; font-weight: 600; letter-spacing: 0.24em;
+    text-transform: uppercase; color: #FFFFFF; text-decoration: none; white-space: nowrap;
   }
-  .btn-bronze:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(214, 168, 124, 0.34); }
-  .btn-lg { height: 48px; padding: 0 24px; font-size: 13.5px; border-radius: 11px; }
-  .btn-glass {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    height: 48px; padding: 0 22px; border-radius: 11px; cursor: pointer;
-    background: rgba(20, 20, 20, 0.56); border: 1px solid rgba(255, 255, 255, 0.24);
-    backdrop-filter: blur(12px); color: var(--ink);
-    font-family: var(--head); font-size: 13.5px; font-weight: 500;
-    text-decoration: none; white-space: nowrap; transition: border-color .15s, background .15s;
+  .nav { display: flex; gap: 36px; }
+  .nav a {
+    font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.88); text-decoration: none;
   }
-  .btn-glass:hover { border-color: var(--bronze-hi); background: rgba(214, 168, 124, 0.12); }
-
-  /* ── SEC 1: FULL-BLEED HOUSE + ARCHITECTURAL GRID (ZROBIM) + SHOWCASE CARD (Studia 54) ── */
-  .hero { background: var(--bg); }
-  .hero-bg { position: absolute; inset: 0; z-index: 1; }
-  .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; display: block; transition: opacity .35s ease; }
-  .hero-shade {
-    position: absolute; inset: 0; z-index: 2; pointer-events: none;
-    background:
-      linear-gradient(96deg, rgba(16,16,16,0.92) 0%, rgba(16,16,16,0.68) 40%, rgba(16,16,16,0.22) 72%, rgba(16,16,16,0.52) 100%),
-      linear-gradient(180deg, rgba(16,16,16,0.40) 0%, rgba(16,16,16,0.06) 36%, rgba(16,16,16,0.90) 100%);
+  .hdr-cta {
+    font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #FFFFFF; text-decoration: none; white-space: nowrap;
+    padding-bottom: 4px; border-bottom: 1px solid rgba(255, 255, 255, 0.72);
   }
-  /* Subtle architectural blueprint grid overlay inspired by ZROBIM */
-  .arch-grid {
-    position: absolute; inset: 0; z-index: 3; pointer-events: none;
-    background-image:
-      linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
-    background-size: 33.333% 100%, 100% 33.333%;
+  .hero {
+    min-height: 900px; position: relative; overflow: hidden;
+    display: flex; align-items: flex-end; background: #1A1A18;
   }
-
-  .hero-body { position: relative; z-index: 10; flex: 1; display: flex; align-items: center; padding: 34px 0 42px; }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 40px; align-items: center; width: 100%; }
-  .hero-grid > * { min-width: 0; }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px;
-    background: rgba(20, 20, 20, 0.62); border: 1px solid var(--border-hi); backdrop-filter: blur(10px);
-    color: var(--bronze-hi); font-family: var(--head); font-size: 11.5px; font-weight: 500;
-    letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 18px;
+  .hero-img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 48%;
+  }
+  .hero-veil {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(17, 17, 15, 0.42) 0%, rgba(17, 17, 15, 0.06) 38%, rgba(17, 17, 15, 0.74) 100%);
+  }
+  .hero-inner { position: relative; z-index: 5; width: 100%; padding: 120px 0 64px; }
+  .hero-grid {
+    display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.5fr);
+    align-items: flex-end; gap: 48px;
+  }
+  .hero-tag {
+    display: block; font-size: 11.5px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.8); margin-bottom: 18px;
   }
   h1 {
-    font-family: var(--head); font-size: clamp(34px, 3.85vw, 50px); font-weight: 600;
-    line-height: 1.07; letter-spacing: -0.025em; color: #FFFFFF; margin-bottom: 18px; max-width: 660px;
+    font-family: var(--serif); font-weight: 400; color: #FFFFFF;
+    font-size: clamp(44px, 5.4vw, 78px); line-height: 1.02;
+    letter-spacing: -0.02em;
   }
-  h1 span { color: var(--bronze-hi); }
-  .hero-lead { font-size: 16px; line-height: 1.58; color: rgba(252, 245, 238, 0.86); max-width: 540px; margin-bottom: 26px; }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
-  .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.16); max-width: 560px; }
-  .h-stat-val { font-family: var(--head); font-size: 20px; font-weight: 600; color: #FFFFFF; line-height: 1.1; }
-  .h-stat-lbl { font-size: 12.5px; color: rgba(252, 245, 238, 0.68); margin-top: 4px; }
-
-  /* Frosted glass project switcher (Studia 54 vibe) */
-  .showcase-card {
-    background: rgba(20, 20, 20, 0.72);
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 18px; overflow: hidden;
-    box-shadow: 0 32px 72px rgba(0, 0, 0, 0.56);
-    width: 100%; max-width: 452px; margin-left: auto;
+  h1 em { font-style: italic; }
+  .hero-side {
+    color: rgba(255, 255, 255, 0.88); font-size: 15px; line-height: 1.65;
+    border-left: 1px solid rgba(255, 255, 255, 0.36); padding-left: 24px;
   }
-  .sc-preview { position: relative; aspect-ratio: 16 / 8.2; overflow: hidden; background: #101010; }
-  .sc-preview img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .3s ease; }
-  .sc-preview::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(180deg, transparent 42%, rgba(20,20,20,0.92) 100%);
+  .hero-side p { margin-bottom: 20px; font-weight: 300; }
+  .hero-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 26px; background: #FFFFFF; color: var(--ink);
+    font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none;
   }
-  .sc-cap { position: absolute; left: 16px; right: 16px; bottom: 12px; z-index: 2; }
-  .sc-cap strong { display: block; font-family: var(--head); font-size: 16px; font-weight: 600; color: #FFFFFF; }
-  .sc-cap span { font-size: 12px; color: var(--bronze-hi); }
-  .sc-list { padding: 10px; display: flex; flex-direction: column; gap: 5px; }
-  .sc-item {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 11px 13px; border-radius: 10px; border: 1px solid transparent;
-    background: transparent; color: var(--muted); cursor: pointer;
-    font-family: var(--body); font-size: 13.5px; font-weight: 500; text-align: left;
-    transition: background .15s, border-color .15s, color .15s;
+
+  /* Screen 2: Real photographic portfolio */
+  .works { padding: 84px 0; justify-content: center; background: var(--bg); }
+  .works-head {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    gap: 32px; margin-bottom: 42px; flex-wrap: wrap;
+    padding-bottom: 24px; border-bottom: 1px solid var(--line);
   }
-  .sc-item:hover { background: rgba(255,255,255,0.05); color: #FFFFFF; }
-  .sc-item.active { background: var(--bronze-soft); border-color: var(--border-hi); color: #FFFFFF; }
-  .sc-item b { font-family: var(--head); font-size: 12px; font-weight: 600; color: var(--bronze-hi); white-space: nowrap; }
-
-  /* ── COMMON HEAD ── */
-  .sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
-  .kicker { font-family: var(--head); font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bronze-hi); margin-bottom: 6px; }
-  h2 { font-family: var(--head); font-size: clamp(26px, 2.9vw, 38px); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; color: #FFFFFF; }
-  .flt-row { display: flex; flex-wrap: wrap; gap: 7px; }
-  .flt-btn {
-    padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border); background: transparent;
-    color: var(--muted); font-family: var(--head); font-size: 12px; font-weight: 500; cursor: pointer;
-    transition: background .15s, color .15s, border-color .15s;
+  h2 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(32px, 3.8vw, 52px); line-height: 1.06; letter-spacing: -0.02em;
   }
-  .flt-btn.active { background: var(--bronze); color: #141414; border-color: var(--bronze); font-weight: 600; }
-
-  /* ── SEC 2: PORTFOLIO 2x2 (Studia 54 cards) ── */
-  .sec-works { background: var(--bg); border-top: 1px solid var(--border); padding: 40px 0; justify-content: center; }
-  .works-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-  .work-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s, transform .2s; }
-  .work-card:hover { border-color: var(--border-hi); transform: translateY(-2px); }
-  .work-card.hidden { display: none; }
-  .work-img { position: relative; aspect-ratio: 16 / 7.2; overflow: hidden; background: #101010; }
-  .work-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
-  .work-card:hover .work-img img { transform: scale(1.03); }
-  .work-arrow {
-    position: absolute; right: 12px; bottom: 12px; width: 34px; height: 34px; border-radius: 50%;
-    background: rgba(20,20,20,0.68); border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(8px);
-    color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center;
+  .filter-tabs { display: flex; gap: 24px; }
+  .filter-btn {
+    background: none; border: none; cursor: pointer;
+    font-family: var(--sans); font-size: 12.5px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--stone); padding-bottom: 6px;
+    border-bottom: 1px solid transparent;
   }
-  .work-body { padding: 14px 18px 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-  .work-body h3 { font-family: var(--head); font-size: 16.5px; font-weight: 600; color: #FFFFFF; line-height: 1.2; }
-  .work-cat { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
-  .work-cat .ico { color: var(--bronze-hi); }
-  .work-area { font-family: var(--head); font-size: 14px; font-weight: 600; color: var(--bronze-hi); white-space: nowrap; }
-
-  /* ── SEC 3: RATES + LIVE AREA CALCULATOR ── */
-  .sec-rates { background: var(--bg-2); border-top: 1px solid var(--border); padding: 54px 0; justify-content: center; }
-  .rates-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 22px; }
-  .rate-card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px 22px;
-    display: flex; flex-direction: column; cursor: pointer; transition: border-color .15s, background .15s;
+  .filter-btn.active { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+  .works-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 38px 34px;
   }
-  .rate-card.active { border-color: var(--bronze); background: linear-gradient(160deg, #25211D 0%, #1C1A18 100%); }
-  .rate-tag { font-family: var(--head); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--bronze-hi); margin-bottom: 8px; }
-  .rate-card h3 { font-family: var(--head); font-size: 20px; font-weight: 600; color: #FFFFFF; margin-bottom: 6px; }
-  .rate-price { font-family: var(--head); font-size: 22px; font-weight: 700; color: var(--bronze-hi); padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
-  .rate-list { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; color: var(--muted); flex: 1; }
-  .rate-list li { display: flex; gap: 8px; align-items: flex-start; }
-  .rate-list .ico { color: var(--bronze-hi); margin-top: 3px; }
-  .rate-pick { margin-top: 18px; font-family: var(--head); font-size: 12.5px; font-weight: 600; color: #FFFFFF; display: inline-flex; align-items: center; gap: 6px; }
-
-  .est-bar {
-    background: #101010; border: 1px solid var(--border-hi); border-radius: 16px; padding: 24px 28px;
-    display: grid; grid-template-columns: 1.05fr 1fr auto; gap: 24px; align-items: center;
+  .work-card { display: flex; flex-direction: column; gap: 14px; }
+  .work-card[hidden] { display: none; }
+  .work-img {
+    width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block;
+    background: var(--bg-alt);
   }
-  .est-lbl { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
-  .area-btns { display: grid; grid-template-columns: repeat(4, max-content); gap: 7px; }
-  .area-btn {
-    padding: 9px 14px; border-radius: 9px; border: 1px solid var(--border); background: transparent;
-    color: var(--muted); font-family: var(--head); font-size: 12.5px; font-weight: 600; cursor: pointer;
+  .work-meta {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    padding-top: 4px;
   }
-  .area-btn.active { background: var(--bronze); color: #141414; border-color: var(--bronze); }
-  .est-sum { font-family: var(--head); font-size: 34px; font-weight: 700; color: var(--bronze-hi); line-height: 1.05; }
-  .est-sub { font-size: 12.5px; color: var(--muted); margin-top: 5px; }
-
-  /* ── SEC 4: MATERIALS + STEPS + FORM ── */
-  .sec-proc { background: var(--bg); border-top: 1px solid var(--border); padding: 54px 0; justify-content: center; }
-  .proc-grid { display: grid; grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr); gap: 34px; align-items: stretch; }
-  .mat-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
-  .mat-card img { width: 100%; height: 400px; object-fit: cover; display: block; }
-  .mat-body { padding: 20px 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .mat-body strong { display: block; font-family: var(--head); font-size: 16px; font-weight: 600; color: #FFFFFF; }
-  .mat-body span { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
-  .proc-right { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
-  .steps-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .step-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
-  .step-num { font-family: var(--head); font-size: 11.5px; font-weight: 600; color: var(--bronze-hi); margin-bottom: 5px; letter-spacing: 0.04em; text-transform: uppercase; }
-  .step-card h3 { font-family: var(--head); font-size: 16.5px; font-weight: 600; color: #FFFFFF; margin-bottom: 4px; }
-  .step-card p { font-size: 13px; color: var(--muted); line-height: 1.44; }
-  .arch-form { background: var(--card); border: 1px solid var(--border-hi); border-radius: 16px; padding: 22px; }
-  .arch-form h3 { font-family: var(--head); font-size: 20px; font-weight: 600; color: #FFFFFF; margin-bottom: 4px; }
-  .arch-form .lead { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
-  .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-  .field { width: 100%; height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--border); background: rgba(16,16,16,0.72); color: #FFFFFF; font-family: var(--body); font-size: 13.5px; }
-  .field:focus { outline: none; border-color: var(--bronze-hi); }
-  .form-note { font-size: 11.5px; color: var(--muted-2); margin-top: 9px; }
-  .form-ok { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 9px; background: var(--bronze-soft); color: var(--bronze-hi); font-size: 12.5px; font-weight: 500; }
-
-  /* ── SEC 5: FAQ & FOOTER ── */
-  .sec-bottom { background: var(--bg-2); border-top: 1px solid var(--border); }
-  .faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 38px; }
-  details.faq { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 15px 18px; }
-  details.faq summary { cursor: pointer; font-family: var(--head); font-weight: 600; font-size: 14.5px; color: #FFFFFF; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  details.faq summary::-webkit-details-marker { display: none; }
-  details.faq summary::after { content: "+"; color: var(--bronze-hi); font-size: 18px; }
-  details.faq[open] summary::after { content: "−"; }
-  details.faq p { margin-top: 10px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
-  .ftr { border-top: 1px solid var(--border); padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--muted-2); }
-
-  @media (max-width: 1080px) {
-    .hdr-in { display: flex; justify-content: space-between; }
-    .nav, .hdr-tel { display: none; }
-    .hero-grid, .proc-grid, .rates-grid, .est-bar { grid-template-columns: 1fr; }
-    .showcase-card { max-width: 100%; margin-left: 0; }
+  .work-meta h3 { font-family: var(--serif); font-size: 24px; font-weight: 500; }
+  .work-spec {
+    font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--stone); white-space: nowrap;
   }
-  @media (max-width: 640px) {
-    .wrap { padding-inline: 16px; }
-    .sec { min-height: auto; }
-    .hdr-shell { padding-top: 10px; }
-    .hdr { height: 52px; padding-inline: 12px; border-radius: 12px; }
-    .brand { font-size: 12px; }
-    .brand-mark { width: 26px; height: 26px; }
-    .hdr .btn-bronze { height: 34px; padding: 0 12px; font-size: 11.5px; }
+  .work-desc { font-size: 14px; color: var(--stone); max-width: 520px; }
 
-    /* Mobile-1: headline + buttons + stats + showcase card fit inside 844px */
-    .hero-body { padding: 18px 0 22px; }
-    .hero-grid { gap: 16px; }
-    .eyebrow { font-size: 10.5px; padding: 5px 10px; margin-bottom: 10px; }
-    h1 { font-size: 26px; line-height: 1.12; margin-bottom: 10px; }
-    .hero-lead { font-size: 13px; line-height: 1.44; margin-bottom: 14px; }
-    .hero-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-    .hero-cta .btn-lg, .hero-cta .btn-glass { width: 100%; height: 42px; padding: 0 8px; font-size: 12px; }
-    .hero-stats { gap: 8px; padding-top: 12px; }
-    .h-stat-val { font-size: 15px; }
-    .h-stat-lbl { font-size: 10.5px; }
-    .sc-preview { aspect-ratio: 16 / 6.8; }
-    .sc-cap strong { font-size: 14px; }
-    .sc-list { padding: 8px; gap: 3px; }
-    .sc-item { padding: 8px 10px; font-size: 12px; }
+  /* Screen 3: Formats and pricing */
+  .formats {
+    background: var(--bg-alt); padding: 92px 0; justify-content: center;
+    border-top: 1px solid var(--line);
+  }
+  .fmt-head { margin-bottom: 52px; max-width: 680px; }
+  .fmt-head p { margin-top: 14px; color: var(--stone); font-size: 16px; }
+  .fmt-table { border-top: 1px solid var(--ink); }
+  .fmt-row {
+    display: grid; grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1.1fr) auto;
+    gap: 32px; padding: 34px 0; border-bottom: 1px solid #CFC9BC; align-items: start;
+  }
+  .fmt-num { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--stone); }
+  .fmt-row h3 { font-family: var(--serif); font-size: 28px; font-weight: 500; margin-bottom: 6px; }
+  .fmt-term { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--stone); }
+  .fmt-row p { font-size: 14.5px; color: #4A453E; line-height: 1.62; }
+  .fmt-price {
+    font-family: var(--sans); font-size: 20px; font-weight: 600;
+    white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
 
-    /* Mobile-2: crisp 2-up gallery */
-    .sec-works { padding: 28px 0; }
-    h2 { font-size: 23px; }
-    .flt-btn { padding: 6px 11px; font-size: 11.5px; }
-    .works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .work-card { border-radius: 12px; }
-    .work-img { aspect-ratio: 4 / 3; }
-    .work-arrow { width: 26px; height: 26px; right: 7px; bottom: 7px; }
-    .work-body { flex-direction: column; align-items: flex-start; padding: 9px 10px 11px; gap: 4px; }
-    .work-body h3 { font-size: 13px; }
-    .work-cat { font-size: 10.5px; }
-    .work-area { font-size: 11.5px; }
+  /* Screen 4: Process + meeting request */
+  .contact { background: var(--ink); color: #FAF9F7; padding: 92px 0 60px; justify-content: space-between; }
+  .contact h2 { color: #FAF9F7; }
+  .c-grid {
+    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.85fr);
+    gap: 80px; align-items: start;
+  }
+  .steps { margin-top: 40px; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+  .step {
+    display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px;
+    padding: 20px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .step span { font-family: var(--serif); font-style: italic; color: #B8B1A4; font-size: 18px; }
+  .step strong { display: block; font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+  .step p { font-size: 13.5px; color: rgba(250, 249, 247, 0.68); }
+  .c-form { padding-top: 16px; }
+  .c-form h3 { font-family: var(--serif); font-size: 30px; font-weight: 400; margin-bottom: 12px; }
+  .c-form p { font-size: 14.5px; color: rgba(250, 249, 247, 0.7); margin-bottom: 30px; }
+  .field { margin-bottom: 22px; }
+  .field label {
+    display: block; font-size: 11px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: #B8B1A4; margin-bottom: 8px;
+  }
+  .field input {
+    width: 100%; background: transparent; border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 12px 0; color: #FFFFFF; font-family: var(--sans); font-size: 15px; outline: none;
+  }
+  .field input:focus { border-bottom-color: #FFFFFF; }
+  .c-submit {
+    width: 100%; height: 54px; background: #FAF9F7; color: var(--ink);
+    border: none; cursor: pointer; font-family: var(--sans); font-size: 12.5px;
+    font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 10px;
+  }
+  .c-msg { margin-top: 14px; font-size: 13.5px; color: #D9CBB2; min-height: 20px; }
+  .ftr {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    padding-top: 28px; margin-top: 64px; border-top: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 12.5px; color: #B8B1A4;
+  }
 
-    /* Mobile-3/4 */
-    .sec-rates, .sec-proc { padding: 30px 0; }
-    .rate-card { padding: 16px; }
-    .est-bar { padding: 16px; gap: 14px; }
-    .area-btns { grid-template-columns: repeat(4, 1fr); gap: 5px; }
-    .area-btn { padding: 8px 4px; font-size: 11.5px; text-align: center; }
-    .est-sum { font-size: 28px; }
-    .mat-card img { height: 220px; }
-    .mat-body { padding: 14px; gap: 8px; }
-    .mat-body strong { font-size: 13.5px; }
-    .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .step-card { padding: 12px; }
-    .step-card h3 { font-size: 14px; }
-    .step-card p { font-size: 11.5px; }
-    .f-row, .faq-grid { grid-template-columns: 1fr; }
+  @media (max-width: 900px) {
+    .wrap { width: calc(100% - 36px); }
+    .nav { display: none; }
+    .screen { min-height: auto; }
+    .hero { min-height: 760px; }
+    .hero-grid, .works-grid, .fmt-row, .c-grid { grid-template-columns: 1fr; gap: 24px; }
+    .hero-side { border-left: none; padding-left: 0; border-top: 1px solid rgba(255,255,255,0.3); padding-top: 18px; }
+    .works, .formats, .contact { padding: 56px 0; }
+    .fmt-row { padding: 24px 0; }
+    .fmt-num { display: none; }
+    .hdr-cta { font-size: 11px; }
   }
 </style>
 </head>
 <body>
 
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
-  <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
-  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></symbol>
-</svg>
-
-<section class="sec hero" id="sec-1">
-  <div class="hero-bg"><img id="heroBgImg" src="hero.jpg" alt="Частный дом из камня и дерева в сосновом лесу" /></div>
-  <div class="hero-shade"></div>
-  <div class="arch-grid"></div>
-
-  <div class="hdr-shell">
-    <div class="wrap">
-      <header class="hdr">
-        <div class="hdr-in">
-          <a class="brand" href="#sec-1">
-            <span class="brand-mark">Б</span>
-            <span class="nda">Бюро Форма</span>
-          </a>
-          <nav class="nav">
-            <a href="#sec-2">Проекты</a>
-            <a href="#sec-3">Форматы</a>
-            <a href="#sec-4">Надзор</a>
-            <a href="#sec-5">Вопросы</a>
-          </nav>
-          <div class="hdr-right">
-            <span class="hdr-tel">+7 (495) <span class="nda-soft">000-00-41</span></span>
-            <a class="btn-bronze" href="#arch-form">Обсудить проект</a>
-          </div>
-        </div>
-      </header>
+<section class="screen hero" data-screen="1">
+  <header class="hdr">
+    <div class="wrap hdr-row">
+      <a href="#works" class="logo">БЮРО ФОРМА</a>
+      <nav class="nav">
+        <a href="#works">Проекты</a>
+        <a href="#formats">Форматы</a>
+        <a href="#contact">Встреча с ГАП</a>
+      </nav>
+      <a href="#contact" class="hdr-cta">Обсудить проект</a>
     </div>
-  </div>
-
-  <div class="hero-body">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Архитектурное бюро · Москва и МО</div>
-          <h1>Проектируем и доводим <span>до ключей</span> частные дома от 200 м²</h1>
-          <p class="hero-lead">Берём на себя всё: посадку на участок, архитектуру, инженерию, интерьер и контроль стройки. Точный бюджет вы видите ещё до начала работ.</p>
-          <div class="hero-cta">
-            <a class="btn-bronze btn-lg" href="#sec-3">Рассчитать проект →</a>
-            <a class="btn-glass" href="#sec-2">Смотреть объекты</a>
-          </div>
-          <div class="hero-stats">
-            <div><div class="h-stat-val">42 дома</div><div class="h-stat-lbl">построены с 2016 года</div></div>
-            <div><div class="h-stat-val">Смета до старта</div><div class="h-stat-lbl">без скрытых доплат</div></div>
-            <div><div class="h-stat-val">Надзор 1×/нед</div><div class="h-stat-lbl">выезд на стройку</div></div>
-          </div>
-        </div>
-
-        <aside class="showcase-card" aria-label="Выбор объекта на первом экране">
-          <div class="sc-preview">
-            <img id="scImg" src="hero.jpg" alt="Превью объекта" />
-            <div class="sc-cap">
-              <strong id="scTitle">Резиденция «Сосны»</strong>
-              <span id="scMeta">420 м² · травертин, дуб, панорамный свет</span>
-            </div>
-          </div>
-          <div class="sc-list">
-            <button class="sc-item active" type="button" data-img="hero.jpg" data-title="Резиденция «Сосны»" data-meta="420 м² · травертин, дуб, панорамный свет"><span>Резиденция «Сосны»</span><b>420 м²</b></button>
-            <button class="sc-item" type="button" data-img="villa-facade.jpg" data-title="Вилла на склоне" data-meta="340 м² · светлый известняк и консольная кровля"><span>Вилла на склоне</span><b>340 м²</b></button>
-            <button class="sc-item" type="button" data-img="interior-villa.jpg" data-title="Двусветная гостиная" data-meta="185 м² · потолок 6,2 м и камин из камня"><span>Двусветная гостиная</span><b>185 м²</b></button>
-            <button class="sc-item" type="button" data-img="penthouse-living.jpg" data-title="Пентхаус с камином" data-meta="210 м² · паркет из дуба и тёплый камень"><span>Пентхаус с камином</span><b>210 м²</b></button>
-          </div>
-        </aside>
+  </header>
+  <img src="hero.jpg" alt="Современная загородная вилла из бетона и дерева в сосновом лесу" class="hero-img" />
+  <div class="hero-veil"></div>
+  <div class="hero-inner">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-tag">Архитектура · Интерьеры · Авторский надзор</span>
+        <h1>Дома, в которых <em>тишина</em> становится формой</h1>
+      </div>
+      <div class="hero-side">
+        <p>Проектируем загородные резиденции и приватные интерьеры с полным комплектом рабочих чертежей, сметной проработкой и надзором на стройке.</p>
+        <a href="#works" class="hero-btn">Смотреть портфолио</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec sec-works" id="sec-2">
+<section class="screen works" data-screen="2" id="works">
   <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <div class="kicker">Портфолио · демо-объекты</div>
-        <h2>Реализованные дома и интерьеры</h2>
-      </div>
-      <div class="flt-row">
-        <button class="flt-btn active" type="button" data-flt="all">Все объекты</button>
-        <button class="flt-btn" type="button" data-flt="house">Загородные дома</button>
-        <button class="flt-btn" type="button" data-flt="interior">Интерьеры</button>
+    <div class="works-head">
+      <h2>Избранные проекты</h2>
+      <div class="filter-tabs" role="group" aria-label="Фильтр проектов">
+        <button type="button" class="filter-btn active" data-f="all">Все работы</button>
+        <button type="button" class="filter-btn" data-f="house">Дома</button>
+        <button type="button" class="filter-btn" data-f="interior">Интерьеры</button>
       </div>
     </div>
-
     <div class="works-grid">
       <article class="work-card" data-cat="house">
-        <div class="work-img"><img src="hero.jpg" alt="Резиденция Сосны" /><span class="work-arrow"><svg class="ico ico-sm"><use href="#i-arrow-up-right"/></svg></span></div>
-        <div class="work-body">
-          <div><h3>Резиденция «Сосны»</h3><span class="work-cat"><svg class="ico ico-sm"><use href="#i-home"/></svg>Архитектура и интерьер</span></div>
-          <span class="work-area">420 м²</span>
+        <img src="/assets/nishi/arhitektory/01-hero.webp" alt="Загородный дом с фасадом из штукатурки и дерева" class="work-img" />
+        <div class="work-meta">
+          <h3>Резиденция в сосновом бору</h3>
+          <span class="work-spec">420 м² · 2025</span>
         </div>
+        <p class="work-desc">Двухэтажный дом с навесом на два автомобиля, панорамными проёмами и полной рабочей документацией.</p>
+      </article>
+      <article class="work-card" data-cat="interior">
+        <img src="/assets/nishi/dizain-interera/01-hero.webp" alt="Тёплый минималистичный интерьер квартиры" class="work-img" />
+        <div class="work-meta">
+          <h3>Апартаменты на Остоженке</h3>
+          <span class="work-spec">215 м² · 2026</span>
+        </div>
+        <p class="work-desc">Натуральный дуб, минеральная штукатурка, встроенные системы хранения до потолка и комплектация по бюджету.</p>
       </article>
       <article class="work-card" data-cat="house">
-        <div class="work-img"><img src="villa-facade.jpg" alt="Вилла на склоне" /><span class="work-arrow"><svg class="ico ico-sm"><use href="#i-arrow-up-right"/></svg></span></div>
-        <div class="work-body">
-          <div><h3>Вилла на склоне</h3><span class="work-cat"><svg class="ico ico-sm"><use href="#i-home"/></svg>Частный дом под ключ</span></div>
-          <span class="work-area">340 м²</span>
+        <img src="/assets/nishi/arhitektory/02-work.webp" alt="Архитектурные чертежи и рабочий стол бюро" class="work-img" />
+        <div class="work-meta">
+          <h3>Дом на рельефе у воды</h3>
+          <span class="work-spec">310 м² · 2024</span>
         </div>
+        <p class="work-desc">Интеграция фундамента в склон, терраса из лиственницы, энергоэффективная инженерия и ландшафтный свет.</p>
       </article>
       <article class="work-card" data-cat="interior">
-        <div class="work-img"><img src="interior-villa.jpg" alt="Двусветная гостиная" /><span class="work-arrow"><svg class="ico ico-sm"><use href="#i-arrow-up-right"/></svg></span></div>
-        <div class="work-body">
-          <div><h3>Двусветная гостиная</h3><span class="work-cat"><svg class="ico ico-sm"><use href="#i-layers"/></svg>Интерьер и комплектация</span></div>
-          <span class="work-area">185 м²</span>
+        <img src="/assets/nishi/arhitektory/03-detail.webp" alt="Детали архитектуры и материалов" class="work-img" />
+        <div class="work-meta">
+          <h3>Семейная квартира с кабинетом</h3>
+          <span class="work-spec">168 м² · 2025</span>
         </div>
-      </article>
-      <article class="work-card" data-cat="interior">
-        <div class="work-img"><img src="penthouse-living.jpg" alt="Пентхаус с камином" /><span class="work-arrow"><svg class="ico ico-sm"><use href="#i-arrow-up-right"/></svg></span></div>
-        <div class="work-body">
-          <div><h3>Пентхаус с камином</h3><span class="work-cat"><svg class="ico ico-sm"><use href="#i-layers"/></svg>Дизайн интерьера</span></div>
-          <span class="work-area">210 м²</span>
-        </div>
+        <p class="work-desc">Логичная планировка без лишних коридоров, две детские, кабинет со звукоизоляцией и авторский надзор.</p>
       </article>
     </div>
   </div>
 </section>
 
-<section class="sec sec-rates" id="sec-3">
+<section class="screen formats" data-screen="3" id="formats">
   <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <div class="kicker">Стоимость проектирования</div>
-        <h2>Форматы работы и бюджет за м²</h2>
-      </div>
-      <p style="font-size:14px; color:var(--muted); max-width:390px;">Выберите состав проекта и площадь — сразу увидите ориентир бюджета и срок выпуска чертежей.</p>
+    <div class="fmt-head">
+      <h2>Форматы и стоимость проектирования</h2>
+      <p>Фиксируем состав альбома чертежей, календарный график и цену за квадратный метр в договоре до начала эскизов.</p>
     </div>
-
-    <div class="rates-grid">
-      <div class="rate-card" data-rate="3800" data-name="Архитектура (АП + КР)" data-term="8–10 недель">
-        <div class="rate-tag">Только коробка и фасад</div>
-        <h3>Архитектура АП + КР</h3>
-        <div class="rate-price">3 800 ₽ / м²</div>
-        <ul class="rate-list">
-          <li><svg class="ico ico-sm"><use href="#i-check"/></svg>Посадка дома на участок и планировки</li>
-          <li><svg class="ico ico-sm"><use href="#i-check"/></svg>Фасады, разрезы и узлы кровли</li>
-          <li><svg class="ico ico-sm"><use href="#i-check"/></svg>Конструктив фундамента и перекрытий</li>
-        </ul>
-        <span class="rate-pick">Выбрать формат →</span>
-      </div>
-
-      <div class="rate-card active" data-rate="6900" data-name="Полный цикл + надзор" data-term="12–16 недель">
-        <div class="rate-tag">Рекомендуем</div>
-        <h3>Полный цикл + надзор</h3>
-        <div class="rate-price">6 900 ₽ / м²</div>
-        <ul class="rate-list">
-          <li><svg class="ico ico-sm"><use href="#i-check"/></svg>Архитектура, конструктив и инженерия</li>
-          <li><svg class="ico ico-sm"><use href="#i-check"/></svg>Полный дизайн-проект и подбор отделки</li>
-          <li><svg class="ico ico-sm"><use href="#i-check"/></svg>Еженедельные выезды на стройку до ключей</li>
-        </ul>
-        <span class="rate-pick">Выбран для расчёта →</span>
-      </div>
-
-      <div class="rate-card" data-rate="4500" data-name="Дизайн интерьера" data-term="7–9 недель">
-        <div class="rate-tag">Готовый дом или квартира</div>
-        <h3>Дизайн интерьера</h3>
-        <div class="rate-price">4 500 ₽ / м²</div>
-        <ul class="rate-list">
-          <li><svg class="ico ico-sm"><use href="#i-check"/></svg>Планировочное решение и сценарии света</li>
-          <li><svg class="ico ico-sm"><use href="#i-check"/></svg>3D-визуализации всех комнат</li>
-          <li><svg class="ico ico-sm"><use href="#i-check"/></svg>Рабочие чертежи и спецификации материалов</li>
-        </ul>
-        <span class="rate-pick">Выбрать формат →</span>
-      </div>
-    </div>
-
-    <div class="est-bar">
-      <div>
-        <div class="est-lbl">Площадь объекта</div>
-        <div class="area-btns">
-          <button class="area-btn" type="button" data-area="200">200 м²</button>
-          <button class="area-btn active" type="button" data-area="320">320 м²</button>
-          <button class="area-btn" type="button" data-area="450">450 м²</button>
-          <button class="area-btn" type="button" data-area="600">600 м²</button>
-        </div>
-      </div>
-      <div>
-        <div class="est-sum" id="estSum">2 208 000 ₽</div>
-        <div class="est-sub" id="estSub">Полный цикл + надзор · срок 12–16 недель (демо-расчёт)</div>
-      </div>
-      <a class="btn-bronze btn-lg" href="#arch-form">Обсудить проект →</a>
-    </div>
-  </div>
-</section>
-
-<section class="sec sec-proc" id="sec-4">
-  <div class="wrap">
-    <div class="proc-grid">
-      <div class="mat-card">
-        <img src="materials-flatlay.jpg" alt="Образцы камня, дерева и латуни" />
-        <div class="mat-body">
-          <div><strong>1× в неделю</strong><span>контроль на стройке</span></div>
-          <div><strong>Точная смета</strong><span>до начала работ</span></div>
-          <div><strong>Договор СРО</strong><span>сроки по этапам</span></div>
-        </div>
-      </div>
-
-      <div class="proc-right">
+    <div class="fmt-table">
+      <div class="fmt-row">
+        <span class="fmt-num">01</span>
         <div>
-          <div class="kicker">Как мы работаем</div>
-          <h2 style="margin-bottom:14px;">От участка до передачи ключей</h2>
-          <div class="steps-grid">
-            <div class="step-card"><div class="step-num">Этап 1</div><h3>Участок и бриф</h3><p>Выезжаем на место, оцениваем рельеф, стороны света и бюджет стройки.</p></div>
-            <div class="step-card"><div class="step-num">Этап 2</div><h3>Концепция и 3D</h3><p>Согласуем планировки, фасады, материалы и посадку дома.</p></div>
-            <div class="step-card"><div class="step-num">Этап 3</div><h3>Чертежи для стройки</h3><p>Готовим полные альбомы АП, КР и инженерии для расчёта бригад.</p></div>
-            <div class="step-card"><div class="step-num">Этап 4</div><h3>Надзор до ключей</h3><p>Проверяем узлы, отделку и свет на объекте каждую неделю.</p></div>
-          </div>
+          <h3>Архитектурная концепция</h3>
+          <span class="fmt-term">3–4 недели</span>
         </div>
+        <p>Посадка дома на участок, планировочные решения, объёмная 3D-модель, фасады с подбором материалов и предварительная оценка бюджета стройки.</p>
+        <div class="fmt-price">от 2 200 ₽ / м²</div>
+      </div>
+      <div class="fmt-row">
+        <span class="fmt-num">02</span>
+        <div>
+          <h3>Рабочий проект (АР + КР)</h3>
+          <span class="fmt-term">6–10 недель</span>
+        </div>
+        <p>Полный комплект чертежей для строителей и сметчиков: фундаменты, перекрытия, кровля, узлы, ведомости материалов и спецификации окон.</p>
+        <div class="fmt-price">от 4 800 ₽ / м²</div>
+      </div>
+      <div class="fmt-row">
+        <span class="fmt-num">03</span>
+        <div>
+          <h3>Интерьер и авторский надзор</h3>
+          <span class="fmt-term">на весь срок стройки</span>
+        </div>
+        <p>Планировка, свет, столярные изделия по чертежам, регулярные выезды на объект, контроль подрядчиков и комплектация мебелью и камнем.</p>
+        <div class="fmt-price">от 5 900 ₽ / м²</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        <form class="arch-form" id="arch-form">
-          <h3>Обсудить ваш участок или планировку</h3>
-          <p class="lead">Покажем состав альбомов, назовём реальный бюджет стройки и сроки проектирования.</p>
-          <div class="f-row">
-            <input class="field" type="text" placeholder="Ваше имя" required />
-            <input class="field" type="tel" placeholder="+7 (___) ___-__-__" required />
+<section class="screen contact" data-screen="4" id="contact">
+  <div class="wrap">
+    <div class="c-grid">
+      <div>
+        <h2>Пять этапов от участка до ключей</h2>
+        <div class="steps">
+          <div class="step"><span>01</span><div><strong>Встреча и техническое задание</strong><p>Изучаем участок, состав семьи, свет по сторонам света и комфортный бюджет реализации.</p></div></div>
+          <div class="step"><span>02</span><div><strong>Эскиз и посадка на генплан</strong><p>Показываем 2–3 планировочных сценария и выводим чистый архитектурный объём.</p></div></div>
+          <div class="step"><span>03</span><div><strong>3D-визуализация и материалы</strong><p>Фиксируем камень, дерево, металл и стекло — ещё до начала бетонных работ.</p></div></div>
+          <div class="step"><span>04</span><div><strong>Рабочие чертежи и смета</strong><p>Выдаём понятный строителям альбом, по которому можно точно посчитать бюджет.</p></div></div>
+          <div class="step"><span>05</span><div><strong>Авторское сопровождение</strong><p>Проверяем соответствие узлов на объекте до финальной сдачи дома.</p></div></div>
+        </div>
+      </div>
+      <div class="c-form">
+        <h3>Встреча с главным архитектором</h3>
+        <p>Обсудим задачу, участок или планировку квартиры — покажем реальные альбомы чертежей и ориентир сроков.</p>
+        <form id="archForm">
+          <div class="field">
+            <label for="aName">Имя</label>
+            <input id="aName" type="text" placeholder="Михаил" required />
           </div>
-          <div class="f-row">
-            <input class="field" type="text" placeholder="Площадь (например, 350 м²)" />
-            <button class="btn-bronze" style="width:100%; height:44px;" type="submit">Оставить заявку →</button>
+          <div class="field">
+            <label for="aPhone">Телефон или Telegram</label>
+            <input id="aPhone" type="text" placeholder="+7 (999) 000-00-00" required />
           </div>
-          <div class="form-note">Демо-форма макета: данные никуда не отправляются.</div>
-          <div class="form-ok" id="formOk">Готово (демо): главный архитектор свяжется для обсуждения проекта.</div>
+          <div class="field">
+            <label for="aTask">Дом или интерьер, примерная площадь</label>
+            <input id="aTask" type="text" placeholder="Загородный дом 300 м², МО" />
+          </div>
+          <button type="submit" class="c-submit">Записаться на встречу</button>
+          <div class="c-msg" id="archMsg"></div>
         </form>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="sec-auto sec-bottom" id="sec-5">
-  <div class="wrap">
-    <h2 style="margin-bottom:18px;">Частые вопросы</h2>
-    <div class="faq-grid">
-      <details class="faq" open>
-        <summary>Вы проектируете только с нуля или берёте готовые дома?</summary>
-        <p>Работаем в обоих форматах: проектируем частные дома с нуля и делаем перепланировку и интерьер в готовых домах и пентхаусах.</p>
-      </details>
-      <details class="faq">
-        <summary>Кто будет строить по вашим чертежам?</summary>
-        <p>Выпускаем рабочие альбомы, по которым может строить любая сильная бригада. По запросу помогаем провести тендер среди проверенных подрядчиков.</p>
-      </details>
-      <details class="faq">
-        <summary>Как фиксируется стоимость проектирования?</summary>
-        <p>Цена за м² и сроки каждого альбома прописываются в договоре до старта. Оплата делится на 4 этапа после приёмки каждого раздела.</p>
-      </details>
-      <details class="faq">
-        <summary>Можно ли вести авторский надзор удалённо?</summary>
-        <p>Да, для объектов вне Москвы выезжаем на ключевые этапы, а промежуточный контроль ведём по фото- и видеоотчётам.</p>
-      </details>
-    </div>
     <footer class="ftr">
-      <span><span class="nda">Бюро Форма</span> · Архитектура и интерьеры · Член СРО</span>
-      <span>Демонстрационный макет сайта для портфолио · Москва и МО</span>
+      <span>БЮРО ФОРМА · Архитектура и интерьеры · Москва</span>
+      <span>+7 (495) 000-00-00 · studio@forma-example.ru</span>
     </footer>
   </div>
 </section>
 
 <script>
-(() => {
-  document.querySelectorAll('.sc-item').forEach(btn => {
+  document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.sc-item').forEach(b => b.classList.toggle('active', b === btn));
-      document.getElementById('heroBgImg').src = btn.dataset.img;
-      document.getElementById('scImg').src = btn.dataset.img;
-      document.getElementById('scTitle').textContent = btn.dataset.title;
-      document.getElementById('scMeta').textContent = btn.dataset.meta;
-    });
-  });
-
-  document.querySelectorAll('.flt-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.flt-btn').forEach(b => b.classList.toggle('active', b === btn));
-      const f = btn.dataset.flt;
+      const f = btn.dataset.f;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
       document.querySelectorAll('.work-card').forEach(c => {
-        c.classList.toggle('hidden', f !== 'all' && c.dataset.cat !== f);
+        c.hidden = f !== 'all' && c.dataset.cat !== f;
       });
     });
   });
-
-  let rate = 6900, area = 320, rName = 'Полный цикл + надзор', rTerm = '12–16 недель';
-  const rub = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
-  function updEst() {
-    document.getElementById('estSum').textContent = rub(rate * area);
-    document.getElementById('estSub').textContent = `${rName} · срок ${rTerm} (демо-расчёт)`;
-  }
-  document.querySelectorAll('.rate-card').forEach(card => {
-    card.addEventListener('click', () => {
-      document.querySelectorAll('.rate-card').forEach(c => {
-        c.classList.toggle('active', c === card);
-        c.querySelector('.rate-pick').textContent = c === card ? 'Выбран для расчёта →' : 'Выбрать формат →';
-      });
-      rate = Number(card.dataset.rate); rName = card.dataset.name; rTerm = card.dataset.term;
-      updEst();
-    });
-  });
-  document.querySelectorAll('.area-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.area-btn').forEach(b => b.classList.toggle('active', b === btn));
-      area = Number(btn.dataset.area);
-      updEst();
-    });
-  });
-  document.getElementById('arch-form').addEventListener('submit', e => {
+  document.getElementById('archForm').addEventListener('submit', e => {
     e.preventDefault();
-    document.getElementById('formOk').style.display = 'block';
+    document.getElementById('archMsg').textContent = 'Заявка получена. Главный архитектор предложит удобное время встречи.';
+    e.target.reset();
   });
-})();
 </script>
 </body>
 </html>

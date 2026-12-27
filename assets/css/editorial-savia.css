@@ -7915,6 +7915,13 @@ body.niche-landing .editorial-grain,
   color: #FFFFFF;
 }
 
+.ic-dikidi,
+.messenger-icon.ic-dikidi {
+  background: linear-gradient(145deg, #1E262B 0%, #2D3840 100%);
+  color: #FFE392;
+  border: 1px solid rgba(255, 227, 146, 0.45);
+}
+
 .ed-call-drop {
   position: relative;
   display: inline-flex;
@@ -7984,4 +7991,146 @@ body.niche-landing .editorial-grain,
   height: 1px;
   margin: 4px 8px;
   background: rgba(255, 227, 146, 0.16);
+}
+
+/* ==================== CONTACT ISLAND LAYOUT FIX (DESKTOP + MOBILE) ==================== */
+.quiz-grid,
+body.home-page .quiz-grid,
+body.niche-landing .quiz-grid {
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr) !important;
+  gap: 24px 32px !important;
+  padding: clamp(24px, 3.2vw, 44px) !important;
+  align-items: center !important;
+}
+.quiz-pitch {
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+.quiz-card,
+body.home-page .quiz-card,
+body.niche-landing .quiz-card {
+  padding: 24px !important;
+  min-width: 0;
+}
+.quiz-card .direct-contact-body {
+  padding: 0 !important;
+}
+.quiz-card .direct-contact-sub {
+  margin: 0 0 16px !important;
+}
+.quiz-card .messenger-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin-bottom: 0 !important;
+}
+.quiz-card .messenger-btn,
+body.home-page .quiz-card .messenger-btn,
+body.niche-landing .quiz-card .messenger-btn {
+  min-width: 0 !important;
+  padding: 12px 14px !important;
+  gap: 12px !important;
+  align-items: center !important;
+  min-height: 64px !important;
+  box-sizing: border-box;
+}
+body.home-page .quiz-card .messenger-btn:hover,
+body.niche-landing .quiz-card .messenger-btn:hover {
+  transform: translateY(-2px) !important;
+}
+.quiz-card .messenger-btn[data-contact="dikidi"],
+.quiz-card .messenger-btn[data-contact="booking"] {
+  grid-column: 1 / -1 !important;
+  background: rgba(255, 227, 146, 0.14) !important;
+  border-color: rgba(255, 227, 146, 0.42) !important;
+}
+.quiz-card .messenger-icon {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 11px !important;
+}
+.quiz-card .messenger-icon.ic-max {
+  font-size: 11px !important;
+}
+.quiz-card .messenger-meta {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  overflow: hidden;
+}
+.quiz-card .messenger-meta strong {
+  font-size: 14.5px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap;
+}
+.quiz-card .messenger-meta span {
+  font-size: 12.5px !important;
+  line-height: 1.3 !important;
+  margin-top: 2px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 1160px) {
+  .ed-doc-body .quiz-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+}
+@media (max-width: 960px) {
+  .quiz-grid,
+  body.home-page .quiz-grid,
+  body.niche-landing .quiz-grid {
+    grid-template-columns: 1fr !important;
+    padding: 18px 14px !important;
+    gap: 16px !important;
+    border-radius: 20px !important;
+  }
+  .quiz-card,
+  body.home-page .quiz-card,
+  body.niche-landing .quiz-card {
+    padding: 16px 14px !important;
+    border-radius: 16px !important;
+  }
+}
+@media (max-width: 560px) {
+  .quiz-card .messenger-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .quiz-card .messenger-btn {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    padding: 11px 10px !important;
+    gap: 7px !important;
+    min-height: 0 !important;
+  }
+  .quiz-card .messenger-btn[data-contact="dikidi"],
+  .quiz-card .messenger-btn[data-contact="booking"] {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding: 12px 14px !important;
+    gap: 10px !important;
+  }
+  .quiz-card .messenger-icon {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 9px !important;
+  }
+  .quiz-card .messenger-icon.ic-max {
+    font-size: 9.5px !important;
+  }
+  .quiz-card .messenger-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+  .quiz-card .messenger-meta {
+    width: 100%;
+  }
+  .quiz-card .messenger-meta strong {
+    font-size: 13px !important;
+  }
+  .quiz-card .messenger-meta span {
+    font-size: 10.5px !important;
+  }
 }
