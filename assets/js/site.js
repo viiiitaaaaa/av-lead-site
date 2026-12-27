@@ -104,8 +104,8 @@
       val: 'Единая система заявок под ключ: связываем все каналы в одну воронку, чтобы не терять ни одного обращения.',
       price: '40 000 ₽/мес',
       tariff: 'Комплекс «Всё вместе» (40 000 ₽/мес)',
-      href: '/uslugi/',
-      moreLabel: 'Подробнее о всех комплексах и полном прайсе'
+      href: '/uslugi/kompleksnoe-prodvizhenie/',
+      moreLabel: 'Подробнее о комплексе «Всё вместе» (40 000 ₽/мес)'
     }
   };
   const heroPills = [...document.querySelectorAll('[data-hero-channel]')];
@@ -430,13 +430,23 @@
     });
   }
 
-  // ==================== HEADER MEGA-MENU ====================
+  // ==================== HEADER MEGA-MENU (HOVER OPEN, CLICK NAVIGATES) ====================
   const megaTriggers = [...document.querySelectorAll('[data-mega-trigger]')];
   const megaPanels = [...document.querySelectorAll('[data-mega-panel]')];
   const megaBackdrop = document.getElementById('ed-mega-backdrop');
+  const plainNavLinks = [...document.querySelectorAll('.ed-nav-group > a:not([data-mega-trigger])')];
   let activeMega = null;
+  let megaCloseTimer = null;
+
+  function cancelMegaClose() {
+    if (megaCloseTimer) {
+      window.clearTimeout(megaCloseTimer);
+      megaCloseTimer = null;
+    }
+  }
 
   function closeMega() {
+    cancelMegaClose();
     activeMega = null;
     megaTriggers.forEach((t) => t.setAttribute('aria-expanded', 'false'));
     megaPanels.forEach((p) => {
@@ -446,11 +456,14 @@
     if (megaBackdrop) megaBackdrop.classList.remove('is-open');
   }
 
+  function scheduleMegaClose(delay = 180) {
+    cancelMegaClose();
+    megaCloseTimer = window.setTimeout(closeMega, delay);
+  }
+
   function openMega(name) {
-    if (activeMega === name) {
-      closeMega();
-      return;
-    }
+    cancelMegaClose();
+    if (activeMega === name) return;
     activeMega = name;
     megaTriggers.forEach((t) => t.setAttribute('aria-expanded', String(t.dataset.megaTrigger === name)));
     megaPanels.forEach((p) => {
@@ -462,9 +475,26 @@
   }
 
   megaTriggers.forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
+    btn.addEventListener('mouseenter', () => {
       openMega(btn.dataset.megaTrigger);
+    });
+    btn.addEventListener('mouseleave', () => {
+      scheduleMegaClose(180);
+    });
+  });
+
+  megaPanels.forEach((panel) => {
+    panel.addEventListener('mouseenter', () => {
+      cancelMegaClose();
+    });
+    panel.addEventListener('mouseleave', () => {
+      scheduleMegaClose(180);
+    });
+  });
+
+  plainNavLinks.forEach((link) => {
+    link.addEventListener('mouseenter', () => {
+      if (activeMega) closeMega();
     });
   });
 

@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="/assets/css/fonts-hand.css">
 <link rel="stylesheet" href="/assets/css/base-v7.css?v=20261225perf">
 <link rel="stylesheet" href="/assets/css/multipage.css?v=20261225perf">
-<link rel="stylesheet" href="/assets/css/editorial-savia.css?v=20261227yclients">
+<link rel="stylesheet" href="/assets/css/editorial-savia.css?v=20261227navhover">
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -53,8 +53,8 @@
       <span class="ed-brand-mark">Главная</span>
     </a>
     <nav class="ed-nav-group" aria-label="Основная навигация">
-      <button type="button" class="ed-mega-trigger" data-mega-trigger="uslugi" aria-expanded="false" aria-controls="mega-uslugi">Услуги <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button type="button" class="ed-mega-trigger is-current" data-mega-trigger="nishi" aria-expanded="false" aria-controls="mega-nishi">Решения <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <a href="/uslugi/" class="ed-mega-trigger" data-mega-trigger="uslugi" aria-expanded="false" aria-controls="mega-uslugi">Услуги <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="/nishi/" class="ed-mega-trigger is-current" data-mega-trigger="nishi" aria-expanded="false" aria-controls="mega-nishi" aria-current="page">Решения <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a href="/cases/">Кейсы</a>
       <a href="/blog/">Статьи</a>
       <a href="/o-nas/">О нас</a>
@@ -124,7 +124,8 @@
   <div class="ed-shell">
     <div class="ed-mega-grid"><a class="ed-mega-item" style="--mi:0" href="/uslugi/avito/"><div><strong>Авито и белый масспостинг</strong><span>Парсер, А/Б-тесты и контроль Топ-5 каждые 2 часа</span></div><span class="ed-arr" aria-hidden="true">→</span></a><a class="ed-mega-item" style="--mi:1" href="/uslugi/yandex-direct/"><div><strong>Яндекс Директ под ключ</strong><span>Горячий Поиск + чистая РСЯ с защитой от ботов</span></div><span class="ed-arr" aria-hidden="true">→</span></a><a class="ed-mega-item" style="--mi:2" href="/uslugi/saity-i-lendingi/"><div><strong>Сайты и квиз-лендинги</strong><span>Быстрые посадочные под рекламу и конверсию</span></div><span class="ed-arr" aria-hidden="true">→</span></a><a class="ed-mega-item" style="--mi:3" href="/uslugi/seo/"><div><strong>Белое SEO-продвижение</strong><span>Многостраничная структура под органику Яндекса</span></div><span class="ed-arr" aria-hidden="true">→</span></a><a class="ed-mega-item" style="--mi:4" href="/uslugi/karty-i-agregatory/"><div><strong>Яндекс Карты, Услуги, Профи.ру</strong><span>Упаковка локальных площадок и потока звонков</span></div><span class="ed-arr" aria-hidden="true">→</span></a><a class="ed-mega-item" style="--mi:5" href="/uslugi/crm-i-avtootvet/"><div><strong>Битрикс24 и автоответ 1 сек</strong><span>Сбор чатов и звонков, контроль переписок до оплат</span></div><span class="ed-arr" aria-hidden="true">→</span></a></div>
     <div class="ed-mega-foot" style="justify-content:flex-end;">
-      <div class="ed-mega-foot-links">
+      <div class="ed-mega-foot-links" style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a class="ed-btn ed-btn-outline-light" href="/uslugi/kompleksnoe-prodvizhenie/" style="min-height:40px;padding:6px 16px;font-size:13px;">Комплекс «Всё вместе» · 40 000 ₽/мес →</a>
         <a class="ed-btn ed-btn-outline-light" href="/uslugi/" style="min-height:40px;padding:6px 16px;font-size:13px;">Все услуги и тарифы →</a>
       </div>
     </div>
@@ -151,6 +152,7 @@
     </div>
     <a href="/">Главная</a>
     <a href="/uslugi/">Услуги</a>
+    <a class="drawer-sub" href="/uslugi/kompleksnoe-prodvizhenie/">↳ Комплекс «Всё вместе» (40 000 ₽/мес)</a>
     <a class="drawer-sub" href="/uslugi/avito/">↳ Авито и масспостинг</a>
     <a class="drawer-sub" href="/uslugi/yandex-direct/">↳ Яндекс Директ</a>
     <a class="drawer-sub" href="/uslugi/saity-i-lendingi/">↳ Сайты и квиз-лендинги</a>
@@ -537,7 +539,7 @@
     <div class="tariff-test-note no-test">Полное ведение под ключ</div>
   </div>
   <div class="tariff-actions">
-    <a class="pick-btn" href="/nishi/">Подробнее →</a>
+    <a class="pick-btn" href="/uslugi/kompleksnoe-prodvizhenie/">Подробнее →</a>
   </div>
 </article>
 </div><p class="price-list-note"><strong>Первый аудит с показом экрана — 0 ₽.</strong> Цены едины и не зависят от города. Рекламный бюджет вы пополняете напрямую в свой кабинет без комиссий.</p><details class="seo-fold pl-fold" id="standalone-prices">
@@ -956,16 +958,6 @@
       <p class="direct-contact-sub">Напишите в мессенджер или нажмите на номер, чтобы позвонить.</p>
 
       <div class="messenger-grid">
-        <a class="messenger-btn ms_booking" data-contact="yclients" href="https://n2991210.yclients.ru/" data-url="https://n2991210.yclients.ru/">
-          <span class="messenger-icon ic-yclients" aria-hidden="true">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
-          </span>
-          <span class="messenger-meta">
-            <strong>Онлайн-запись</strong>
-            <span>Выбрать удобное время</span>
-          </span>
-        </a>
-
         <a class="messenger-btn" data-contact="tg" href="https://t.me/RED404FOX" target="_blank" rel="noopener">
           <span class="messenger-icon ic-tg" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21.94 4.66a1.1 1.1 0 0 0-1.15-.16L2.76 11.6a1 1 0 0 0 .06 1.88l4.53 1.49 1.75 5.48a.9.9 0 0 0 1.49.38l2.53-2.43 4.67 3.45a1.1 1.1 0 0 0 1.73-.66L22.2 5.75a1.1 1.1 0 0 0-.26-1.09ZM9.53 14.37l8.53-6.27-6.64 7.8-.27 2.86-1.14-3.58-.48-.81Z"/></svg>
@@ -1361,7 +1353,6 @@
   <span>Мы используем cookie и Яндекс Метрику, чтобы сайт работал удобнее. Подробнее — в <a href="/politika/">политике конфиденциальности</a>.</span>
   <button type="button" id="ed-cookie-ok">Понятно</button>
 </div>
-<script src="/assets/js/site.js?v=20261227mail" defer></script>
-<script type="text/javascript" src="https://w2991210.yclients.ru/widgetJS" charset="UTF-8" async></script>
+<script src="/assets/js/site.js?v=20261227navhover" defer></script>
 </body>
 </html>
