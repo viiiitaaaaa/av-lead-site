@@ -3375,3 +3375,87 @@ h1, h2, h3 {
     line-height: 1.3;
   }
 }
+
+/* Live Website Mockups Strip inside #service-cases */
+.svc-mockups-wrap {
+  margin-bottom: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(30, 38, 43, 0.12);
+}
+.svc-mockups-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #AA763A;
+  margin-bottom: 10px;
+}
+.svc-mockups-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.svc-mockup-card {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(170, 118, 58, 0.35);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.svc-mockup-thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 2;
+  background: #EFECE6;
+  overflow: hidden;
+}
+.svc-mockup-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.svc-mockup-body {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  justify-content: space-between;
+}
+.svc-mockup-body strong {
+  font-size: 13px;
+  line-height: 1.3;
+  color: #1E262B;
+}
+.svc-mockup-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.svc-mockup-links a {
+  color: #1E262B;
+  text-decoration: none;
+}
+.svc-mockup-links a.svc-mockup-live {
+  color: #AA763A;
+}
+@media (max-width: 900px) {
+  .svc-mockups-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .svc-mockup-body {
+    padding: 8px;
+  }
+  .svc-mockup-body strong {
+    font-size: 11.5px;
+  }
+  .svc-mockup-links {
+    font-size: 11px;
+    gap: 6px;
+  }
+}
