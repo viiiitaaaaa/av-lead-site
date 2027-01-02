@@ -25,7 +25,43 @@
   html { scroll-behavior: smooth; }
   body { background: var(--stone); color: var(--pine); font-family: var(--body); -webkit-font-smoothing: antialiased; line-height: 1.5; overflow-x: hidden; }
   .wrap { width: min(1340px, 100% - 72px); margin: 0 auto; }
-  .screen { min-height: 900px; position: relative; display: flex; flex-direction: column; overflow: hidden; }
+  .screen { min-height: 900px; position: relative; display: flex; flex-direction: column; overflow-x: clip; }
+  /* ── PHYSICAL Z-DEPTH LAYER ── */
+  .nav { box-shadow: inset 0 1px 0 rgba(255,255,255,0.24), 0 12px 26px -10px rgba(0,0,0,0.42); }
+  .btn-cedar { box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.46), inset 0 -2px 4px rgba(105,48,12,0.3), 0 10px 24px -6px rgba(204,114,48,0.46); }
+  .z-plan-wrap { position: relative; padding: 18px 14px 16px 18px; }
+  .z-plan-back { position: absolute; inset: 12px 22px 8px 8px; border-radius: 24px; z-index: 1; background: repeating-linear-gradient(180deg, transparent 0 22px, rgba(247,212,178,0.08) 22px 23px), linear-gradient(160deg, #25342B 0%, #121916 100%); border: 1px solid rgba(247,212,178,0.22); transform: rotate(-3.2deg); box-shadow: 0 26px 56px -14px rgba(0,0,0,0.52); }
+  .z-plan-seal { position: absolute; top: 0; right: 0; z-index: 6; padding: 7px 14px; border-radius: 13px; background: linear-gradient(135deg, #F7D4B2 0%, #CC7230 100%); color: #16110C; font-size: 11px; font-weight: 800; transform: rotate(2.8deg); box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.68), 0 12px 24px -6px rgba(204,114,48,0.48); }
+  .plan-card { position: relative; z-index: 3; transform: rotate(1.1deg); border: 1px solid rgba(247,212,178,0.28); box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 28px 60px -16px rgba(0,0,0,0.52); }
+  .cat-screen { background: radial-gradient(ellipse 46% 38% at 14% 18%, rgba(204,114,48,0.09), transparent 60%), linear-gradient(180deg, #ECE7DC 0%, #F5F1E8 100%); box-shadow: inset 0 18px 34px -22px rgba(18,25,22,0.16); }
+  .z-bridge { display: grid; grid-template-columns: minmax(0,1fr) 68px minmax(0,1fr); align-items: center; margin-bottom: 18px; }
+  .z-bcard { border-radius: 18px; padding: 14px 18px; border: 1px solid rgba(18,25,22,0.12); background: linear-gradient(160deg, #F5F3EE 0%, #E7E3DA 100%); box-shadow: inset 0 1.5px 0 #FFFFFF, 0 10px 24px -12px rgba(18,25,22,0.12); }
+  .z-bcard.after { background: radial-gradient(circle at 90% 15%, rgba(204,114,48,0.2), transparent 56%), linear-gradient(160deg, #FFFFFF 0%, #F8EEE4 100%); border-color: rgba(204,114,48,0.32); }
+  .z-bcard small { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); display: block; font-weight: 700; }
+  .z-bcard.after small { color: #B45F24; }
+  .z-bcard strong { font-size: 15px; color: var(--forest); }
+  .z-bmid { display: flex; align-items: center; }
+  .z-bline { height: 2px; flex: 1; border-top: 2px dashed rgba(204,114,48,0.45); }
+  .z-borb { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(145deg, #F0A36A 0%, #BD6221 100%); color: #FFFFFF; display: grid; place-items: center; font-weight: 800; box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.52), 0 8px 18px -5px rgba(189,98,33,0.48); }
+  .c-card { box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.6), 0 6px 14px rgba(18,25,22,0.08), 0 22px 46px -14px rgba(18,25,22,0.18); }
+  .pie-screen { background: radial-gradient(ellipse 46% 52% at 88% 12%, rgba(204,114,48,0.22), transparent 60%), radial-gradient(ellipse 40% 48% at 10% 88%, rgba(106,138,118,0.18), transparent 60%), linear-gradient(155deg, #1B2821 0%, #121A16 58%, #0D1310 100%); box-shadow: inset 0 22px 44px -22px rgba(0,0,0,0.6); }
+  .p-main { transform: rotate(-1.6deg); border: 2px solid rgba(255,255,255,0.16); box-shadow: 0 30px 64px -16px rgba(0,0,0,0.54); }
+  .p-float { transform: rotate(2.8deg); border: 2px solid rgba(247,212,178,0.36); box-shadow: 0 24px 52px -12px rgba(0,0,0,0.58); }
+  .w-layer { box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 14px 28px -12px rgba(0,0,0,0.46); }
+  .w-layer:nth-child(even) { margin-left: 14px; }
+  .rev { background: linear-gradient(170deg, #FFFFFF 0%, #F4F0E7 100%); box-shadow: inset 0 1.5px 0 #FFFFFF, 0 10px 24px -12px rgba(18,25,22,0.12); }
+  .ord-zwrap { position: relative; padding-top: 14px; }
+  .ord-seal { position: absolute; top: 0; right: -8px; z-index: 6; padding: 9px 15px; border-radius: 14px; background: linear-gradient(135deg, #F7D4B2 0%, #CC7230 100%); color: #16110C; font-size: 11px; font-weight: 800; transform: rotate(3deg); box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.68), 0 14px 26px -8px rgba(204,114,48,0.48); }
+  .ord-card { background: radial-gradient(circle at 90% 10%, rgba(204,114,48,0.22), transparent 55%), linear-gradient(155deg, #213028 0%, #121A16 100%); border: 1px solid rgba(247,212,178,0.24); box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 32px 68px -16px rgba(18,25,22,0.42); }
+  @media (max-width: 980px) {
+    .z-plan-wrap { padding: 10px 4px; }
+    .z-plan-back { transform: rotate(-1.4deg); inset: 6px; }
+    .z-plan-seal, .ord-seal { right: 6px; top: 0; font-size: 10px; }
+    .plan-card, .p-main, .p-float { transform: none; }
+    .z-bridge { grid-template-columns: 1fr; gap: 8px; }
+    .z-bmid { height: 28px; } .z-bline { display: none; } .z-borb { transform: rotate(90deg); width: 32px; height: 32px; }
+    .w-layer:nth-child(even) { margin-left: 0; }
+  }
 
   /* Header */
   .hdr {
@@ -206,6 +242,108 @@
     .hero-main { padding: 96px 0 24px; }
     .cat-screen, .pie-screen, .end-screen { padding: 52px 0; }
   }
+
+/* ── LAPTOP FOLD PULL-UP (2026-12-29) ── */
+@media (min-width: 981px) {
+  .screen.hero {
+    min-height: clamp(640px, 100svh, 900px);
+  }
+  .screen.hero .hero-inner {
+    padding-top: 84px;
+    padding-bottom: 30px;
+  }
+  .screen.hero .hero-grid,
+  .screen.hero .hero-main {
+    align-items: center;
+  }
+}
+@media (min-width: 981px) and (max-height: 820px) {
+  .screen.hero {
+    min-height: 100svh;
+  }
+  .screen.hero .hdr {
+    height: 68px;
+  }
+  .screen.hero .hero-inner {
+    padding-top: 76px;
+    padding-bottom: 20px;
+  }
+  .screen.hero .hero-main {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .screen.hero h1 {
+    font-size: clamp(38px, 4.3vw, 56px) !important;
+    line-height: 0.96 !important;
+    margin-bottom: 12px !important;
+  }
+  .screen.hero .eyebrow,
+  .screen.hero .kicker,
+  .screen.hero .kicker-pill,
+  .screen.hero .hero-kicker,
+  .screen.hero .eyebrow-pill,
+  .screen.hero .city-bar,
+  .screen.hero .spec-row {
+    margin-bottom: 12px !important;
+  }
+  .screen.hero .hero-lead {
+    font-size: 14.5px !important;
+    line-height: 1.46 !important;
+    margin-bottom: 16px !important;
+  }
+  .screen.hero .hero-cta,
+  .screen.hero .hero-actions {
+    margin-bottom: 16px !important;
+  }
+  .screen.hero .kpis,
+  .screen.hero .hero-kpis,
+  .screen.hero .hero-facts,
+  .screen.hero .hero-specs {
+    padding-top: 12px !important;
+  }
+  .screen.hero .legal,
+  .screen.hero .hero-legal {
+    margin-top: 8px !important;
+  }
+  .screen.hero .z-wrap,
+  .screen.hero .z-stage,
+  .screen.hero .z-knx-wrap,
+  .screen.hero .z-hud-wrap,
+  .screen.hero .z-spec-wrap,
+  .screen.hero .z-mat-wrap,
+  .screen.hero .z-hv-wrap,
+  .screen.hero .z-hst-wrap,
+  .screen.hero .z-plan-wrap,
+  .screen.hero .z-mos-wrap,
+  .screen.hero .z-car-wrap {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+    min-height: 0 !important;
+  }
+  .screen.hero .knx-panel,
+  .screen.hero .bio-hud,
+  .screen.hero .calc,
+  .screen.hero .quiz,
+  .screen.hero .calc-shell {
+    padding: 16px 18px !important;
+  }
+  .screen.hero .kp-clock { font-size: 30px !important; }
+  .screen.hero .kp-readout { padding-bottom: 10px !important; margin-bottom: 10px !important; }
+  .screen.hero .kp-metrics { margin-bottom: 10px !important; }
+  .screen.hero .kp-btn { padding: 8px 10px !important; }
+  .screen.hero .hero-visual { height: clamp(340px, 58vh, 460px) !important; }
+  .screen.hero .mosaic { grid-template-rows: 175px 175px !important; }
+  .screen.hero .stat-strip,
+  .screen.hero .mono-bar,
+  .screen.hero .hero-foot { padding: 12px 0 !important; }
+  .screen.hero .hero-bottom { padding-bottom: 14px !important; }
+  .screen.hero .glass-bar { padding: 14px 20px !important; }
+  .screen.hero .slot-strip { padding: 12px 16px !important; }
+  .screen.hero .hero-top { margin-bottom: 18px !important; }
+  .screen.hero .car-stage img { height: 340px !important; object-fit: cover !important; }
+  .screen.hero .hand-note { margin-top: 10px !important; }
+}
+@media (min-width: 981px) { .screen.hero { justify-content: space-between; } .screen.hero .hero-main { padding-top: 84px; align-items: center; } }
 </style>
 </head>
 <body>
@@ -243,7 +381,10 @@
         <a href="#pie" class="btn-glass">Смотреть разрез стены</a>
       </div>
     </div>
-    <div class="plan-card">
+    <div class="z-plan-wrap">
+      <div class="z-plan-back" aria-hidden="true"></div>
+      <span class="z-plan-seal">В наличии в цехе</span>
+      <div class="plan-card">
       <div class="plan-head"><span>ПЛАН 6,0 × 2,4 М</span><span>14,4 М²</span></div>
       <svg class="plan-svg" viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect x="14" y="14" width="252" height="92" stroke="#F7D4B2" stroke-width="2" />
@@ -258,6 +399,7 @@
       <div class="plan-int">
         <img src="interior-wood.jpg" alt="Интерьер бытовки" />
         <div><strong>Живая отделка вагонкой АВ</strong><span>Окно ПВХ 80×100 в комплекте</span></div>
+      </div>
       </div>
     </div>
   </div>
@@ -284,6 +426,12 @@
       </div>
       <span style="font-size:14px;color:var(--muted);">Все модели доступны в зимнем и дачном исполнении</span>
     </div>
+    <div class="z-bridge">
+      <div class="z-bcard"><small>Было</small><strong>Холодный вагончик и сырость</strong></div>
+      <div class="z-bmid" aria-hidden="true"><span class="z-bline"></span><span class="z-borb">→</span><span class="z-bline"></span></div>
+      <div class="z-bcard after"><small>Стало</small><strong>Тёплый модуль до −25 °C под ключ</strong></div>
+    </div>
+
     <div class="bento-cat">
       <article class="c-card c-hit">
         <img src="model-winter.jpg" alt="Зимняя бытовка Север 150" />
@@ -368,7 +516,9 @@
           <div class="rev"><strong>Андрей · стройобъект</strong><p>«Заказывали две прорабские — смета не изменилась, электрику развели по нашей схеме.»</p></div>
         </div>
       </div>
-      <div class="ord-card">
+      <div class="ord-zwrap">
+        <span class="ord-seal">Доставка за 1 день</span>
+        <div class="ord-card">
         <h3>Рассчитать доставку</h3>
         <p>Укажите модель и район — назовём точную цену с выгрузкой манипулятором.</p>
         <form id="bytForm">
@@ -378,6 +528,7 @@
           <button type="submit" class="btn-cedar" style="width:100%;height:48px;">Узнать стоимость</button>
           <div class="f-msg" id="bytMsg"></div>
         </form>
+        </div>
       </div>
     </div>
     <footer class="ftr">

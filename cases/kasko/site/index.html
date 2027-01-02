@@ -4,63 +4,346 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
-<title>ПОЛИС БЮРО — Расчёт КАСКО по 12 страховым компаниям</title>
+<title>ПОЛИС·ПРОФИ — Расчёт КАСКО по 14 страховым компаниям</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root { --bg: #FFFFFF; --soft: #F2F6F5; --em: #103B33; --ink: #12201D; --muted: #586A66; --line: #D7E2DF; }
-  body { background: var(--soft); color: var(--ink); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  .wrap { width: min(1320px, 100% - 76px); margin: 0 auto; }
-  .hdr { height: 74px; background: var(--bg); border-bottom: 1px solid var(--line); display: flex; align-items: center; }
-  .hdr-row { display: flex; align-items: center; justify-content: space-between; width: 100%; }
-  .brand { font-size: 16px; font-weight: 700; color: var(--em); letter-spacing: -0.01em; }
-  .nav { display: flex; gap: 28px; font-size: 13.5px; color: var(--muted); }
-  .hdr-cta { padding: 10px 20px; background: var(--em); color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: none; }
-  .main { min-height: 826px; display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 52px; align-items: center; padding: 42px 0; }
-  .kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--em); display: block; margin-bottom: 16px; }
-  h1 { font-size: clamp(34px, 4vw, 52px); font-weight: 700; line-height: 1.07; letter-spacing: -0.03em; margin-bottom: 18px; }
-  .lead { font-size: 15.5px; color: var(--muted); line-height: 1.62; margin-bottom: 26px; max-width: 460px; }
-  .photo { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; border: 1px solid var(--line); }
-  .panel { background: var(--bg); border: 1px solid var(--line); padding: 36px; }
-  .panel h2 { font-size: 22px; font-weight: 600; margin-bottom: 22px; }
-  .row { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .row strong { font-size: 15px; display: block; }
-  .row span { font-size: 12.5px; color: var(--muted); }
-  .row em { font-style: normal; font-size: 18px; font-weight: 700; color: var(--em); white-space: nowrap; }
-  .btn-em { width: 100%; height: 50px; background: var(--em); color: #FFFFFF; border: none; font-size: 14px; font-weight: 600; margin-top: 24px; }
-  @media (max-width: 900px) {
-    .wrap { width: calc(100% - 32px); }
-    .nav { display: none; }
-    .main { grid-template-columns: 1fr; min-height: auto; padding: 32px 0; gap: 28px; }
-    .panel { padding: 24px; }
+  :root {
+    --porc: #F7F9FC; --ind: #101935; --ind-2: #19264E; --mint: #10B981; --mint-d: #047857; --mint-l: #6EE7B7;
+    --muted: #586375; --line: rgba(16,25,53,0.11);
+    --bevel-l: inset 0 1.5px 0 rgba(255,255,255,0.92), inset 0 -1px 0 rgba(16,25,53,0.06);
+    --bevel-d: inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -1px 0 rgba(0,0,0,0.35);
+    --sans: 'Manrope', 'Segoe UI', system-ui, sans-serif; --mono: 'JetBrains Mono', monospace;
   }
+  html { scroll-behavior: smooth; }
+  body { background: var(--porc); color: var(--ind); font-family: var(--sans); line-height: 1.48; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  .wrap { width: min(1340px, 100% - 72px); margin: 0 auto; position: relative; z-index: 4; }
+  .screen { min-height: 900px; position: relative; display: flex; flex-direction: column; overflow-x: clip; }
+  .hdr { position: absolute; top: 0; left: 0; right: 0; z-index: 30; height: 82px; display: flex; align-items: center; }
+  .hdr-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+  .brand { justify-self: start; display: inline-flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; white-space: nowrap; }
+  .b-sq { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(145deg, #34D399 0%, #059669 100%); color: #062118; display: grid; place-items: center; font-family: var(--mono); font-size: 12px; font-weight: 800; box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.62); }
+  .brand strong { font-size: 14px; font-weight: 800; letter-spacing: 0.08em; }
+  .nav { justify-self: center; display: flex; gap: 22px; padding: 9px 22px; border-radius: 999px; background: rgba(16,25,53,0.58); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.18); box-shadow: var(--bevel-d); white-space: nowrap; }
+  .nav a { color: rgba(255,255,255,0.92); text-decoration: none; font-size: 12.5px; font-weight: 600; }
+  .hdr-right { justify-self: end; }
+  .btn-mint { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 22px; border-radius: 999px; border: none; cursor: pointer; background: linear-gradient(145deg, #34D399 0%, #059669 100%); color: #062118; font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap; box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.62), 0 10px 24px -6px rgba(16,185,129,0.5); }
+  .btn-ghost { display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 999px; background: rgba(255,255,255,0.12); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.28); color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: none; }
+
+  .hero { background: var(--ind); color: #FFFFFF; justify-content: center; padding: 96px 0 54px; }
+  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+  .hero-scrim { position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse 46% 56% at 78% 44%, rgba(16,185,129,0.22), transparent 68%), linear-gradient(95deg, rgba(12,18,40,0.95) 0%, rgba(12,18,40,0.82) 45%, rgba(12,18,40,0.40) 76%, rgba(12,18,40,0.62) 100%), linear-gradient(180deg, rgba(12,18,40,0.48) 0%, transparent 32%, rgba(12,18,40,0.84) 100%); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) 416px; gap: 46px; align-items: center; }
+  .kicker { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(16,185,129,0.2); border: 1px solid rgba(110,231,183,0.34); font-family: var(--mono); font-size: 11px; color: var(--mint-l); margin-bottom: 18px; }
+  h1 { font-size: clamp(42px, 5vw, 68px); font-weight: 800; line-height: 0.98; letter-spacing: -0.03em; margin-bottom: 18px; }
+  h1 span { color: var(--mint-l); }
+  .hero-lead { font-size: 16px; color: rgba(255,255,255,0.86); max-width: 500px; margin-bottom: 26px; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+  .kpis { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; max-width: 520px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.16); }
+  .kpis strong { display: block; font-family: var(--mono); font-size: 24px; color: var(--mint-l); }
+  .kpis span { font-size: 11.5px; color: rgba(255,255,255,0.72); }
+
+  .z-wrap { position: relative; padding: 20px 14px 18px 18px; }
+  .z-back { position: absolute; inset: 12px 22px 10px 8px; border-radius: 26px; z-index: 1; background: repeating-linear-gradient(180deg, transparent 0 24px, rgba(110,231,183,0.08) 24px 25px), linear-gradient(160deg, #213264 0%, #101935 100%); border: 1px solid rgba(110,231,183,0.22); transform: rotate(-3.2deg); box-shadow: 0 26px 56px -14px rgba(0,0,0,0.56); }
+  .z-seal { position: absolute; top: 0; right: 0; z-index: 7; padding: 8px 14px; border-radius: 13px; background: linear-gradient(135deg, #6EE7B7 0%, #10B981 100%); color: #062118; font-family: var(--mono); font-size: 11px; font-weight: 700; transform: rotate(2.8deg); box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.68), 0 12px 24px -6px rgba(16,185,129,0.5); }
+  .quiz { position: relative; z-index: 3; transform: rotate(1.1deg); background: linear-gradient(165deg, #FFFFFF 0%, #EFF4FA 100%); color: var(--ind); border-radius: 24px; padding: 22px; box-shadow: var(--bevel-l), 0 32px 68px -16px rgba(0,0,0,0.52); }
+  .quiz h3 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+  .quiz > p { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+  .lbl { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
+  .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+  .opt { height: 34px; border-radius: 10px; border: 1px solid var(--line); background: #FFFFFF; font-size: 11.5px; font-weight: 700; color: var(--ind); cursor: pointer; }
+  .opt.active { background: var(--ind); color: var(--mint-l); border-color: var(--ind); }
+  .ins { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 12px; }
+  .i-row { display: flex; justify-content: space-between; padding: 9px 12px; border-radius: 11px; background: #FFFFFF; border: 1px solid var(--line); font-size: 12.5px; font-weight: 700; }
+  .i-row.best { background: #ECFDF5; border-color: rgba(16,185,129,0.4); }
+  .i-row b { font-family: var(--mono); color: var(--mint-d); }
+
+  .s2 { background: radial-gradient(ellipse 46% 38% at 14% 18%, rgba(16,185,129,0.08), transparent 60%), linear-gradient(180deg, #ECF0F7 0%, #F7F9FC 100%); padding: 62px 0; justify-content: center; box-shadow: inset 0 18px 34px -22px rgba(16,25,53,0.14); }
+  h2 { font-size: clamp(34px, 3.8vw, 50px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.02; margin-bottom: 8px; }
+  .bridge { display: grid; grid-template-columns: minmax(0,1fr) 68px minmax(0,1fr); align-items: center; margin: 18px 0 24px; }
+  .bc { border-radius: 18px; padding: 15px 20px; border: 1px solid var(--line); background: linear-gradient(160deg, #FFFFFF 0%, #ECEFF4 100%); box-shadow: var(--bevel-l), 0 10px 24px -12px rgba(16,25,53,0.12); }
+  .bc.after { background: radial-gradient(circle at 90% 15%, rgba(16,185,129,0.18), transparent 56%), linear-gradient(160deg, #FFFFFF 0%, #E7FBF3 100%); border-color: rgba(16,185,129,0.3); }
+  .bc small { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); display: block; }
+  .bc.after small { color: var(--mint-d); }
+  .bc strong { font-size: 15.5px; }
+  .bm { display: flex; align-items: center; } .bl { height: 2px; flex: 1; border-top: 2px dashed rgba(16,185,129,0.48); }
+  .bo { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(145deg, #34D399 0%, #059669 100%); color: #062118; display: grid; place-items: center; font-weight: 800; box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.58), 0 8px 18px -5px rgba(16,185,129,0.48); }
+  .cards3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+  .card { background: linear-gradient(170deg, #FFFFFF 0%, #F0F3F9 100%); border: 1px solid var(--line); border-radius: 24px; padding: 12px 12px 20px; box-shadow: var(--bevel-l), 0 22px 44px -14px rgba(16,25,53,0.16); position: relative; }
+  .card:nth-child(2) { transform: translateY(-6px); }
+  .c-img { height: 230px; border-radius: 16px; overflow: hidden; margin-bottom: 14px; }
+  .c-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .c-price { position: absolute; top: 214px; right: 20px; padding: 7px 13px; border-radius: 12px; background: var(--ind); color: var(--mint-l); font-family: var(--mono); font-size: 13px; font-weight: 700; transform: rotate(-2deg); box-shadow: var(--bevel-d), 0 12px 24px -6px rgba(0,0,0,0.4); }
+  .card h3 { font-size: 20px; font-weight: 800; padding: 0 8px; margin-bottom: 6px; }
+  .card p { font-size: 13px; color: var(--muted); padding: 0 8px; }
+
+  .s3 { background: radial-gradient(ellipse 46% 52% at 88% 12%, rgba(16,185,129,0.22), transparent 60%), linear-gradient(155deg, #19264E 0%, #101935 58%, #090F22 100%); color: #FFFFFF; padding: 66px 0; justify-content: center; box-shadow: inset 0 22px 44px -22px rgba(0,0,0,0.62); }
+  .g3 { display: grid; grid-template-columns: minmax(0,0.95fr) minmax(0,1.05fr); gap: 46px; align-items: center; }
+  .dz { position: relative; padding: 16px 14px 16px 20px; }
+  .dz-b { position: absolute; inset: 10px 22px 10px 6px; border-radius: 26px; background: linear-gradient(160deg, #24366B 0%, #111A38 100%); border: 1px solid rgba(110,231,183,0.2); transform: rotate(-2.8deg); }
+  .dz-f { position: relative; z-index: 2; padding: 10px; border-radius: 24px; background: #1D2D5C; border: 1px solid rgba(255,255,255,0.14); transform: rotate(1.2deg); box-shadow: var(--bevel-d), 0 32px 66px -16px rgba(0,0,0,0.6); }
+  .dz-f img { width: 100%; height: 430px; object-fit: cover; border-radius: 16px; display: block; }
+  .slabs { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+  .slab { background: linear-gradient(160deg, rgba(28,43,88,0.94) 0%, rgba(16,25,53,0.98) 100%); border: 1px solid rgba(255,255,255,0.12); border-left: 3px solid var(--mint); border-radius: 18px; padding: 16px 20px; display: grid; grid-template-columns: 42px 1fr auto; gap: 14px; align-items: center; box-shadow: var(--bevel-d), 0 14px 28px -12px rgba(0,0,0,0.48); }
+  .slab:nth-child(even) { margin-left: 16px; }
+  .slab b { font-family: var(--mono); color: var(--mint-l); font-size: 15px; }
+  .slab strong { display: block; font-size: 15px; }
+  .slab span { font-size: 12.5px; color: rgba(255,255,255,0.7); }
+  .slab small { font-family: var(--mono); font-size: 11px; color: var(--mint-l); background: rgba(16,185,129,0.2); padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+
+  .s4 { background: linear-gradient(180deg, #F7F9FC 0%, #ECEFF5 100%); padding: 62px 0 36px; justify-content: space-between; }
+  .g4 { display: grid; grid-template-columns: minmax(0,1.04fr) minmax(0,0.96fr); gap: 44px; align-items: start; }
+  .revs { display: flex; flex-direction: column; gap: 13px; margin-top: 20px; }
+  .rev { background: linear-gradient(170deg, #FFFFFF 0%, #F1F4F9 100%); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; box-shadow: var(--bevel-l), 0 12px 26px -12px rgba(16,25,53,0.12); }
+  .rev:nth-child(2) { margin-left: 14px; }
+  .rev-t { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+  .rev-t span { color: var(--mint-d); font-weight: 700; }
+  .rev p { font-size: 13.5px; color: #2D3648; }
+  .fw { position: relative; padding-top: 14px; }
+  .f-seal { position: absolute; top: 0; right: -8px; z-index: 6; padding: 9px 15px; border-radius: 14px; background: linear-gradient(135deg, #6EE7B7 0%, #10B981 100%); color: #062118; font-family: var(--mono); font-size: 11px; font-weight: 700; transform: rotate(3deg); box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.68), 0 14px 26px -8px rgba(16,185,129,0.48); }
+  .form { background: radial-gradient(circle at 90% 10%, rgba(16,185,129,0.22), transparent 55%), linear-gradient(155deg, #1E2E5C 0%, #101935 100%); color: #FFFFFF; border-radius: 26px; padding: 32px; border: 1px solid rgba(110,231,183,0.24); box-shadow: var(--bevel-d), 0 32px 68px -16px rgba(16,25,53,0.44); }
+  .form h3 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+  .form > p { font-size: 13.5px; color: rgba(255,255,255,0.74); margin-bottom: 18px; }
+  .fld { width: 100%; height: 48px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.18); background: rgba(0,0,0,0.22); color: #FFFFFF; padding: 0 15px; font-size: 14px; margin-bottom: 10px; outline: none; }
+  .fld::placeholder { color: rgba(255,255,255,0.48); }
+  .ftr { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 980px) {
+    .wrap { width: min(100% - 28px, 1340px); } .hdr-row { display: flex; justify-content: space-between; } .nav { display: none; }
+    .screen { min-height: auto; } .hero { padding: 92px 0 36px; }
+    .hero-grid, .cards3, .g3, .g4 { grid-template-columns: 1fr; gap: 22px; }
+    .z-wrap, .dz { padding: 10px 4px; } .z-back, .dz-b { transform: rotate(-1.4deg); inset: 6px; }
+    .z-seal, .f-seal { right: 6px; font-size: 10px; } .quiz, .dz-f, .card:nth-child(2) { transform: none; }
+    .bridge { grid-template-columns: 1fr; gap: 8px; } .bm { height: 28px; } .bl { display: none; } .bo { transform: rotate(90deg); width: 32px; height: 32px; }
+    .slab { grid-template-columns: 32px 1fr; } .slab:nth-child(even), .rev:nth-child(2) { margin-left: 0; } .slab small { grid-column: 2; justify-self: start; }
+    .dz-f img { height: 250px; } .form { padding: 24px 20px; }
+  }
+
+/* ── LAPTOP FOLD PULL-UP (2026-12-29) ── */
+@media (min-width: 981px) {
+  .screen.hero {
+    min-height: clamp(640px, 100svh, 900px);
+  }
+  .screen.hero .hero-inner {
+    padding-top: 84px;
+    padding-bottom: 30px;
+  }
+  .screen.hero .hero-grid,
+  .screen.hero .hero-main {
+    align-items: center;
+  }
+}
+@media (min-width: 981px) and (max-height: 820px) {
+  .screen.hero {
+    min-height: 100svh;
+  }
+  .screen.hero .hdr {
+    height: 68px;
+  }
+  .screen.hero .hero-inner {
+    padding-top: 76px;
+    padding-bottom: 20px;
+  }
+  .screen.hero .hero-main {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .screen.hero h1 {
+    font-size: clamp(38px, 4.3vw, 56px) !important;
+    line-height: 0.96 !important;
+    margin-bottom: 12px !important;
+  }
+  .screen.hero .eyebrow,
+  .screen.hero .kicker,
+  .screen.hero .kicker-pill,
+  .screen.hero .hero-kicker,
+  .screen.hero .eyebrow-pill,
+  .screen.hero .city-bar,
+  .screen.hero .spec-row {
+    margin-bottom: 12px !important;
+  }
+  .screen.hero .hero-lead {
+    font-size: 14.5px !important;
+    line-height: 1.46 !important;
+    margin-bottom: 16px !important;
+  }
+  .screen.hero .hero-cta,
+  .screen.hero .hero-actions {
+    margin-bottom: 16px !important;
+  }
+  .screen.hero .kpis,
+  .screen.hero .hero-kpis,
+  .screen.hero .hero-facts,
+  .screen.hero .hero-specs {
+    padding-top: 12px !important;
+  }
+  .screen.hero .legal,
+  .screen.hero .hero-legal {
+    margin-top: 8px !important;
+  }
+  .screen.hero .z-wrap,
+  .screen.hero .z-stage,
+  .screen.hero .z-knx-wrap,
+  .screen.hero .z-hud-wrap,
+  .screen.hero .z-spec-wrap,
+  .screen.hero .z-mat-wrap,
+  .screen.hero .z-hv-wrap,
+  .screen.hero .z-hst-wrap,
+  .screen.hero .z-plan-wrap,
+  .screen.hero .z-mos-wrap,
+  .screen.hero .z-car-wrap {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+    min-height: 0 !important;
+  }
+  .screen.hero .knx-panel,
+  .screen.hero .bio-hud,
+  .screen.hero .calc,
+  .screen.hero .quiz,
+  .screen.hero .calc-shell {
+    padding: 16px 18px !important;
+  }
+  .screen.hero .kp-clock { font-size: 30px !important; }
+  .screen.hero .kp-readout { padding-bottom: 10px !important; margin-bottom: 10px !important; }
+  .screen.hero .kp-metrics { margin-bottom: 10px !important; }
+  .screen.hero .kp-btn { padding: 8px 10px !important; }
+  .screen.hero .hero-visual { height: clamp(340px, 58vh, 460px) !important; }
+  .screen.hero .mosaic { grid-template-rows: 175px 175px !important; }
+  .screen.hero .stat-strip,
+  .screen.hero .mono-bar,
+  .screen.hero .hero-foot { padding: 12px 0 !important; }
+  .screen.hero .hero-bottom { padding-bottom: 14px !important; }
+  .screen.hero .glass-bar { padding: 14px 20px !important; }
+  .screen.hero .slot-strip { padding: 12px 16px !important; }
+  .screen.hero .hero-top { margin-bottom: 18px !important; }
+  .screen.hero .car-stage img { height: 340px !important; object-fit: cover !important; }
+  .screen.hero .hand-note { margin-top: 10px !important; }
+}
+@media (min-width: 981px) { .screen.hero { justify-content: center; padding: 80px 0 28px; } }
+@media (min-width: 981px) and (max-height: 820px) { .screen.hero { padding: 72px 0 18px; } }
 </style>
 </head>
 <body>
-<header class="hdr">
-  <div class="wrap hdr-row">
-    <div class="brand">ПОЛИС БЮРО</div>
-    <nav class="nav"><span>КАСКО</span><span>ОСАГО</span><span>Сопровождение ДТП</span></nav>
-    <a href="#" class="hdr-cta">Сравнить 12 компаний</a>
+<section class="screen hero" data-screen="1" id="top">
+  <img class="hero-bg" src="hero.jpg" alt="Современный кроссовер у бизнес-центра" />
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <header class="hdr"><div class="wrap hdr-row">
+    <a class="brand" href="#top"><span class="b-sq">K</span><strong>ПОЛИС·ПРОФИ</strong></a>
+    <nav class="nav"><a href="#plans">Тарифы</a><a href="#check">Гарантии</a><a href="#calc">Расчёт</a></nav>
+    <div class="hdr-right"><a class="btn-mint" href="#calc">Сравнить 14 СК</a></div>
+  </div></header>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">Официальный брокер · 14 страховых компаний</span>
+      <h1>КАСКО на <span>32% дешевле</span> автосалона</h1>
+      <p class="hero-lead">Сравниваем тарифы Альфа, Ингосстрах, РЕСО и Тинькофф без навязанных допов. Проверка полиса по базе РСА и сопровождение при страховом случае.</p>
+      <div class="hero-cta">
+        <a class="btn-mint" style="height:50px;padding:0 26px;" href="#calc">Получить 3 расчёта</a>
+        <a class="btn-ghost" href="#plans">Программы защиты</a>
+      </div>
+      <div class="kpis">
+        <div><strong>14 СК</strong><span>прямое сравнение</span></div>
+        <div><strong>−32%</strong><span>экономия к салону</span></div>
+        <div><strong>РСА</strong><span>проверка до оплаты</span></div>
+      </div>
+    </div>
+    <div class="z-wrap">
+      <div class="z-back" aria-hidden="true"></div>
+      <span class="z-seal">Скидка −32% · 14 СК</span>
+      <div class="quiz">
+        <h3>Экспресс-расчёт КАСКО</h3>
+        <p>Выберите стоимость авто и франшизу для сравнения</p>
+        <span class="lbl">Стоимость авто</span>
+        <div class="opts" id="kVal">
+          <button class="opt" type="button" data-v="52000">2 млн ₽</button>
+          <button class="opt active" type="button" data-v="78000">3,5 млн ₽</button>
+          <button class="opt" type="button" data-v="108000">5 млн ₽</button>
+        </div>
+        <span class="lbl">Франшиза</span>
+        <div class="opts" id="kFr">
+          <button class="opt" type="button" data-f="1">0 ₽</button>
+          <button class="opt active" type="button" data-f="0.78">15 000 ₽</button>
+          <button class="opt" type="button" data-f="0.64">30 000 ₽</button>
+        </div>
+        <div class="ins">
+          <div class="i-row best"><span>АльфаСтрахование · Лучший</span><b id="k1">60 840 ₽</b></div>
+          <div class="i-row"><span>Ингосстрах</span><b id="k2">64 500 ₽</b></div>
+          <div class="i-row"><span>РЕСО-Гарантия</span><b id="k3">69 200 ₽</b></div>
+        </div>
+        <a class="btn-mint" style="width:100%;" href="#calc">Оформить полис онлайн</a>
+      </div>
+    </div>
   </div>
-</header>
-<main class="wrap main">
-  <div>
-    <span class="kicker">Независимый страховой брокер</span>
-    <h1>Подбор КАСКО без переплат по 12 страховым</h1>
-    <p class="lead">Сравним условия ремонта у дилера, франшизы и защиты от угона. Передадим официальный расчёт без скрытых комиссий.</p>
-    <img src="/assets/nishi/kasko/01-hero.webp" alt="Современный автомобиль под защитой КАСКО" class="photo" />
+</section>
+
+<section class="screen s2" data-screen="2" id="plans">
+  <div class="wrap">
+    <h2>Три формата страхования</h2>
+    <div class="bridge">
+      <div class="bc"><small>Было</small><strong>Завышенный тариф салона с лишними опциями</strong></div>
+      <div class="bm"><span class="bl"></span><span class="bo">→</span><span class="bl"></span></div>
+      <div class="bc after"><small>Стало</small><strong>Прямой полис СК без наценок и проверка в РСА</strong></div>
+    </div>
+    <div class="cards3">
+      <article class="card"><div class="c-img"><img src="hero.jpg" alt="Полное КАСКО" /></div><span class="c-price">от 52 000 ₽</span><h3>Полное КАСКО</h3><p>Угон, тотал, ДТП, сколы и стёкла у официального дилера без франшизы.</p></article>
+      <article class="card"><div class="c-img"><img src="work.jpg" alt="Умная франшиза" /></div><span class="c-price">от 34 000 ₽</span><h3>Умная франшиза</h3><p>Экономия до 35% за счёт небольшой франшизы со 2-го страхового случая.</p></article>
+      <article class="card"><div class="c-img"><img src="detail.jpg" alt="Угон и Тотал" /></div><span class="c-price">от 19 900 ₽</span><h3>Угон + Тотал</h3><p>Максимальная защита от крупных потерь при минимальной цене полиса.</p></article>
+    </div>
   </div>
-  <div class="panel">
-    <h2>Пример сравнения тарифов · 2026</h2>
-    <div class="row"><div><strong>Полное КАСКО (без франшизы)</strong><span>Ремонт у официального дилера</span></div><em>от 68 400 ₽</em></div>
-    <div class="row"><div><strong>С франшизой 30 000 ₽</strong><span>Оптимальный баланс цены и защиты</span></div><em>от 44 900 ₽</em></div>
-    <div class="row"><div><strong>Только угон и тотал</strong><span>Защита крупного риска</span></div><em>от 26 200 ₽</em></div>
-    <div class="row"><div><strong>Срок выпуска полиса</strong><span>Электронный полис в день оплаты</span></div><em>2 часа</em></div>
-    <button type="button" class="btn-em">Рассчитать под мой автомобиль</button>
+</section>
+
+<section class="screen s3" data-screen="3" id="check">
+  <div class="wrap g3">
+    <div class="dz"><div class="dz-b"></div><div class="dz-f"><img src="work.jpg" alt="Проверка и сопровождение автомобиля" /></div></div>
+    <div>
+      <span class="kicker">Безопасная сделка</span>
+      <h2 style="color:#FFFFFF;">Почему выгодно через брокера</h2>
+      <div class="slabs">
+        <div class="slab"><b>01</b><div><strong>Без комиссий сверху</strong><span>Оплата напрямую на расчётный счёт выбранной страховой компании.</span></div><small>0 ₽ комиссия</small></div>
+        <div class="slab"><b>02</b><div><strong>Проверка по РСА и НСИС</strong><span>Вы видите оригинальный номер полиса в базе ещё до оплаты.</span></div><small>100% подлинность</small></div>
+        <div class="slab"><b>03</b><div><strong>Подбор для банка</strong><span>Соответствует требованиям всех ипотечных и автокредитных программ.</span></div><small>Одобрено</small></div>
+        <div class="slab"><b>04</b><div><strong>Помощь при ДТП</strong><span>Личный куратор подскажет порядок действий и ускорит направление на СТОА.</span></div><small>Поддержка</small></div>
+      </div>
+    </div>
   </div>
-</main>
+</section>
+
+<section class="screen s4" data-screen="4" id="calc">
+  <div class="wrap">
+    <div class="g4">
+      <div>
+        <h2>Отзывы автовладельцев</h2>
+        <div class="revs">
+          <div class="rev"><div class="rev-t"><strong>Екатерина В. · Mazda CX-5</strong><span>5,0 ★</span></div><p>«В автосалоне просили 96 000 ₽, здесь оформили тот же Ингосстрах с франшизой за 62 000 ₽.»</p></div>
+          <div class="rev"><div class="rev-t"><strong>Роман Н. · Kia Sorento</strong><span>5,0 ★</span></div><p>«Полис сразу пробился по базе, оплатил напрямую по ссылке в СК. Всё быстро и прозрачно.»</p></div>
+          <div class="rev"><div class="rev-t"><strong>Андрей Г. · BMW X3</strong><span>5,0 ★</span></div><p>«Помогли с ремонтом лобового стекла без лишних звонков — сервис на уровне.»</p></div>
+        </div>
+      </div>
+      <div class="fw">
+        <span class="f-seal">Полис за 10 мин</span>
+        <form class="form" id="kForm">
+          <h3>Получить сравнение по 14 СК</h3>
+          <p>Пришлём таблицу тарифов с разбором условий ремонта, франшизы и ограничений.</p>
+          <input class="fld" type="text" placeholder="Ваше имя" required />
+          <input class="fld" type="tel" placeholder="+7 (___) ___-__-__" required />
+          <input class="fld" type="text" placeholder="Марка, модель и год авто" />
+          <button class="btn-mint" style="width:100%;height:50px;" type="submit">Сравнить цены</button>
+          <p style="margin-top:12px;font-size:12px;text-align:center;color:rgba(255,255,255,0.6);" id="kMsg">Без спама · прямые тарифы СК</p>
+        </form>
+      </div>
+    </div>
+    <footer class="ftr"><span>© ПОЛИС·ПРОФИ — Независимый страховой брокер</span><span>Оформление онлайн по всей РФ</span></footer>
+  </div>
+</section>
+<script>
+  let kv = 78000, kf = 0.78;
+  const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+  const upd = () => { k1.textContent = fmt(kv * kf); k2.textContent = fmt(kv * kf * 1.06); k3.textContent = fmt(kv * kf * 1.14); };
+  document.querySelectorAll('#kVal .opt').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('#kVal .opt').forEach(x => x.classList.remove('active')); b.classList.add('active'); kv = +b.dataset.v; upd(); }));
+  document.querySelectorAll('#kFr .opt').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('#kFr .opt').forEach(x => x.classList.remove('active')); b.classList.add('active'); kf = +b.dataset.f; upd(); }));
+  kForm.addEventListener('submit', e => { e.preventDefault(); kMsg.textContent = 'Запрос принят — готовим таблицу по 14 СК.'; kMsg.style.color = '#6EE7B7'; });
+</script>
 </body>
 </html>

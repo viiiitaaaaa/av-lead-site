@@ -25,7 +25,42 @@
   html { scroll-behavior: smooth; }
   body { background: var(--pearl); color: var(--deep); font-family: var(--sans); -webkit-font-smoothing: antialiased; line-height: 1.5; overflow-x: hidden; }
   .wrap { width: min(1340px, 100% - 72px); margin: 0 auto; }
-  .screen { min-height: 900px; position: relative; display: flex; flex-direction: column; overflow: hidden; }
+  .screen { min-height: 900px; position: relative; display: flex; flex-direction: column; overflow-x: clip; }
+  /* ── PHYSICAL Z-DEPTH LAYER ── */
+  .nav { box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 12px 26px -10px rgba(0,0,0,0.34); }
+  .pill-gold { box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.68), inset 0 -2px 4px rgba(130,86,32,0.24), 0 12px 28px -6px rgba(223,186,132,0.44); }
+  .z-hst-wrap { position: relative; padding: 18px 14px 16px 20px; }
+  .z-hst-back { position: absolute; inset: 12px 22px 10px 8px; border-radius: 26px; z-index: 1; background: repeating-linear-gradient(180deg, transparent 0 24px, rgba(223,186,132,0.10) 24px 25px), linear-gradient(160deg, #164456 0%, #0B2834 100%); border: 1px solid rgba(223,186,132,0.26); transform: rotate(-3.2deg); box-shadow: 0 26px 56px -14px rgba(0,0,0,0.48); }
+  .z-hst-seal { position: absolute; top: 0; right: 0; z-index: 7; padding: 7px 14px; border-radius: 13px; background: linear-gradient(135deg, #F8E5C3 0%, #DFBA84 100%); color: #0B2834; font-size: 11px; font-weight: 800; transform: rotate(2.8deg); box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.75), 0 12px 24px -6px rgba(223,186,132,0.48); }
+  .hero-stack { position: relative; z-index: 3; }
+  .slot-card { transform: rotate(1.1deg); border: 1px solid rgba(11,40,52,0.08); box-shadow: inset 0 1.5px 0 #FFFFFF, 0 24px 52px -12px rgba(0,0,0,0.34); }
+  .doc-video { transform: rotate(-1deg); box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 24px 54px -12px rgba(0,0,0,0.44); }
+  .bento-screen { background: radial-gradient(ellipse 46% 38% at 14% 18%, rgba(223,186,132,0.12), transparent 60%), linear-gradient(180deg, #EDF0F3 0%, #F7F8FA 100%); box-shadow: inset 0 18px 34px -22px rgba(11,40,52,0.16); }
+  .z-bridge { display: grid; grid-template-columns: minmax(0,1fr) 68px minmax(0,1fr); align-items: center; margin-bottom: 18px; }
+  .z-bcard { border-radius: 18px; padding: 14px 18px; border: 1px solid var(--line); background: linear-gradient(160deg, #FFFFFF 0%, #EBF0F2 100%); box-shadow: inset 0 1.5px 0 #FFFFFF, 0 10px 24px -12px rgba(11,40,52,0.12); }
+  .z-bcard.after { background: radial-gradient(circle at 90% 15%, rgba(223,186,132,0.26), transparent 56%), linear-gradient(160deg, #FFFFFF 0%, #FAF3E6 100%); border-color: rgba(155,116,66,0.32); }
+  .z-bcard small { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); display: block; font-weight: 700; }
+  .z-bcard.after small { color: var(--gold-dark); }
+  .z-bcard strong { font-size: 15px; color: var(--deep); }
+  .z-bmid { display: flex; align-items: center; }
+  .z-bline { height: 2px; flex: 1; border-top: 2px dashed rgba(155,116,66,0.45); }
+  .z-borb { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(145deg, #F8E5C3 0%, #CFA262 100%); color: #0B2834; display: grid; place-items: center; font-weight: 800; box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.72), 0 8px 18px -5px rgba(155,116,66,0.48); }
+  .b-card { box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.7), 0 6px 14px rgba(11,40,52,0.06), 0 22px 46px -14px rgba(11,40,52,0.18); }
+  .a-card { border-left: 3px solid var(--gold); box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 14px 28px -12px rgba(0,0,0,0.42); }
+  .ring { transform: rotate(1.5deg); box-shadow: inset 0 2px 0 rgba(255,255,255,0.4), 0 30px 64px -14px rgba(0,0,0,0.56); }
+  .glass-bar { box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 24px 54px -14px rgba(0,0,0,0.44); }
+  .doc-hero { box-shadow: inset 0 1.5px 0 #FFFFFF, 0 16px 34px -14px rgba(11,40,52,0.14); }
+  .book-zwrap { position: relative; padding-top: 14px; }
+  .book-seal { position: absolute; top: 0; right: -8px; z-index: 6; padding: 9px 15px; border-radius: 14px; background: linear-gradient(135deg, #F8E5C3 0%, #DFBA84 100%); color: #0B2834; font-size: 11px; font-weight: 800; transform: rotate(3deg); box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.75), 0 14px 26px -8px rgba(223,186,132,0.48); }
+  .book-card { background: radial-gradient(circle at 90% 10%, rgba(223,186,132,0.24), transparent 55%), linear-gradient(155deg, #123D4E 0%, #0B2834 100%); border: 1px solid rgba(223,186,132,0.28); box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 32px 68px -16px rgba(11,40,52,0.44); }
+  @media (max-width: 980px) {
+    .z-hst-wrap { padding: 10px 4px; }
+    .z-hst-back { transform: rotate(-1.4deg); inset: 6px; }
+    .z-hst-seal, .book-seal { right: 6px; top: 0; font-size: 10px; }
+    .slot-card, .doc-video, .ring { transform: none; }
+    .z-bridge { grid-template-columns: 1fr; gap: 8px; }
+    .z-bmid { height: 28px; } .z-bline { display: none; } .z-borb { transform: rotate(90deg); width: 32px; height: 32px; }
+  }
 
   /* Header */
   .hdr {
@@ -239,6 +274,108 @@
     .bento-screen, .atm-screen, .end-screen { padding: 52px 0; }
     .doc-hero { flex-direction: column; align-items: flex-start; }
   }
+
+/* ── LAPTOP FOLD PULL-UP (2026-12-29) ── */
+@media (min-width: 981px) {
+  .screen.hero {
+    min-height: clamp(640px, 100svh, 900px);
+  }
+  .screen.hero .hero-inner {
+    padding-top: 84px;
+    padding-bottom: 30px;
+  }
+  .screen.hero .hero-grid,
+  .screen.hero .hero-main {
+    align-items: center;
+  }
+}
+@media (min-width: 981px) and (max-height: 820px) {
+  .screen.hero {
+    min-height: 100svh;
+  }
+  .screen.hero .hdr {
+    height: 68px;
+  }
+  .screen.hero .hero-inner {
+    padding-top: 76px;
+    padding-bottom: 20px;
+  }
+  .screen.hero .hero-main {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .screen.hero h1 {
+    font-size: clamp(38px, 4.3vw, 56px) !important;
+    line-height: 0.96 !important;
+    margin-bottom: 12px !important;
+  }
+  .screen.hero .eyebrow,
+  .screen.hero .kicker,
+  .screen.hero .kicker-pill,
+  .screen.hero .hero-kicker,
+  .screen.hero .eyebrow-pill,
+  .screen.hero .city-bar,
+  .screen.hero .spec-row {
+    margin-bottom: 12px !important;
+  }
+  .screen.hero .hero-lead {
+    font-size: 14.5px !important;
+    line-height: 1.46 !important;
+    margin-bottom: 16px !important;
+  }
+  .screen.hero .hero-cta,
+  .screen.hero .hero-actions {
+    margin-bottom: 16px !important;
+  }
+  .screen.hero .kpis,
+  .screen.hero .hero-kpis,
+  .screen.hero .hero-facts,
+  .screen.hero .hero-specs {
+    padding-top: 12px !important;
+  }
+  .screen.hero .legal,
+  .screen.hero .hero-legal {
+    margin-top: 8px !important;
+  }
+  .screen.hero .z-wrap,
+  .screen.hero .z-stage,
+  .screen.hero .z-knx-wrap,
+  .screen.hero .z-hud-wrap,
+  .screen.hero .z-spec-wrap,
+  .screen.hero .z-mat-wrap,
+  .screen.hero .z-hv-wrap,
+  .screen.hero .z-hst-wrap,
+  .screen.hero .z-plan-wrap,
+  .screen.hero .z-mos-wrap,
+  .screen.hero .z-car-wrap {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+    min-height: 0 !important;
+  }
+  .screen.hero .knx-panel,
+  .screen.hero .bio-hud,
+  .screen.hero .calc,
+  .screen.hero .quiz,
+  .screen.hero .calc-shell {
+    padding: 16px 18px !important;
+  }
+  .screen.hero .kp-clock { font-size: 30px !important; }
+  .screen.hero .kp-readout { padding-bottom: 10px !important; margin-bottom: 10px !important; }
+  .screen.hero .kp-metrics { margin-bottom: 10px !important; }
+  .screen.hero .kp-btn { padding: 8px 10px !important; }
+  .screen.hero .hero-visual { height: clamp(340px, 58vh, 460px) !important; }
+  .screen.hero .mosaic { grid-template-rows: 175px 175px !important; }
+  .screen.hero .stat-strip,
+  .screen.hero .mono-bar,
+  .screen.hero .hero-foot { padding: 12px 0 !important; }
+  .screen.hero .hero-bottom { padding-bottom: 14px !important; }
+  .screen.hero .glass-bar { padding: 14px 20px !important; }
+  .screen.hero .slot-strip { padding: 12px 16px !important; }
+  .screen.hero .hero-top { margin-bottom: 18px !important; }
+  .screen.hero .car-stage img { height: 340px !important; object-fit: cover !important; }
+  .screen.hero .hand-note { margin-top: 10px !important; }
+}
+@media (min-width: 981px) { .screen.hero { justify-content: center; } }
 </style>
 </head>
 <body>
@@ -258,7 +395,7 @@
       </div>
     </div>
   </header>
-  <img src="hero-smile.jpg" alt="Искренняя улыбка пациентки" class="hero-bg" />
+  <img src="hero-smile.jpg" alt="Операционный блок цифровой имплантологии" class="hero-bg" />
   <div class="hero-grad"></div>
   <div class="hero-inner">
     <div class="wrap hero-grid">
@@ -277,24 +414,28 @@
         </div>
         <p class="hero-legal">Имеются противопоказания. Необходима консультация специалиста · 38-ФЗ</p>
       </div>
-      <div class="hero-stack">
+      <div class="z-hst-wrap">
+        <div class="z-hst-back" aria-hidden="true"></div>
+        <span class="z-hst-seal">4,98 ★ · 3D-КТ 0 ₽</span>
+        <div class="hero-stack">
         <div class="slot-card">
           <div><b>Ближайшее окно 3D-КТ</b><span>Разбор снимка с хирургом · 0 ₽</span></div>
           <span class="slot-pill">Сегодня 17:30</span>
         </div>
         <div class="doc-video">
           <div class="doc-ava">
-            <img src="doctor-chief.jpg" alt="Главный хирург-имплантолог" />
+            <img src="doctor-chief.jpg" alt="Хирургический микроскоп и 3D-планирование" />
             <span class="doc-play">▶</span>
           </div>
           <div>
-            <strong>Разбираю ваш снимок лично</strong>
+            <strong>Разбор 3D-КТ с хирургом</strong>
             <p>Главный хирург клиники · 18 лет практики и 2 900+ операций All-on-4</p>
           </div>
         </div>
         <div class="peek-row">
           <div class="mini-shot"><img src="hero.jpg" alt="Операционная клиники" /><span>Приватный блок</span></div>
           <div class="mini-shot"><img src="smile-macro-gold.jpg" alt="Коронка и имплант" /><span>Straumann SLActive</span></div>
+        </div>
         </div>
       </div>
     </div>
@@ -316,6 +457,12 @@
         Рассрочка 0% без банка · возврат 13% через ФНС
       </div>
     </div>
+    <div class="z-bridge">
+      <div class="z-bcard"><small>Было</small><strong>Съёмные протезы и ожидание месяцами</strong></div>
+      <div class="z-bmid" aria-hidden="true"><span class="z-bline"></span><span class="z-borb">→</span><span class="z-bline"></span></div>
+      <div class="z-bcard after"><small>Стало</small><strong>Несъёмные зубы за 1–3 дня по 3D-шаблону</strong></div>
+    </div>
+
     <div class="bento-grid">
       <article class="b-card b-flagship">
         <img src="card-allon4.jpg" alt="Протокол All-on-4" />
@@ -408,7 +555,7 @@
         <span class="kicker">Личная ответственность</span>
         <h2>Вашу операцию ведёт <em>главный хирург</em></h2>
         <div class="doc-hero">
-          <img src="doctor-chief.jpg" alt="Главный врач клиники" />
+          <img src="doctor-chief.jpg" alt="Хирургический микроскоп клиники" />
           <div>
             <h3>Ведущий хирург-имплантолог</h3>
             <span>Стаж 18 лет · 2 900+ операций · Nobel &amp; Straumann</span>
@@ -420,7 +567,9 @@
           <details><summary>Как оформить рассрочку 0% и вычет 13%?</summary><p>Рассрочка 6–12 мес. оформляется в клинике, полный пакет документов для ФНС готовим бесплатно.</p></details>
         </div>
       </div>
-      <div class="book-card">
+      <div class="book-zwrap">
+        <span class="book-seal">3D-КТ + план · 0 ₽</span>
+        <div class="book-card">
         <h3>Запись на 3D-КТ и разбор плана</h3>
         <p>Закрепим удобное окно у ведущего хирурга и пришлём ориентир сметы.</p>
         <form id="dentForm">
@@ -429,6 +578,7 @@
           <button type="submit" class="pill-gold" style="width:100%;height:50px;justify-content:space-between;margin-top:8px;">Записаться на приём <i>→</i></button>
           <div class="f-msg" id="dentMsg"></div>
         </form>
+        </div>
       </div>
     </div>
     <footer class="ftr">

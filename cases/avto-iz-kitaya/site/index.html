@@ -4,82 +4,342 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
-<title>NORDAUTO — Пригон автомобилей из Китая под ключ</title>
+<title>АВТО·ЛИНК CN — Пригон автомобилей из Китая под ключ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root { --bg: #F4F4F2; --surface: #FFFFFF; --ink: #111315; --muted: #60646A; --line: #DCDCD8; }
-  body { background: var(--bg); color: var(--ink); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  .wrap { width: min(1320px, 100% - 76px); margin: 0 auto; }
-  .hdr { height: 74px; border-bottom: 1px solid var(--line); display: flex; align-items: center; }
-  .hdr-row { display: flex; align-items: center; justify-content: space-between; width: 100%; }
-  .brand { font-size: 14px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
-  .nav { display: flex; gap: 32px; font-size: 13px; color: var(--muted); }
-  .hdr-cta { font-size: 13px; font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 3px; }
-  .main { min-height: 826px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; padding: 42px 0; }
-  .kicker { font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 16px; }
-  h1 { font-size: clamp(34px, 4vw, 52px); font-weight: 600; line-height: 1.06; letter-spacing: -0.03em; margin-bottom: 18px; }
-  .lead { font-size: 15.5px; color: var(--muted); max-width: 480px; margin-bottom: 28px; line-height: 1.6; }
-  .photo { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: #E4E4E0; }
-  .calc { background: var(--surface); border: 1px solid var(--line); padding: 34px; }
-  .calc-step { font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; display: block; }
-  .calc h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 24px; }
-  .grp { margin-bottom: 22px; }
-  .grp label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 10px; color: var(--ink); }
-  .opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-  .opt { padding: 12px 14px; border: 1px solid var(--line); font-size: 13.5px; background: var(--bg); color: var(--ink); text-align: left; }
-  .opt.active { border-color: var(--ink); background: var(--ink); color: #FFFFFF; font-weight: 600; }
-  .res { border-top: 2px solid var(--ink); padding-top: 18px; margin-top: 24px; display: flex; justify-content: space-between; align-items: baseline; }
-  .res span { font-size: 13px; color: var(--muted); }
-  .res strong { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
-  .btn-dark { width: 100%; height: 50px; background: var(--ink); color: #FFFFFF; border: none; font-size: 13.5px; font-weight: 600; margin-top: 18px; }
-  @media (max-width: 900px) {
-    .wrap { width: calc(100% - 32px); }
-    .nav { display: none; }
-    .main { grid-template-columns: 1fr; min-height: auto; padding: 32px 0; gap: 28px; }
-    .opts { grid-template-columns: 1fr; }
+  :root {
+    --pearl: #F6F7F9; --dark: #11141B; --dark-2: #1A1F2A; --red: #DC2626; --red-l: #FCA5A5;
+    --muted: #5C6470; --line: rgba(17,20,27,0.11);
+    --bevel-l: inset 0 1.5px 0 rgba(255,255,255,0.92), inset 0 -1px 0 rgba(17,20,27,0.06);
+    --bevel-d: inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -1px 0 rgba(0,0,0,0.35);
+    --sans: 'Manrope', 'Segoe UI', system-ui, sans-serif; --mono: 'JetBrains Mono', monospace;
   }
+  html { scroll-behavior: smooth; }
+  body { background: var(--pearl); color: var(--dark); font-family: var(--sans); line-height: 1.48; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  .wrap { width: min(1340px, 100% - 72px); margin: 0 auto; position: relative; z-index: 4; }
+  .screen { min-height: 900px; position: relative; display: flex; flex-direction: column; overflow-x: clip; }
+  .hdr { position: absolute; top: 0; left: 0; right: 0; z-index: 30; height: 82px; display: flex; align-items: center; }
+  .hdr-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+  .brand { justify-self: start; display: inline-flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; white-space: nowrap; }
+  .b-sq { width: 30px; height: 30px; border-radius: 7px; background: linear-gradient(145deg, #F04444 0%, #B91C1C 100%); color: #FFFFFF; display: grid; place-items: center; font-family: var(--mono); font-size: 11px; font-weight: 800; box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.48); }
+  .brand strong { font-size: 14px; font-weight: 800; letter-spacing: 0.08em; }
+  .nav { justify-self: center; display: flex; gap: 22px; padding: 9px 22px; border-radius: 999px; background: rgba(17,20,27,0.58); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.18); box-shadow: var(--bevel-d); white-space: nowrap; }
+  .nav a { color: rgba(255,255,255,0.92); text-decoration: none; font-size: 12.5px; font-weight: 600; }
+  .hdr-right { justify-self: end; }
+  .btn-red { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 22px; border-radius: 999px; border: none; cursor: pointer; background: linear-gradient(145deg, #EF4444 0%, #B91C1C 100%); color: #FFFFFF; font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap; box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.44), 0 10px 24px -6px rgba(220,38,38,0.5); }
+  .btn-ghost { display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 999px; background: rgba(255,255,255,0.12); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.28); color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: none; }
+
+  .hero { background: var(--dark); color: #FFFFFF; justify-content: center; padding: 96px 0 54px; }
+  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+  .hero-scrim { position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse 46% 56% at 78% 44%, rgba(220,38,38,0.2), transparent 68%), linear-gradient(95deg, rgba(12,14,20,0.94) 0%, rgba(12,14,20,0.80) 44%, rgba(12,14,20,0.34) 76%, rgba(12,14,20,0.58) 100%), linear-gradient(180deg, rgba(12,14,20,0.48) 0%, transparent 32%, rgba(12,14,20,0.84) 100%); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) 416px; gap: 46px; align-items: center; }
+  .kicker { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(220,38,38,0.2); border: 1px solid rgba(252,165,165,0.34); font-family: var(--mono); font-size: 11px; color: var(--red-l); margin-bottom: 18px; }
+  h1 { font-size: clamp(42px, 5vw, 68px); font-weight: 800; line-height: 0.98; letter-spacing: -0.03em; margin-bottom: 18px; }
+  h1 span { color: var(--red-l); }
+  .hero-lead { font-size: 16px; color: rgba(255,255,255,0.86); max-width: 500px; margin-bottom: 26px; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+  .kpis { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; max-width: 520px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.16); }
+  .kpis strong { display: block; font-family: var(--mono); font-size: 23px; color: var(--red-l); }
+  .kpis span { font-size: 11.5px; color: rgba(255,255,255,0.72); }
+
+  .z-wrap { position: relative; padding: 20px 14px 18px 18px; }
+  .z-back { position: absolute; inset: 12px 22px 10px 8px; border-radius: 26px; z-index: 1; background: repeating-linear-gradient(180deg, transparent 0 24px, rgba(252,165,165,0.08) 24px 25px), linear-gradient(160deg, #252936 0%, #11141B 100%); border: 1px solid rgba(220,38,38,0.28); transform: rotate(-3.2deg); box-shadow: 0 26px 56px -14px rgba(0,0,0,0.56); }
+  .z-seal { position: absolute; top: 0; right: 0; z-index: 7; padding: 8px 14px; border-radius: 13px; background: linear-gradient(135deg, #F87171 0%, #DC2626 100%); color: #FFFFFF; font-family: var(--mono); font-size: 11px; font-weight: 700; transform: rotate(2.8deg); box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.52), 0 12px 24px -6px rgba(220,38,38,0.5); }
+  .quiz { position: relative; z-index: 3; transform: rotate(1.1deg); background: linear-gradient(165deg, #FFFFFF 0%, #F1F2F6 100%); color: var(--dark); border-radius: 24px; padding: 22px; box-shadow: var(--bevel-l), 0 32px 68px -16px rgba(0,0,0,0.52); }
+  .quiz h3 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+  .quiz > p { font-size: 12.5px; color: var(--muted); margin-bottom: 13px; }
+  .lbl { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
+  .opt { height: 35px; border-radius: 10px; border: 1px solid var(--line); background: #FFFFFF; font-size: 12px; font-weight: 700; color: var(--dark); cursor: pointer; }
+  .opt.active { background: var(--dark); color: #FFFFFF; border-color: var(--dark); }
+  .q-sum { background: var(--dark); color: #FFFFFF; border-radius: 15px; padding: 13px 16px; display: flex; justify-content: space-between; align-items: center; margin: 12px 0; }
+  .q-sum span { font-size: 11.5px; color: rgba(255,255,255,0.7); display: block; }
+  .q-sum b { font-family: var(--mono); font-size: 21px; color: #FFFFFF; }
+  .q-sum small { font-family: var(--mono); font-size: 11px; color: #4ADE80; }
+
+  .s2 { background: radial-gradient(ellipse 46% 38% at 14% 18%, rgba(220,38,38,0.07), transparent 60%), linear-gradient(180deg, #ECEEF2 0%, #F6F7F9 100%); padding: 62px 0; justify-content: center; box-shadow: inset 0 18px 34px -22px rgba(17,20,27,0.16); }
+  h2 { font-size: clamp(34px, 3.8vw, 50px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.02; margin-bottom: 8px; }
+  .bridge { display: grid; grid-template-columns: minmax(0,1fr) 68px minmax(0,1fr); align-items: center; margin: 18px 0 24px; }
+  .bc { border-radius: 18px; padding: 15px 20px; border: 1px solid var(--line); background: linear-gradient(160deg, #FFFFFF 0%, #E8EBF0 100%); box-shadow: var(--bevel-l), 0 10px 24px -12px rgba(17,20,27,0.12); }
+  .bc.after { background: radial-gradient(circle at 90% 15%, rgba(220,38,38,0.16), transparent 56%), linear-gradient(160deg, #FFFFFF 0%, #FEECEC 100%); border-color: rgba(220,38,38,0.28); }
+  .bc small { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); display: block; }
+  .bc.after small { color: var(--red); }
+  .bc strong { font-size: 15.5px; }
+  .bm { display: flex; align-items: center; } .bl { height: 2px; flex: 1; border-top: 2px dashed rgba(220,38,38,0.44); }
+  .bo { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(145deg, #EF4444 0%, #B91C1C 100%); color: #FFFFFF; display: grid; place-items: center; font-weight: 800; box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.45), 0 8px 18px -5px rgba(220,38,38,0.48); }
+  .cards3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+  .card { background: linear-gradient(170deg, #FFFFFF 0%, #EFF1F5 100%); border: 1px solid var(--line); border-radius: 24px; padding: 12px 12px 20px; box-shadow: var(--bevel-l), 0 22px 44px -14px rgba(17,20,27,0.16); position: relative; }
+  .card:nth-child(2) { transform: translateY(-6px); }
+  .c-img { height: 230px; border-radius: 16px; overflow: hidden; margin-bottom: 14px; }
+  .c-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .c-price { position: absolute; top: 214px; right: 20px; padding: 7px 13px; border-radius: 12px; background: var(--dark); color: var(--red-l); font-family: var(--mono); font-size: 13px; font-weight: 700; transform: rotate(-2deg); box-shadow: var(--bevel-d), 0 12px 24px -6px rgba(0,0,0,0.4); }
+  .card h3 { font-size: 20px; font-weight: 800; padding: 0 8px; margin-bottom: 6px; }
+  .card p { font-size: 13px; color: var(--muted); padding: 0 8px; }
+
+  .s3 { background: radial-gradient(ellipse 46% 52% at 88% 12%, rgba(220,38,38,0.22), transparent 60%), linear-gradient(155deg, #1B1F2A 0%, #11141B 58%, #0A0C10 100%); color: #FFFFFF; padding: 66px 0; justify-content: center; box-shadow: inset 0 22px 44px -22px rgba(0,0,0,0.62); }
+  .g3 { display: grid; grid-template-columns: minmax(0,0.95fr) minmax(0,1.05fr); gap: 46px; align-items: center; }
+  .dz { position: relative; padding: 16px 14px 16px 20px; }
+  .dz-b { position: absolute; inset: 10px 22px 10px 6px; border-radius: 26px; background: linear-gradient(160deg, #2A3040 0%, #131720 100%); border: 1px solid rgba(252,165,165,0.2); transform: rotate(-2.8deg); }
+  .dz-f { position: relative; z-index: 2; padding: 10px; border-radius: 24px; background: #222836; border: 1px solid rgba(255,255,255,0.14); transform: rotate(1.2deg); box-shadow: var(--bevel-d), 0 32px 66px -16px rgba(0,0,0,0.6); }
+  .dz-f img { width: 100%; height: 430px; object-fit: cover; border-radius: 16px; display: block; }
+  .slabs { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+  .slab { background: linear-gradient(160deg, rgba(31,37,50,0.94) 0%, rgba(17,20,27,0.98) 100%); border: 1px solid rgba(255,255,255,0.12); border-left: 3px solid var(--red); border-radius: 18px; padding: 16px 20px; display: grid; grid-template-columns: 42px 1fr auto; gap: 14px; align-items: center; box-shadow: var(--bevel-d), 0 14px 28px -12px rgba(0,0,0,0.48); }
+  .slab:nth-child(even) { margin-left: 16px; }
+  .slab b { font-family: var(--mono); color: var(--red-l); font-size: 15px; }
+  .slab strong { display: block; font-size: 15px; }
+  .slab span { font-size: 12.5px; color: rgba(255,255,255,0.7); }
+  .slab small { font-family: var(--mono); font-size: 11px; color: var(--red-l); background: rgba(220,38,38,0.2); padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+
+  .s4 { background: linear-gradient(180deg, #F6F7F9 0%, #ECEEF2 100%); padding: 62px 0 36px; justify-content: space-between; }
+  .g4 { display: grid; grid-template-columns: minmax(0,1.04fr) minmax(0,0.96fr); gap: 44px; align-items: start; }
+  .revs { display: flex; flex-direction: column; gap: 13px; margin-top: 20px; }
+  .rev { background: linear-gradient(170deg, #FFFFFF 0%, #F1F2F6 100%); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; box-shadow: var(--bevel-l), 0 12px 26px -12px rgba(17,20,27,0.12); }
+  .rev:nth-child(2) { margin-left: 14px; }
+  .rev-t { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+  .rev-t span { color: var(--red); font-weight: 700; }
+  .rev p { font-size: 13.5px; color: #2F3640; }
+  .fw { position: relative; padding-top: 14px; }
+  .f-seal { position: absolute; top: 0; right: -8px; z-index: 6; padding: 9px 15px; border-radius: 14px; background: linear-gradient(135deg, #F87171 0%, #DC2626 100%); color: #FFFFFF; font-family: var(--mono); font-size: 11px; font-weight: 700; transform: rotate(3deg); box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.5), 0 14px 26px -8px rgba(220,38,38,0.48); }
+  .form { background: radial-gradient(circle at 90% 10%, rgba(220,38,38,0.22), transparent 55%), linear-gradient(155deg, #212633 0%, #11141B 100%); color: #FFFFFF; border-radius: 26px; padding: 32px; border: 1px solid rgba(252,165,165,0.22); box-shadow: var(--bevel-d), 0 32px 68px -16px rgba(17,20,27,0.44); }
+  .form h3 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+  .form > p { font-size: 13.5px; color: rgba(255,255,255,0.74); margin-bottom: 18px; }
+  .fld { width: 100%; height: 48px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.18); background: rgba(0,0,0,0.22); color: #FFFFFF; padding: 0 15px; font-size: 14px; margin-bottom: 10px; outline: none; }
+  .fld::placeholder { color: rgba(255,255,255,0.48); }
+  .ftr { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 980px) {
+    .wrap { width: min(100% - 28px, 1340px); } .hdr-row { display: flex; justify-content: space-between; } .nav { display: none; }
+    .screen { min-height: auto; } .hero { padding: 92px 0 36px; }
+    .hero-grid, .cards3, .g3, .g4 { grid-template-columns: 1fr; gap: 22px; }
+    .z-wrap, .dz { padding: 10px 4px; } .z-back, .dz-b { transform: rotate(-1.4deg); inset: 6px; }
+    .z-seal, .f-seal { right: 6px; font-size: 10px; } .quiz, .dz-f, .card:nth-child(2) { transform: none; }
+    .bridge { grid-template-columns: 1fr; gap: 8px; } .bm { height: 28px; } .bl { display: none; } .bo { transform: rotate(90deg); width: 32px; height: 32px; }
+    .slab { grid-template-columns: 32px 1fr; } .slab:nth-child(even), .rev:nth-child(2) { margin-left: 0; } .slab small { grid-column: 2; justify-self: start; }
+    .dz-f img { height: 250px; } .form { padding: 24px 20px; }
+  }
+
+/* ── LAPTOP FOLD PULL-UP (2026-12-29) ── */
+@media (min-width: 981px) {
+  .screen.hero {
+    min-height: clamp(640px, 100svh, 900px);
+  }
+  .screen.hero .hero-inner {
+    padding-top: 84px;
+    padding-bottom: 30px;
+  }
+  .screen.hero .hero-grid,
+  .screen.hero .hero-main {
+    align-items: center;
+  }
+}
+@media (min-width: 981px) and (max-height: 820px) {
+  .screen.hero {
+    min-height: 100svh;
+  }
+  .screen.hero .hdr {
+    height: 68px;
+  }
+  .screen.hero .hero-inner {
+    padding-top: 76px;
+    padding-bottom: 20px;
+  }
+  .screen.hero .hero-main {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .screen.hero h1 {
+    font-size: clamp(38px, 4.3vw, 56px) !important;
+    line-height: 0.96 !important;
+    margin-bottom: 12px !important;
+  }
+  .screen.hero .eyebrow,
+  .screen.hero .kicker,
+  .screen.hero .kicker-pill,
+  .screen.hero .hero-kicker,
+  .screen.hero .eyebrow-pill,
+  .screen.hero .city-bar,
+  .screen.hero .spec-row {
+    margin-bottom: 12px !important;
+  }
+  .screen.hero .hero-lead {
+    font-size: 14.5px !important;
+    line-height: 1.46 !important;
+    margin-bottom: 16px !important;
+  }
+  .screen.hero .hero-cta,
+  .screen.hero .hero-actions {
+    margin-bottom: 16px !important;
+  }
+  .screen.hero .kpis,
+  .screen.hero .hero-kpis,
+  .screen.hero .hero-facts,
+  .screen.hero .hero-specs {
+    padding-top: 12px !important;
+  }
+  .screen.hero .legal,
+  .screen.hero .hero-legal {
+    margin-top: 8px !important;
+  }
+  .screen.hero .z-wrap,
+  .screen.hero .z-stage,
+  .screen.hero .z-knx-wrap,
+  .screen.hero .z-hud-wrap,
+  .screen.hero .z-spec-wrap,
+  .screen.hero .z-mat-wrap,
+  .screen.hero .z-hv-wrap,
+  .screen.hero .z-hst-wrap,
+  .screen.hero .z-plan-wrap,
+  .screen.hero .z-mos-wrap,
+  .screen.hero .z-car-wrap {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+    min-height: 0 !important;
+  }
+  .screen.hero .knx-panel,
+  .screen.hero .bio-hud,
+  .screen.hero .calc,
+  .screen.hero .quiz,
+  .screen.hero .calc-shell {
+    padding: 16px 18px !important;
+  }
+  .screen.hero .kp-clock { font-size: 30px !important; }
+  .screen.hero .kp-readout { padding-bottom: 10px !important; margin-bottom: 10px !important; }
+  .screen.hero .kp-metrics { margin-bottom: 10px !important; }
+  .screen.hero .kp-btn { padding: 8px 10px !important; }
+  .screen.hero .hero-visual { height: clamp(340px, 58vh, 460px) !important; }
+  .screen.hero .mosaic { grid-template-rows: 175px 175px !important; }
+  .screen.hero .stat-strip,
+  .screen.hero .mono-bar,
+  .screen.hero .hero-foot { padding: 12px 0 !important; }
+  .screen.hero .hero-bottom { padding-bottom: 14px !important; }
+  .screen.hero .glass-bar { padding: 14px 20px !important; }
+  .screen.hero .slot-strip { padding: 12px 16px !important; }
+  .screen.hero .hero-top { margin-bottom: 18px !important; }
+  .screen.hero .car-stage img { height: 340px !important; object-fit: cover !important; }
+  .screen.hero .hand-note { margin-top: 10px !important; }
+}
+@media (min-width: 981px) { .screen.hero { justify-content: center; padding: 80px 0 28px; } }
+@media (min-width: 981px) and (max-height: 820px) { .screen.hero { padding: 72px 0 18px; } }
 </style>
 </head>
 <body>
-<header class="hdr">
-  <div class="wrap hdr-row">
-    <div class="brand">NORDAUTO</div>
-    <nav class="nav"><span>Каталог</span><span>Растаможка</span><span>Сроки доставки</span></nav>
-    <a href="#" class="hdr-cta">Расчёт под ключ</a>
-  </div>
-</header>
-<main class="wrap main">
-  <div>
-    <span class="kicker">Прямой импорт · Договор и отчёт из Китая</span>
-    <h1>Подбор и пригон авто из Китая по прозрачной смете</h1>
-    <p class="lead">Осмотр на месте, видеоотчёт, логистика и полное таможенное оформление до выдачи ЭПТС в вашем городе.</p>
-    <img src="/assets/nishi/avto-iz-kitaya/01-hero.webp" alt="Современный кроссовер из Китая в шоуруме" class="photo" />
-  </div>
-  <div class="calc">
-    <span class="calc-step">Шаг 1 из 3 · Быстрый расчёт</span>
-    <h2>Параметры автомобиля</h2>
-    <div class="grp">
-      <label>Тип кузова</label>
-      <div class="opts">
-        <div class="opt active">Кроссовер / SUV</div>
-        <div class="opt">Седан бизнес</div>
-        <div class="opt">Минивэн</div>
-        <div class="opt">Электро / гибрид</div>
+<section class="screen hero" data-screen="1" id="top">
+  <img class="hero-bg" src="hero.jpg" alt="Кроссовер из Китая у современного автосалона" />
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <header class="hdr"><div class="wrap hdr-row">
+    <a class="brand" href="#top"><span class="b-sq">CN</span><strong>АВТО·ЛИНК</strong></a>
+    <nav class="nav"><a href="#catalog">Каталог</a><a href="#steps">Доставка</a><a href="#calc">Расчёт</a></nav>
+    <div class="hdr-right"><a class="btn-red" href="#calc">Подбор авто</a></div>
+  </div></header>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">Прямой выкуп в Китае · ЭПТС под ключ</span>
+      <h1>Пригон авто из <span>Китая</span> с выгодой до 1,1 млн ₽</h1>
+      <p class="hero-lead">Подбор, видеоосмотр толщиномером, официальная таможня и передача в вашем городе с полным пакетом документов по договору.</p>
+      <div class="hero-cta">
+        <a class="btn-red" style="height:50px;padding:0 26px;" href="#calc">Посчитать под ключ</a>
+        <a class="btn-ghost" href="#catalog">Популярные модели</a>
+      </div>
+      <div class="kpis">
+        <div><strong>28–40 дн.</strong><span>срок доставки до РФ</span></div>
+        <div><strong>100%</strong><span>оплата по договору</span></div>
+        <div><strong>до 1,1 млн</strong><span>экономия vs дилер</span></div>
       </div>
     </div>
-    <div class="grp">
-      <label>Бюджет под ключ в РФ</label>
-      <div class="opts">
-        <div class="opt">2,5 – 3,5 млн ₽</div>
-        <div class="opt active">3,5 – 5,0 млн ₽</div>
+    <div class="z-wrap">
+      <div class="z-back" aria-hidden="true"></div>
+      <span class="z-seal">Выгода до 1,1 млн ₽</span>
+      <div class="quiz">
+        <h3>Квиз расчёта стоимости</h3>
+        <p>Выберите модель и состояние — цена с таможней и ЭПТС</p>
+        <span class="lbl">Модель</span>
+        <div class="opts" id="cnModel">
+          <button class="opt active" type="button" data-p="3450000" data-s="−720 тыс. ₽">Geely Monjaro</button>
+          <button class="opt" type="button" data-p="4690000" data-s="−940 тыс. ₽">Zeekr 001</button>
+          <button class="opt" type="button" data-p="5350000" data-s="−1,1 млн ₽">Li L7 Ultra</button>
+          <button class="opt" type="button" data-p="2490000" data-s="−510 тыс. ₽">Changan CS55</button>
+        </div>
+        <span class="lbl">Состояние</span>
+        <div class="opts" id="cnCond">
+          <button class="opt active" type="button" data-d="0">Новый</button>
+          <button class="opt" type="button" data-d="-380000">До 3 лет</button>
+        </div>
+        <div class="q-sum"><div><span>Ориентир под ключ</span><small id="cnSave">Экономия: −720 тыс. ₽</small></div><b id="cnPrice">3 450 000 ₽</b></div>
+        <a class="btn-red" style="width:100%;" href="#calc">Зафиксировать расчёт</a>
       </div>
     </div>
-    <div class="res"><span>Ориентир срока доставки</span><strong>45–55 дней</strong></div>
-    <button type="button" class="btn-dark">Получить смету в Telegram</button>
   </div>
-</main>
+</section>
+
+<section class="screen s2" data-screen="2" id="catalog">
+  <div class="wrap">
+    <h2>Популярные заказы этого месяца</h2>
+    <div class="bridge">
+      <div class="bc"><small>Было</small><strong>Переплата дилеру и скрытые допы на 700 тыс. ₽</strong></div>
+      <div class="bm"><span class="bl"></span><span class="bo">→</span><span class="bl"></span></div>
+      <div class="bc after"><small>Стало</small><strong>Чистый автомобиль из Китая с ЭПТС и СБКТС</strong></div>
+    </div>
+    <div class="cards3">
+      <article class="card"><div class="c-img"><img src="hero.jpg" alt="Geely Monjaro" /></div><span class="c-price">3,45 млн ₽</span><h3>Кроссоверы 4×4</h3><p>Geely, Chery, Haval с проверкой кузова, русификацией и полным приводом.</p></article>
+      <article class="card"><div class="c-img"><img src="work.jpg" alt="Электромобили и гибриды" /></div><span class="c-price">4,69 млн ₽</span><h3>Электро и гибриды</h3><p>Zeekr, Li Auto, Avatr — передача мастер-аккаунта и установка приложений.</p></article>
+      <article class="card"><div class="c-img"><img src="detail.jpg" alt="Авто с пробегом" /></div><span class="c-price">2,15 млн ₽</span><h3>Проверенные до 3 лет</h3><p>Официальные аукционы Китая, пробег до 25 000 км и история без ДТП.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="screen s3" data-screen="3" id="steps">
+  <div class="wrap g3">
+    <div class="dz"><div class="dz-b"></div><div class="dz-f"><img src="work.jpg" alt="Осмотр и подготовка автомобиля" /></div></div>
+    <div>
+      <span class="kicker">Без скрытых платежей</span>
+      <h2 style="color:#FFFFFF;">4 этапа до передачи ключей</h2>
+      <div class="slabs">
+        <div class="slab"><b>01</b><div><strong>Видеоосмотр в Китае</strong><span>Замер ЛКП, диагностика сканером и 80+ фото до внесения оплаты.</span></div><small>1–2 дня</small></div>
+        <div class="slab"><b>02</b><div><strong>Оплата по курсу в банке</strong><span>Прямой инвойс без накруток и фиксированная комиссия в договоре.</span></div><small>Официально</small></div>
+        <div class="slab"><b>03</b><div><strong>Таможня и СБКТС</strong><span>Проходим очистку, лабораторию и оформляем действующий ЭПТС.</span></div><small>20–30 дн.</small></div>
+        <div class="slab"><b>04</b><div><strong>Выдача в вашем городе</strong><span>Доставка закрытым автовозом, приёмка по акту и помощь с постановкой.</span></div><small>Под ключ</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen s4" data-screen="4" id="calc">
+  <div class="wrap">
+    <div class="g4">
+      <div>
+        <h2>Отзывы клиентов</h2>
+        <div class="revs">
+          <div class="rev"><div class="rev-t"><strong>Дмитрий К. · Geely Monjaro</strong><span>5,0 ★</span></div><p>«Привезли за 31 день, итоговая сумма совпала с расчётом до рубля. Вышла на 740 тыс. дешевле салона.»</p></div>
+          <div class="rev"><div class="rev-t"><strong>Алексей С. · Zeekr 001</strong><span>5,0 ★</span></div><p>«Каждый этап присылали видео и документы с таможни. Получил машину в Москве с готовым ЭПТС.»</p></div>
+          <div class="rev"><div class="rev-t"><strong>Мария Л. · Li L7</strong><span>5,0 ★</span></div><p>«Отдельное спасибо за честный видеоосмотр — отказались от первого варианта и нашли идеальный.»</p></div>
+        </div>
+      </div>
+      <div class="fw">
+        <span class="f-seal">Фикс-курс · договор</span>
+        <form class="form" id="cnForm">
+          <h3>Подбор 3 вариантов под бюджет</h3>
+          <p>Пришлём актуальные предложения из Китая с полным расчётом таможни и доставки до вашего города.</p>
+          <input class="fld" type="text" placeholder="Ваше имя" required />
+          <input class="fld" type="tel" placeholder="+7 (___) ___-__-__" required />
+          <input class="fld" type="text" placeholder="Модель или бюджет (например, до 3,5 млн ₽)" />
+          <button class="btn-red" style="width:100%;height:50px;" type="submit">Получить расчёт</button>
+          <p style="margin-top:12px;font-size:12px;text-align:center;color:rgba(255,255,255,0.6);" id="cnMsg">Работаем по договору · доставка по РФ</p>
+        </form>
+      </div>
+    </div>
+    <footer class="ftr"><span>© АВТО·ЛИНК CN — Прямой пригон автомобилей из Китая</span><span>Владивосток · Москва · доставка по РФ</span></footer>
+  </div>
+</section>
+<script>
+  let base = 3450000, diff = 0;
+  const fmt = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+  const upd = () => cnPrice.textContent = fmt(base + diff);
+  document.querySelectorAll('#cnModel .opt').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('#cnModel .opt').forEach(x => x.classList.remove('active')); b.classList.add('active'); base = +b.dataset.p; cnSave.textContent = 'Экономия: ' + b.dataset.s; upd(); }));
+  document.querySelectorAll('#cnCond .opt').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('#cnCond .opt').forEach(x => x.classList.remove('active')); b.classList.add('active'); diff = +b.dataset.d; upd(); }));
+  cnForm.addEventListener('submit', e => { e.preventDefault(); cnMsg.textContent = 'Запрос принят — менеджер пришлёт 3 варианта.'; cnMsg.style.color = '#4ADE80'; });
+</script>
 </body>
 </html>

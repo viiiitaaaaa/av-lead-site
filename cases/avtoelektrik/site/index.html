@@ -25,7 +25,54 @@
   html { scroll-behavior: smooth; }
   body { background: var(--ice); color: var(--carbon); font-family: var(--body); -webkit-font-smoothing: antialiased; line-height: 1.5; overflow-x: hidden; }
   .wrap { width: min(1340px, 100% - 72px); margin: 0 auto; }
-  .screen { min-height: 900px; position: relative; display: flex; flex-direction: column; overflow: hidden; }
+  .screen { min-height: 900px; position: relative; display: flex; flex-direction: column; overflow-x: clip; }
+  /* ── PHYSICAL Z-DEPTH + FULL-BLEED PHOTO HERO ── */
+  .hero { background: #14181E; }
+  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+  .hero-scrim {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      radial-gradient(ellipse 46% 54% at 78% 42%, rgba(255,69,26,0.18), transparent 68%),
+      linear-gradient(94deg, rgba(244,246,249,0.96) 0%, rgba(244,246,249,0.88) 42%, rgba(244,246,249,0.34) 72%, rgba(16,20,26,0.22) 100%),
+      linear-gradient(180deg, rgba(244,246,249,0.45) 0%, transparent 32%, rgba(244,246,249,0.86) 100%);
+  }
+  .bg-word { z-index: 2; }
+  .hdr { position: relative; z-index: 20; }
+  .hero-main, .hero-foot { position: relative; z-index: 5; }
+  .nav { box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.9), 0 10px 24px -10px rgba(20,24,30,0.18); }
+  .btn-fire { box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.42), inset 0 -2px 4px rgba(145,25,0,0.3), 0 10px 24px -6px rgba(255,69,26,0.48); }
+  .z-car-wrap { position: relative; padding: 18px 14px 18px 18px; }
+  .z-car-back { position: absolute; inset: 10px 22px 10px 8px; border-radius: 26px; z-index: 1; background: repeating-linear-gradient(180deg, transparent 0 22px, rgba(255,69,26,0.09) 22px 23px), linear-gradient(160deg, #252B33 0%, #14181E 100%); border: 1px solid rgba(255,69,26,0.26); transform: rotate(-3.2deg); box-shadow: 0 26px 56px -14px rgba(0,0,0,0.36); }
+  .z-car-seal { position: absolute; top: 0; right: 0; z-index: 7; padding: 7px 14px; border-radius: 13px; background: linear-gradient(135deg, #FF6D48 0%, #FF451A 100%); color: #FFFFFF; font-size: 11px; font-weight: 800; transform: rotate(2.8deg); box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.48), 0 12px 24px -6px rgba(255,69,26,0.5); }
+  .car-stage { position: relative; z-index: 3; transform: rotate(1.3deg); border: 1px solid rgba(255,255,255,0.8); box-shadow: inset 0 1.5px 0 #FFFFFF, 0 30px 66px -16px rgba(20,24,30,0.34); }
+  .tel-top, .tel-bot { transform: rotate(-1.2deg); box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 18px 38px -10px rgba(0,0,0,0.44); }
+  .srv-screen { background: radial-gradient(ellipse 46% 38% at 14% 18%, rgba(255,69,26,0.08), transparent 60%), linear-gradient(180deg, #ECEFF3 0%, #F5F7FA 100%); box-shadow: inset 0 18px 34px -22px rgba(20,24,30,0.16); }
+  .z-bridge { display: grid; grid-template-columns: minmax(0,1fr) 68px minmax(0,1fr); align-items: center; margin-bottom: 18px; }
+  .z-bcard { border-radius: 18px; padding: 14px 18px; border: 1px solid rgba(20,24,30,0.12); background: linear-gradient(160deg, #FFFFFF 0%, #E8ECF0 100%); box-shadow: inset 0 1.5px 0 #FFFFFF, 0 10px 24px -12px rgba(20,24,30,0.12); }
+  .z-bcard.after { background: radial-gradient(circle at 90% 15%, rgba(255,69,26,0.18), transparent 56%), linear-gradient(160deg, #FFFFFF 0%, #FFF0EC 100%); border-color: rgba(255,69,26,0.3); }
+  .z-bcard small { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); display: block; font-weight: 700; }
+  .z-bcard.after small { color: #D8350E; }
+  .z-bcard strong { font-size: 15px; color: #14181E; }
+  .z-bmid { display: flex; align-items: center; }
+  .z-bline { height: 2px; flex: 1; border-top: 2px dashed rgba(255,69,26,0.45); }
+  .z-borb { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(145deg, #FF6E4A 0%, #DE320A 100%); color: #FFFFFF; display: grid; place-items: center; font-weight: 800; box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.5), 0 8px 18px -5px rgba(222,50,10,0.48); }
+  .sc { box-shadow: 0 22px 48px -14px rgba(20,24,30,0.28); border: 1px solid rgba(255,255,255,0.14); }
+  .sc:nth-child(2) { transform: translateY(-6px); }
+  .eq-screen { background: radial-gradient(ellipse 46% 52% at 88% 12%, rgba(255,69,26,0.22), transparent 60%), radial-gradient(ellipse 40% 48% at 10% 88%, rgba(255,255,255,0.05), transparent 60%), linear-gradient(155deg, #1E2228 0%, #14171C 58%, #0E1014 100%); box-shadow: inset 0 22px 44px -22px rgba(0,0,0,0.62); }
+  .eq-photo { transform: rotate(-1.4deg); border: 2px solid rgba(255,255,255,0.14); box-shadow: 0 28px 64px -16px rgba(0,0,0,0.56); }
+  .emod { border-left: 3px solid #FF451A; box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 14px 28px -12px rgba(0,0,0,0.46); }
+  .emod:nth-child(even) { transform: translateY(6px); }
+  .sym-btn { box-shadow: inset 0 1.5px 0 #FFFFFF, 0 10px 24px -12px rgba(20,24,30,0.12); }
+  .book-zwrap { position: relative; padding-top: 14px; }
+  .book-seal { position: absolute; top: 0; right: -8px; z-index: 6; padding: 9px 15px; border-radius: 14px; background: linear-gradient(135deg, #FF6D48 0%, #FF451A 100%); color: #FFFFFF; font-size: 11px; font-weight: 800; transform: rotate(3deg); box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.5), 0 14px 26px -8px rgba(255,69,26,0.48); }
+  .book-card { background: radial-gradient(circle at 90% 10%, rgba(255,69,26,0.22), transparent 55%), linear-gradient(155deg, #242930 0%, #14171C 100%); border: 1px solid rgba(255,255,255,0.14); box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 32px 68px -16px rgba(20,24,30,0.44); }
+  @media (max-width: 980px) {
+    .z-car-wrap { padding: 10px 4px; } .z-car-back { transform: rotate(-1.4deg); inset: 6px; }
+    .z-car-seal, .book-seal { right: 6px; top: 0; font-size: 10px; }
+    .car-stage, .tel-top, .tel-bot, .eq-photo, .sc:nth-child(2), .emod:nth-child(even) { transform: none; }
+    .z-bridge { grid-template-columns: 1fr; gap: 8px; }
+    .z-bmid { height: 28px; } .z-bline { display: none; } .z-borb { transform: rotate(90deg); width: 32px; height: 32px; }
+  }
 
   /* ── SCREEN 1: LIGHT FUTURISTIC SHOWROOM (ZEEKR) ── */
   .hero { background: linear-gradient(180deg, #F5F7FA 0%, #E7EBF1 100%); justify-content: space-between; }
@@ -35,7 +82,10 @@
     color: rgba(18,20,23,0.035); pointer-events: none; white-space: nowrap; user-select: none;
   }
   .hdr { height: 78px; display: flex; align-items: center; position: relative; z-index: 20; border-bottom: 1px solid var(--line); }
-  .hdr-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .hdr-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+  .brand { justify-self: start; }
+  .nav { justify-self: center; white-space: nowrap; }
+  .hdr-right { justify-self: end; }
   .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--head); font-size: 16px; font-weight: 800; color: var(--carbon); text-decoration: none; white-space: nowrap; }
   .brand-sq { width: 12px; height: 12px; background: var(--fire); border-radius: 3px; }
   .nav { display: flex; gap: 24px; padding: 9px 22px; border-radius: 999px; background: #FFFFFF; border: 1px solid var(--line); }
@@ -154,11 +204,115 @@
     .tel-top, .tel-bot { display: none; }
     .srv-screen, .eq-screen, .end-screen { padding: 52px 0; }
   }
+
+/* ── LAPTOP FOLD PULL-UP (2026-12-29) ── */
+@media (min-width: 981px) {
+  .screen.hero {
+    min-height: clamp(640px, 100svh, 900px);
+  }
+  .screen.hero .hero-inner {
+    padding-top: 84px;
+    padding-bottom: 30px;
+  }
+  .screen.hero .hero-grid,
+  .screen.hero .hero-main {
+    align-items: center;
+  }
+}
+@media (min-width: 981px) and (max-height: 820px) {
+  .screen.hero {
+    min-height: 100svh;
+  }
+  .screen.hero .hdr {
+    height: 68px;
+  }
+  .screen.hero .hero-inner {
+    padding-top: 76px;
+    padding-bottom: 20px;
+  }
+  .screen.hero .hero-main {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .screen.hero h1 {
+    font-size: clamp(38px, 4.3vw, 56px) !important;
+    line-height: 0.96 !important;
+    margin-bottom: 12px !important;
+  }
+  .screen.hero .eyebrow,
+  .screen.hero .kicker,
+  .screen.hero .kicker-pill,
+  .screen.hero .hero-kicker,
+  .screen.hero .eyebrow-pill,
+  .screen.hero .city-bar,
+  .screen.hero .spec-row {
+    margin-bottom: 12px !important;
+  }
+  .screen.hero .hero-lead {
+    font-size: 14.5px !important;
+    line-height: 1.46 !important;
+    margin-bottom: 16px !important;
+  }
+  .screen.hero .hero-cta,
+  .screen.hero .hero-actions {
+    margin-bottom: 16px !important;
+  }
+  .screen.hero .kpis,
+  .screen.hero .hero-kpis,
+  .screen.hero .hero-facts,
+  .screen.hero .hero-specs {
+    padding-top: 12px !important;
+  }
+  .screen.hero .legal,
+  .screen.hero .hero-legal {
+    margin-top: 8px !important;
+  }
+  .screen.hero .z-wrap,
+  .screen.hero .z-stage,
+  .screen.hero .z-knx-wrap,
+  .screen.hero .z-hud-wrap,
+  .screen.hero .z-spec-wrap,
+  .screen.hero .z-mat-wrap,
+  .screen.hero .z-hv-wrap,
+  .screen.hero .z-hst-wrap,
+  .screen.hero .z-plan-wrap,
+  .screen.hero .z-mos-wrap,
+  .screen.hero .z-car-wrap {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+    min-height: 0 !important;
+  }
+  .screen.hero .knx-panel,
+  .screen.hero .bio-hud,
+  .screen.hero .calc,
+  .screen.hero .quiz,
+  .screen.hero .calc-shell {
+    padding: 16px 18px !important;
+  }
+  .screen.hero .kp-clock { font-size: 30px !important; }
+  .screen.hero .kp-readout { padding-bottom: 10px !important; margin-bottom: 10px !important; }
+  .screen.hero .kp-metrics { margin-bottom: 10px !important; }
+  .screen.hero .kp-btn { padding: 8px 10px !important; }
+  .screen.hero .hero-visual { height: clamp(340px, 58vh, 460px) !important; }
+  .screen.hero .mosaic { grid-template-rows: 175px 175px !important; }
+  .screen.hero .stat-strip,
+  .screen.hero .mono-bar,
+  .screen.hero .hero-foot { padding: 12px 0 !important; }
+  .screen.hero .hero-bottom { padding-bottom: 14px !important; }
+  .screen.hero .glass-bar { padding: 14px 20px !important; }
+  .screen.hero .slot-strip { padding: 12px 16px !important; }
+  .screen.hero .hero-top { margin-bottom: 18px !important; }
+  .screen.hero .car-stage img { height: 340px !important; object-fit: cover !important; }
+  .screen.hero .hand-note { margin-top: 10px !important; }
+}
+@media (min-width: 981px) { .screen.hero { justify-content: space-between; } .screen.hero .hero-main { padding: 16px 0; } }
 </style>
 </head>
 <body>
 
 <section class="screen hero" data-screen="1">
+  <img class="hero-bg" src="auto-hero-light.jpg" alt="Светлый техцентр автоэлектрики" />
+  <div class="hero-scrim" aria-hidden="true"></div>
   <div class="bg-word">ВОЛЬТ</div>
   <header class="hdr">
     <div class="wrap hdr-row">
@@ -191,7 +345,10 @@
         <a href="#services" class="btn-dark">Прайс по маркам</a>
       </div>
     </div>
-    <div class="car-stage">
+    <div class="z-car-wrap">
+      <div class="z-car-back" aria-hidden="true"></div>
+      <span class="z-car-seal">Выезд 24/7 · 30 мин</span>
+      <div class="car-stage">
       <img src="auto-hero-light.jpg" alt="Современный автомобиль в светлом студийном техцентре" />
       <div class="tel-top">
         <b>● CAN-BUS: OK · ODIS / ISTA+</b>
@@ -202,6 +359,7 @@
       <div class="tel-bot">
         <strong>Утечка тока: 0.02 A</strong>
         <span>Точная причина · без переплат</span>
+      </div>
       </div>
     </div>
   </div>
@@ -224,6 +382,12 @@
       </div>
       <span style="font-size:14px;color:var(--muted);">Фиксируем цену в заказ-наряде до начала работ</span>
     </div>
+    <div class="z-bridge">
+      <div class="z-bcard"><small>Было</small><strong>Гирлянда ошибок и замена деталей наугад</strong></div>
+      <div class="z-bmid" aria-hidden="true"><span class="z-bline"></span><span class="z-borb">→</span><span class="z-bline"></span></div>
+      <div class="z-bcard after"><small>Стало</small><strong>Точный диагноз в PDF и фикс-смета до ремонта</strong></div>
+    </div>
+
     <div class="srv-3">
       <article class="sc">
         <img src="auto-oscilloscope.jpg" alt="Компьютерная диагностика осциллографом" />
@@ -242,7 +406,7 @@
         </div>
       </article>
       <article class="sc">
-        <img src="auto-generator.jpg" alt="Стендовая проверка генератора" />
+        <img src="auto-generator.jpg" alt="Стендовая диагностика электрики и узлов" />
         <div class="sc-in">
           <span class="sc-price">от 4 500 ₽</span>
           <h3>Генераторы и стартеры</h3>
@@ -264,7 +428,7 @@
 
 <section class="screen eq-screen" data-screen="3" id="equip">
   <div class="wrap eq-grid">
-    <img src="hero.jpg" alt="Диагност проверяет BMW в боксе" class="eq-photo" />
+    <img src="hero.jpg" alt="Диагностический бокс с дилерским сканером" class="eq-photo" />
     <div>
       <span class="kicker">ТЕХНИЧЕСКАЯ БАЗА</span>
       <h2>Заводские протоколы вместо догадок</h2>
@@ -291,7 +455,9 @@
           <button type="button" class="sym-btn" data-s="Скачет напряжение генератора"><strong>Ошибка заряда генератора</strong><span>ремонт на стенде → от 4 500 ₽</span></button>
         </div>
       </div>
-      <div class="book-card">
+      <div class="book-zwrap">
+        <span class="book-seal">Оплата за результат</span>
+        <div class="book-card">
         <h3>Запись в бокс</h3>
         <p>Мастер перезвонит с ориентиром цены и ближайшим окном.</p>
         <form id="autoForm">
@@ -301,6 +467,7 @@
           <button type="submit" class="btn-fire" style="width:100%;height:48px;">Узнать цену и окно →</button>
           <div class="f-msg" id="autoMsg"></div>
         </form>
+        </div>
       </div>
     </div>
     <footer class="ftr">

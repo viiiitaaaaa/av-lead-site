@@ -76,36 +76,44 @@
   // ==================== HERO INTERACTIVE CHANNEL PICKER ====================
   const heroChannelMap = {
     avito: {
-      lbl: 'Комплекс «Авито»',
-      val: 'Всё для потока заявок с Авито под ключ: от разбора конкурентов и SEO-текстов до инфографики, автозагрузки и контроля Топ-5.',
-      price: 'от 10 000 ₽',
-      tariff: 'Комплекс «Авито» (от 10 000 ₽)',
+      lbl: 'Пробный запуск Авито на 10 дней',
+      val: 'Оформим объявления по 1–3 вашим услугам и 10 дней будем приводить звонки и сообщения. Не выполним план по заявкам — вернём деньги по договору.',
+      price: '10 000 ₽',
+      tariff: 'Пробный запуск Авито на 10 дней (10 000 ₽)',
       href: '/uslugi/avito/',
-      moreLabel: 'Подробнее о комплексе «Авито»'
+      moreLabel: 'Подробнее о пробном запуске Авито'
     },
     direct: {
-      lbl: 'Комплекс «Яндекс Директ»',
-      val: 'Настройка и запуск рекламы на горячий спрос без слива бюджета на мусорные запросы, мобильные игры и ботов.',
-      price: 'от 10 000 ₽',
-      tariff: 'Комплекс «Яндекс Директ» (от 10 000 ₽)',
+      lbl: 'Пробный запуск в Яндексе на 10 дней',
+      val: 'Покажем вашу рекламу тем, кто прямо сейчас ищет ваши 1–3 услуги в Яндексе. Не выполним план по заявкам за 10 дней — вернём деньги по договору.',
+      price: '10 000 ₽',
+      tariff: 'Пробный запуск в Яндексе на 10 дней (10 000 ₽)',
       href: '/uslugi/yandex-direct/',
-      moreLabel: 'Подробнее о комплексе «Яндекс Директ»'
+      moreLabel: 'Подробнее о пробном запуске в Яндексе'
     },
     site: {
-      lbl: 'Комплекс «Сайт»',
-      val: 'Конверсионный лендинг или доработка вашего текущего сайта под рекламу и органический поиск Яндекса и Google.',
+      lbl: 'Готовый сайт + 10 дней рекламы',
+      val: 'Если сайта нет или старый не приносит звонков: сделаем удобный сайт и 10 дней приведём на него клиентов. Оплата не возвращается — сайт остаётся у вас.',
       price: 'от 15 000 ₽',
-      tariff: 'Комплекс «Сайт» (от 15 000 ₽)',
+      tariff: 'Готовый сайт + 10 дней рекламы (от 15 000 ₽, сайт остаётся у вас)',
       href: '/uslugi/saity-i-lendingi/',
-      moreLabel: 'Подробнее о комплексе «Сайт»'
+      moreLabel: 'Подробнее о готовом сайте + 10 днях рекламы'
     },
-    complex: {
-      lbl: 'Комплекс «Всё вместе»',
-      val: 'Единая система заявок под ключ: связываем все каналы в одну воронку, чтобы не терять ни одного обращения.',
-      price: '40 000 ₽/мес',
-      tariff: 'Комплекс «Всё вместе» (40 000 ₽/мес)',
-      href: '/uslugi/kompleksnoe-prodvizhenie/',
-      moreLabel: 'Подробнее о комплексе «Всё вместе» (40 000 ₽/мес)'
+    avito_full: {
+      lbl: 'Авито под ключ (до 10 услуг)',
+      val: 'Ведём до 10 ваших услуг на Авито, дорабатываем сайт, оформляем Яндекс Услуги и Профи.ру и собираем все чаты в Битрикс24. 1 клиент на город.',
+      price: '40\u00a0000\u00a0₽/мес',
+      tariff: 'Авито под ключ (40 000 ₽/мес)',
+      href: '/uslugi/avito-pod-klyuch/',
+      moreLabel: 'Подробнее о пакете Авито под ключ (40 000 ₽/мес)'
+    },
+    direct_full: {
+      lbl: 'Яндекс Директ под ключ (до 10 услуг)',
+      val: 'Ведём до 10 ваших услуг в Яндекс Директе, дорабатываем страницы сайта, оформляем Яндекс Карты и собираем все заявки в Битрикс24. 1 клиент на город.',
+      price: '40\u00a0000\u00a0₽/мес',
+      tariff: 'Яндекс Директ под ключ (40 000 ₽/мес)',
+      href: '/uslugi/yandex-pod-klyuch/',
+      moreLabel: 'Подробнее о пакете Яндекс Директ под ключ (40 000 ₽/мес)'
     }
   };
   const heroPills = [...document.querySelectorAll('[data-hero-channel]')];
@@ -438,6 +446,25 @@
   let activeMega = null;
   let megaCloseTimer = null;
 
+  function normalizeNavPath(pathname) {
+    let p = (pathname || '/').replace(/\/index\.html$/i, '/');
+    if (!p.startsWith('/')) p = '/' + p;
+    if (!p.endsWith('/')) p += '/';
+    return p;
+  }
+
+  function isTriggerCurrentPage(btn) {
+    if (!btn) return false;
+    const href = btn.getAttribute('href');
+    if (!href) return false;
+    try {
+      const url = new URL(href, window.location.origin);
+      return normalizeNavPath(url.pathname) === normalizeNavPath(window.location.pathname);
+    } catch {
+      return false;
+    }
+  }
+
   function cancelMegaClose() {
     if (megaCloseTimer) {
       window.clearTimeout(megaCloseTimer);
@@ -463,6 +490,11 @@
 
   function openMega(name) {
     cancelMegaClose();
+    const trigger = megaTriggers.find((t) => t.dataset.megaTrigger === name);
+    if (!trigger || isTriggerCurrentPage(trigger)) {
+      closeMega();
+      return;
+    }
     if (activeMega === name) return;
     activeMega = name;
     megaTriggers.forEach((t) => t.setAttribute('aria-expanded', String(t.dataset.megaTrigger === name)));
@@ -475,11 +507,20 @@
   }
 
   megaTriggers.forEach((btn) => {
+    if (isTriggerCurrentPage(btn)) {
+      btn.addEventListener('mouseenter', () => {
+        if (activeMega) closeMega();
+      });
+      return;
+    }
     btn.addEventListener('mouseenter', () => {
       openMega(btn.dataset.megaTrigger);
     });
     btn.addEventListener('mouseleave', () => {
       scheduleMegaClose(180);
+    });
+    btn.addEventListener('click', () => {
+      closeMega();
     });
   });
 
@@ -490,6 +531,11 @@
     panel.addEventListener('mouseleave', () => {
       scheduleMegaClose(180);
     });
+    panel.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        closeMega();
+      });
+    });
   });
 
   plainNavLinks.forEach((link) => {
@@ -499,6 +545,7 @@
   });
 
   if (megaBackdrop) megaBackdrop.addEventListener('click', closeMega);
+  window.addEventListener('pageshow', closeMega);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && activeMega) closeMega();
   });

@@ -25,7 +25,54 @@
   html { scroll-behavior: smooth; }
   body { background: var(--parch); color: var(--slate); font-family: var(--sans); -webkit-font-smoothing: antialiased; line-height: 1.5; overflow-x: hidden; }
   .wrap { width: min(1340px, 100% - 72px); margin: 0 auto; }
-  .screen { min-height: 900px; position: relative; display: flex; flex-direction: column; overflow: hidden; }
+  .screen { min-height: 900px; position: relative; display: flex; flex-direction: column; overflow-x: clip; }
+  /* ── PHYSICAL Z-DEPTH + FULL-BLEED PHOTO HERO ── */
+  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+  .hero-scrim {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      radial-gradient(ellipse 46% 54% at 78% 42%, rgba(216,181,114,0.20), transparent 68%),
+      linear-gradient(96deg, rgba(9,18,26,0.94) 0%, rgba(12,23,32,0.82) 45%, rgba(12,23,32,0.48) 78%, rgba(12,23,32,0.68) 100%),
+      linear-gradient(180deg, rgba(9,18,26,0.52) 0%, transparent 32%, rgba(9,18,26,0.88) 100%);
+  }
+  .hdr { z-index: 20; }
+  .hero-main, .stat-strip { position: relative; z-index: 5; }
+  .hdr-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+  .brand { justify-self: start; }
+  .nav { justify-self: center; padding: 9px 22px; border-radius: 999px; background: rgba(12,23,32,0.55); backdrop-filter: blur(14px); border: 1px solid rgba(216,181,114,0.22); box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 10px 24px -10px rgba(0,0,0,0.42); white-space: nowrap; }
+  .btn-gold { justify-self: end; box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.68), inset 0 -2px 4px rgba(130,90,32,0.28), 0 10px 24px -6px rgba(216,181,114,0.42); }
+  .z-mos-wrap { position: relative; padding: 18px 14px 16px 18px; }
+  .z-mos-back { position: absolute; inset: 12px 22px 8px 8px; border-radius: 22px; z-index: 1; background: repeating-linear-gradient(180deg, transparent 0 24px, rgba(216,181,114,0.09) 24px 25px), linear-gradient(160deg, #1A2D3D 0%, #0C1720 100%); border: 1px solid rgba(216,181,114,0.26); transform: rotate(-3.2deg); box-shadow: 0 26px 56px -14px rgba(0,0,0,0.56); }
+  .z-mos-seal { position: absolute; top: 0; right: 0; z-index: 7; padding: 7px 14px; border-radius: 13px; background: linear-gradient(135deg, #EDD29A 0%, #C9A055 100%); color: #0C1720; font-size: 11px; font-weight: 800; transform: rotate(2.8deg); box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.72), 0 12px 24px -6px rgba(216,181,114,0.48); }
+  .mosaic { position: relative; z-index: 3; transform: rotate(1.1deg); }
+  .m-tile { box-shadow: 0 18px 40px -12px rgba(0,0,0,0.46); }
+  .prac-screen { background: radial-gradient(ellipse 46% 38% at 14% 18%, rgba(216,181,114,0.12), transparent 60%), linear-gradient(180deg, #EDE6D8 0%, #F6F2EA 100%); box-shadow: inset 0 18px 34px -22px rgba(12,23,32,0.16); }
+  .z-bridge { display: grid; grid-template-columns: minmax(0,1fr) 68px minmax(0,1fr); align-items: center; margin-bottom: 22px; }
+  .z-bcard { border-radius: 18px; padding: 14px 18px; border: 1px solid var(--line); background: linear-gradient(160deg, #FFFFFF 0%, #ECE8DF 100%); box-shadow: inset 0 1.5px 0 #FFFFFF, 0 10px 24px -12px rgba(12,23,32,0.12); }
+  .z-bcard.after { background: radial-gradient(circle at 90% 15%, rgba(216,181,114,0.22), transparent 56%), linear-gradient(160deg, #FFFFFF 0%, #F7F0E2 100%); border-color: rgba(157,121,59,0.34); }
+  .z-bcard small { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); display: block; font-weight: 700; }
+  .z-bcard.after small { color: var(--gold-dark); }
+  .z-bcard strong { font-family: var(--serif); font-size: 20px; color: var(--slate); }
+  .z-bmid { display: flex; align-items: center; }
+  .z-bline { height: 2px; flex: 1; border-top: 2px dashed rgba(157,121,59,0.48); }
+  .z-borb { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(145deg, #EDD29A 0%, #BA9046 100%); color: #0C1720; display: grid; place-items: center; font-weight: 800; box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.68), 0 8px 18px -5px rgba(186,144,70,0.48); }
+  .p-card { height: 420px; border: 1px solid rgba(216,181,114,0.22); box-shadow: 0 22px 48px -14px rgba(12,23,32,0.28); }
+  .p-card:nth-child(2), .p-card:nth-child(3) { transform: translateY(-6px); }
+  .res-screen { background: radial-gradient(ellipse 46% 52% at 88% 12%, rgba(216,181,114,0.22), transparent 60%), radial-gradient(ellipse 40% 48% at 10% 88%, rgba(255,255,255,0.04), transparent 60%), linear-gradient(155deg, #132330 0%, #0C1720 58%, #070E14 100%); box-shadow: inset 0 22px 44px -22px rgba(0,0,0,0.62); }
+  .partner-card { transform: rotate(-1.2deg); border: 1px solid rgba(216,181,114,0.28); box-shadow: 0 28px 64px -16px rgba(0,0,0,0.56); }
+  .c-tile { border-left: 3px solid var(--gold); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 14px 28px -12px rgba(0,0,0,0.46); }
+  .c-tile:nth-child(even) { transform: translateY(6px); }
+  .law-zwrap { position: relative; padding-top: 14px; }
+  .law-seal { position: absolute; top: 0; right: -8px; z-index: 6; padding: 9px 15px; border-radius: 14px; background: linear-gradient(135deg, #EDD29A 0%, #C9A055 100%); color: #0C1720; font-size: 11px; font-weight: 800; transform: rotate(3deg); box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.72), 0 14px 26px -8px rgba(216,181,114,0.48); }
+  .law-form { background: radial-gradient(circle at 90% 10%, rgba(216,181,114,0.22), transparent 55%), linear-gradient(155deg, #172B3B 0%, #0C1720 100%); border: 1px solid rgba(216,181,114,0.26); box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 32px 68px -16px rgba(12,23,32,0.44); }
+  @media (max-width: 980px) {
+    .hdr-row { display: flex; justify-content: space-between; } .nav { display: none; }
+    .z-mos-wrap { padding: 10px 4px; } .z-mos-back { transform: rotate(-1.4deg); inset: 6px; }
+    .z-mos-seal, .law-seal { right: 6px; top: 0; font-size: 10px; }
+    .mosaic, .partner-card, .p-card:nth-child(2), .p-card:nth-child(3), .c-tile:nth-child(even) { transform: none; }
+    .z-bridge { grid-template-columns: 1fr; gap: 8px; }
+    .z-bmid { height: 28px; } .z-bline { display: none; } .z-borb { transform: rotate(90deg); width: 32px; height: 32px; }
+  }
 
   /* ── SCREEN 1: MCALLISTER ARCHITECTURAL MOSAIC HERO ── */
   .hero { background: var(--slate); color: #FFFFFF; justify-content: space-between; }
@@ -33,7 +80,7 @@
     height: 78px; border-bottom: 1px solid rgba(255,255,255,0.10);
     display: flex; align-items: center; position: relative; z-index: 20;
   }
-  .hdr-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .hdr-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
   .brand { display: inline-flex; align-items: center; gap: 11px; color: #FFFFFF; text-decoration: none; white-space: nowrap; }
   .b-mono {
     width: 34px; height: 34px; border: 1.5px solid var(--gold); color: var(--gold);
@@ -166,11 +213,115 @@
     .partner-card { height: 380px; }
     .prac-screen, .res-screen, .end-screen { padding: 52px 0; }
   }
+
+/* ── LAPTOP FOLD PULL-UP (2026-12-29) ── */
+@media (min-width: 981px) {
+  .screen.hero {
+    min-height: clamp(640px, 100svh, 900px);
+  }
+  .screen.hero .hero-inner {
+    padding-top: 84px;
+    padding-bottom: 30px;
+  }
+  .screen.hero .hero-grid,
+  .screen.hero .hero-main {
+    align-items: center;
+  }
+}
+@media (min-width: 981px) and (max-height: 820px) {
+  .screen.hero {
+    min-height: 100svh;
+  }
+  .screen.hero .hdr {
+    height: 68px;
+  }
+  .screen.hero .hero-inner {
+    padding-top: 76px;
+    padding-bottom: 20px;
+  }
+  .screen.hero .hero-main {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .screen.hero h1 {
+    font-size: clamp(38px, 4.3vw, 56px) !important;
+    line-height: 0.96 !important;
+    margin-bottom: 12px !important;
+  }
+  .screen.hero .eyebrow,
+  .screen.hero .kicker,
+  .screen.hero .kicker-pill,
+  .screen.hero .hero-kicker,
+  .screen.hero .eyebrow-pill,
+  .screen.hero .city-bar,
+  .screen.hero .spec-row {
+    margin-bottom: 12px !important;
+  }
+  .screen.hero .hero-lead {
+    font-size: 14.5px !important;
+    line-height: 1.46 !important;
+    margin-bottom: 16px !important;
+  }
+  .screen.hero .hero-cta,
+  .screen.hero .hero-actions {
+    margin-bottom: 16px !important;
+  }
+  .screen.hero .kpis,
+  .screen.hero .hero-kpis,
+  .screen.hero .hero-facts,
+  .screen.hero .hero-specs {
+    padding-top: 12px !important;
+  }
+  .screen.hero .legal,
+  .screen.hero .hero-legal {
+    margin-top: 8px !important;
+  }
+  .screen.hero .z-wrap,
+  .screen.hero .z-stage,
+  .screen.hero .z-knx-wrap,
+  .screen.hero .z-hud-wrap,
+  .screen.hero .z-spec-wrap,
+  .screen.hero .z-mat-wrap,
+  .screen.hero .z-hv-wrap,
+  .screen.hero .z-hst-wrap,
+  .screen.hero .z-plan-wrap,
+  .screen.hero .z-mos-wrap,
+  .screen.hero .z-car-wrap {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+    min-height: 0 !important;
+  }
+  .screen.hero .knx-panel,
+  .screen.hero .bio-hud,
+  .screen.hero .calc,
+  .screen.hero .quiz,
+  .screen.hero .calc-shell {
+    padding: 16px 18px !important;
+  }
+  .screen.hero .kp-clock { font-size: 30px !important; }
+  .screen.hero .kp-readout { padding-bottom: 10px !important; margin-bottom: 10px !important; }
+  .screen.hero .kp-metrics { margin-bottom: 10px !important; }
+  .screen.hero .kp-btn { padding: 8px 10px !important; }
+  .screen.hero .hero-visual { height: clamp(340px, 58vh, 460px) !important; }
+  .screen.hero .mosaic { grid-template-rows: 175px 175px !important; }
+  .screen.hero .stat-strip,
+  .screen.hero .mono-bar,
+  .screen.hero .hero-foot { padding: 12px 0 !important; }
+  .screen.hero .hero-bottom { padding-bottom: 14px !important; }
+  .screen.hero .glass-bar { padding: 14px 20px !important; }
+  .screen.hero .slot-strip { padding: 12px 16px !important; }
+  .screen.hero .hero-top { margin-bottom: 18px !important; }
+  .screen.hero .car-stage img { height: 340px !important; object-fit: cover !important; }
+  .screen.hero .hand-note { margin-top: 10px !important; }
+}
+@media (min-width: 981px) { .screen.hero { justify-content: space-between; } .screen.hero .hero-main { padding: 16px 0; } }
 </style>
 </head>
 <body>
 
 <section class="screen hero" data-screen="1">
+  <img class="hero-bg" src="law-tower.jpg" alt="Архитектура делового центра" />
+  <div class="hero-scrim" aria-hidden="true"></div>
   <header class="hdr">
     <div class="wrap hdr-row">
       <a href="#practices" class="brand"><span class="b-mono">С</span><span class="b-txt"><strong>Совет и Право</strong><span>Арбитражная коллегия</span></span></a>
@@ -192,7 +343,10 @@
         <a href="#results" class="link-gold">Реестр судебных решений</a>
       </div>
     </div>
-    <div class="mosaic">
+    <div class="z-mos-wrap">
+      <div class="z-mos-back" aria-hidden="true"></div>
+      <span class="z-mos-seal">94% выигранных дел</span>
+      <div class="mosaic">
       <div class="m-tile m-tall">
         <img src="law-statue.jpg" alt="Бронзовая статуя Фемиды в кабинете коллегии" />
         <span class="m-cap">Личное ведение партнёром</span>
@@ -205,6 +359,7 @@
         <span>Субсидиарная защита</span>
         <span>Корпоративные споры</span>
         <span>Режим NDA 100%</span>
+      </div>
       </div>
     </div>
   </div>
@@ -227,6 +382,12 @@
       </div>
       <p>Не берём типовой поток. Каждое дело разбирает управляющий партнёр до подписания соглашения — с честной оценкой судебной перспективы и рисков.</p>
     </div>
+    <div class="z-bridge">
+      <div class="z-bcard"><small>Было</small><strong>Риск субсидиарки и потери активов</strong></div>
+      <div class="z-bmid" aria-hidden="true"><span class="z-bline"></span><span class="z-borb">→</span><span class="z-bline"></span></div>
+      <div class="z-bcard after"><small>Стало</small><strong>Выигранная позиция под личным контролем партнёра</strong></div>
+    </div>
+
     <div class="prac-grid">
       <article class="p-card">
         <img src="law-docs.jpg" alt="Договорные споры" />
@@ -271,9 +432,9 @@
 <section class="screen res-screen" data-screen="3" id="results">
   <div class="wrap res-grid">
     <div class="partner-card">
-      <img src="law-partner.jpg" alt="Управляющий партнёр коллегии" />
+      <img src="law-partner.jpg" alt="Библиотека и переговорная коллегии" />
       <div class="partner-cap">
-        <b>Управляющий партнёр</b>
+        <b>Кабинет партнёра</b>
         <h3>Личная ответственность</h3>
         <p>Выстраиваем стратегию защиты до первого заседания, опираясь на практику округа и аудит документов.</p>
       </div>
@@ -304,7 +465,9 @@
           <div class="ef"><strong>Полный NDA</strong><span>данные не публикуются</span></div>
         </div>
       </div>
-      <div class="law-form">
+      <div class="law-zwrap">
+        <span class="law-seal">NDA с 1-го звонка</span>
+        <div class="law-form">
         <h3>Конфиденциальный запрос</h3>
         <p>Опишите суть спора и ориентир суммы — партнёр свяжется для согласования встречи и изучения документов.</p>
         <form id="lawForm">
@@ -314,6 +477,7 @@
           <button type="submit" class="btn-gold" style="width:100%;height:48px;margin-top:6px;">Отправить запрос →</button>
           <div class="f-msg" id="lawMsg"></div>
         </form>
+        </div>
       </div>
     </div>
     <footer class="ftr">
